@@ -1,0 +1,9 @@
+{
+ "rss_model_mib": 1278.6,
+ "rss_after_kv_mib": 1888.7,
+ "rss_after_8_forks_mib": 1936.4,
+ "prompt_tokens": 226,
+ "kv_bytes": 5554176,
+ "kv_unique_bytes_8_forks": 44630016,
+ "kv_mib": 5.3
+}

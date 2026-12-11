@@ -1,0 +1,7 @@
+results/engine_store*/
+results/engine_store_ab/
+results/interleaved_store/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log

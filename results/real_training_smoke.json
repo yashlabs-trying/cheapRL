@@ -1,0 +1,112 @@
+{
+ "model": {
+  "name": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "local",
+  "layers": 24,
+  "hidden": 896,
+  "heads": 14,
+  "kv_heads": 2,
+  "head_dim": 64,
+  "vocab": 151936,
+  "dtype": "torch.float32",
+  "device": "cpu"
+ },
+ "train_tasks": 1,
+ "heldout_tasks": 2,
+ "rollout_seconds": 34.81,
+ "rollout": {
+  "generated_tokens": 12,
+  "mean_reward": 0.75,
+  "nonzero_reward_fraction": 0.75
+ },
+ "logged_logprob_max_error": 7.683401740364582e-10,
+ "before_heldout": {
+  "tasks": 2,
+  "success": 2,
+  "success_rate": 1.0,
+  "choice_distribution": {
+   "A": 2,
+   "B": 0,
+   "C": 0,
+   "D": 0
+  }
+ },
+ "after_heldout": {
+  "tasks": 2,
+  "success": 2,
+  "success_rate": 1.0,
+  "choice_distribution": {
+   "A": 2,
+   "B": 0,
+   "C": 0,
+   "D": 0
+  }
+ },
+ "train_accuracy_after": {
+  "success": 1,
+  "success_rate": 1.0
+ },
+ "training": {
+  "steps": [
+   {
+    "step": 0,
+    "loss": 6.431327692624222e-11,
+    "grad_norm": 4.8292999267578125,
+    "groups": 1,
+    "tokens": 12,
+    "seconds": 7.17
+   }
+  ],
+  "lr": 0.001,
+  "clip": 0.2
+ },
+ "before_rows": [
+  {
+   "task": "A-sum_of_squares-p4",
+   "choice": "A",
+   "correct_letter": "A",
+   "success": true,
+   "reward_verified": true,
+   "generated": "A",
+   "tokens": 3,
+   "computed_tokens": 207,
+   "seconds": 2.6856
+  },
+  {
+   "task": "A-sum_of_squares-p6",
+   "choice": "A",
+   "correct_letter": "A",
+   "success": true,
+   "reward_verified": true,
+   "generated": "A",
+   "tokens": 3,
+   "computed_tokens": 180,
+   "seconds": 2.2471
+  }
+ ],
+ "after_rows": [
+  {
+   "task": "A-sum_of_squares-p4",
+   "choice": "A",
+   "correct_letter": "A",
+   "success": true,
+   "reward_verified": true,
+   "generated": "A",
+   "tokens": 3,
+   "computed_tokens": 207,
+   "seconds": 2.8989
+  },
+  {
+   "task": "A-sum_of_squares-p6",
+   "choice": "A",
+   "correct_letter": "A",
+   "success": true,
+   "reward_verified": true,
+   "generated": "A",
+   "tokens": 3,
+   "computed_tokens": 180,
+   "seconds": 2.999
+  }
+ ],
+ "elapsed_s": 34.8
+}
