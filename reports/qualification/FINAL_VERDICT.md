@@ -22,8 +22,8 @@
 | 10 | Execution cache, supported workload | **GO** | 3.05×, 100/100 correct, 0 incorrect reuse in 1,100 hits. The independent SQLite design gives an equal 3.06×. |
 | 11 | Execution cache safety | **CONDITIONAL GO** | Open: F-01 tar traversal, F-18 thread race, F-19 timeouts cached, F-21 ignored-dir / undeclared-env false hits. |
 | 12 | Generated-code execution | **BLOCKED** in cheapRL's own executors; **CONDITIONAL GO** with the qualification bwrap sandbox | 12/13 attacks contained; inode flood bounded by the CPU limit only. |
-| 13 | Scheduling | **PARTIAL** | No scheduler in cheapRL (correctly removed). HF strategies and vLLM continuous batching: see SCHEDULING_BENCHMARK / VLLM_COMPARISON. |
-| 14 | vLLM comparison | **PARTIAL / UNTESTED** where VLLM_COMPARISON says so | Installed and running in WSL2. No numbers are claimed beyond those recorded. |
+| 13 | Scheduling | **GO (no scheduler)**; PARTIAL statistics | Simplest competitive strategy: length-aware fixed batches, 1.97× sequential throughput, −47% p95 latency. vLLM continuous batching: 2.4× more. One run per strategy. |
+| 14 | vLLM comparison | **cheapRL inferior on inference** | vLLM CPU fp32 with prefix caching is faster in 7/8 shared-prefix configs (1.2–2.0×), with 100% identical greedy outputs. Continuous batching is 18.7 tok/s vs 7.7 for the best HF strategy. |
 | 15 | veRL comparison | **PARTIAL** | Source audit plus upstream advantage function executed. GPU training UNTESTED. |
 | 16 | End-to-end pipeline speed | **CONDITIONAL GO** | 1.29× vs frozen-runtime control (same samples); 2.0× vs TRL matched. 1 seed, 1 repeat. |
 | 17 | Learning effectiveness | **UNTESTED** | Base pass@1 10% sealed / 30% dev; no training run long enough to measure learning. |
@@ -40,7 +40,7 @@
 
 ## Top 5 weaknesses
 
-1. Per-token Python decode loop: 76% of step time. Slower than Transformers prefix reuse; far behind vLLM-class engines.
+1. Per-token Python decode loop: 76% of step time. Slower than Transformers prefix reuse in 5/8 configs and than vLLM with prefix caching in 7/8 (measured).
 2. Cache safety defects (F-01, F-18, F-19, F-21).
 3. No chunked loss: large groups fail on memory.
 4. Narrow diagnostics: no entropy; `kl_to_base=0` reported when not measured.
@@ -93,5 +93,5 @@
 1. **Fix the five open defects:** F-01, F-04, F-18, F-19, F-21. Each is a few lines.
 2. **Adopt the chunked loss.**
 3. **Delete the dead and unused code.**
-4. **Replace the per-token decode loop** with batched `batch_repeat_interleave` decoding, and re-measure.
+4. **Replace the per-token decode loop:** use vLLM as the rollout engine where available, otherwise batched `batch_repeat_interleave` decoding with length-aware batching. Re-measure.
 5. **Run the prepared extended-learning plan** (`qualify.py extended-learning`; 3 seeds × 3 conditions, resumable) on a machine with more free RAM. Learning remains the unanswered question.

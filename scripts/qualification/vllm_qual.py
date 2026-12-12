@@ -47,7 +47,7 @@ def main():
                 t = time.perf_counter()
                 outs = llm.generate(prompts, sp, use_tqdm=False)
                 runs.append(time.perf_counter() - t)
-            toks = [[p.prompt_token_ids[-1]] + list(o.outputs[0].token_ids)[:S] for p, o in zip(prompts, outs)]
+            toks = [[p["prompt_token_ids"][-1]] + list(o.outputs[0].token_ids)[:S] for p, o in zip(prompts, outs)]
             ttft = [o.metrics.first_token_latency if getattr(o, "metrics", None) and hasattr(o.metrics, "first_token_latency") else None for o in outs]
             row = {"N": N, "P": P, "S": S, "prefix_caching": prefix_caching, "cold_s": runs[0],
                    "warm_median_s": sorted(runs[1:])[len(runs[1:]) // 2], "all_s": runs,
