@@ -1,0 +1,1433 @@
+{
+ "labels": {
+  "train": [
+   {
+    "task": "A-sum_of_squares-p1",
+    "correct": "B",
+    "valid_letters": [
+     "B"
+    ],
+    "passing_letters": [
+     "B",
+     "C"
+    ],
+    "prompt_tokens": 177
+   },
+   {
+    "task": "A-sum_of_squares-p2",
+    "correct": "B",
+    "valid_letters": [
+     "B"
+    ],
+    "passing_letters": [
+     "B",
+     "D"
+    ],
+    "prompt_tokens": 221
+   },
+   {
+    "task": "A-dedupe_order-p1",
+    "correct": "D",
+    "valid_letters": [
+     "D"
+    ],
+    "passing_letters": [
+     "A",
+     "D"
+    ],
+    "prompt_tokens": 232
+   },
+   {
+    "task": "A-dedupe_order-p2",
+    "correct": "B",
+    "valid_letters": [
+     "B"
+    ],
+    "passing_letters": [
+     "B",
+     "D"
+    ],
+    "prompt_tokens": 215
+   },
+   {
+    "task": "A-fibonacci-p1",
+    "correct": "B",
+    "valid_letters": [
+     "B"
+    ],
+    "passing_letters": [
+     "B",
+     "D"
+    ],
+    "prompt_tokens": 212
+   },
+   {
+    "task": "A-fibonacci-p2",
+    "correct": "A",
+    "valid_letters": [
+     "A"
+    ],
+    "passing_letters": [
+     "A",
+     "B"
+    ],
+    "prompt_tokens": 285
+   },
+   {
+    "task": "A-string_concat-p1",
+    "correct": "D",
+    "valid_letters": [
+     "D"
+    ],
+    "passing_letters": [
+     "C",
+     "D"
+    ],
+    "prompt_tokens": 244
+   },
+   {
+    "task": "A-string_concat-p2",
+    "correct": "C",
+    "valid_letters": [
+     "C"
+    ],
+    "passing_letters": [
+     "B",
+     "C"
+    ],
+    "prompt_tokens": 185
+   }
+  ],
+  "heldout": [
+   {
+    "task": "A-sum_of_squares-p4",
+    "correct": "A",
+    "valid_letters": [
+     "A"
+    ],
+    "passing_letters": [
+     "A",
+     "D"
+    ],
+    "prompt_tokens": 204
+   },
+   {
+    "task": "A-sum_of_squares-p6",
+    "correct": "A",
+    "valid_letters": [
+     "A"
+    ],
+    "passing_letters": [
+     "A",
+     "D"
+    ],
+    "prompt_tokens": 177
+   },
+   {
+    "task": "A-dedupe_order-p4",
+    "correct": "A",
+    "valid_letters": [
+     "A"
+    ],
+    "passing_letters": [
+     "A",
+     "D"
+    ],
+    "prompt_tokens": 188
+   },
+   {
+    "task": "A-dedupe_order-p6",
+    "correct": "B",
+    "valid_letters": [
+     "B"
+    ],
+    "passing_letters": [
+     "A",
+     "B"
+    ],
+    "prompt_tokens": 232
+   },
+   {
+    "task": "A-fibonacci-p4",
+    "correct": "D",
+    "valid_letters": [
+     "D"
+    ],
+    "passing_letters": [
+     "A",
+     "D"
+    ],
+    "prompt_tokens": 229
+   },
+   {
+    "task": "A-fibonacci-p6",
+    "correct": "B",
+    "valid_letters": [
+     "B"
+    ],
+    "passing_letters": [
+     "A",
+     "B"
+    ],
+    "prompt_tokens": 212
+   },
+   {
+    "task": "A-string_concat-p4",
+    "correct": "C",
+    "valid_letters": [
+     "C"
+    ],
+    "passing_letters": [
+     "B",
+     "C"
+    ],
+    "prompt_tokens": 171
+   },
+   {
+    "task": "A-string_concat-p6",
+    "correct": "A",
+    "valid_letters": [
+     "A"
+    ],
+    "passing_letters": [
+     "A",
+     "D"
+    ],
+    "prompt_tokens": 244
+   },
+   {
+    "task": "A-count_pairs_sum-p4",
+    "correct": "B",
+    "valid_letters": [
+     "B"
+    ],
+    "passing_letters": [
+     "B",
+     "D"
+    ],
+    "prompt_tokens": 352
+   },
+   {
+    "task": "A-count_pairs_sum-p6",
+    "correct": "C",
+    "valid_letters": [
+     "C"
+    ],
+    "passing_letters": [
+     "B",
+     "C"
+    ],
+    "prompt_tokens": 293
+   },
+   {
+    "task": "B-queue_pop_front-p4",
+    "correct": "B",
+    "valid_letters": [
+     "B"
+    ],
+    "passing_letters": [
+     "A",
+     "B"
+    ],
+    "prompt_tokens": 232
+   },
+   {
+    "task": "B-queue_pop_front-p6",
+    "correct": "A",
+    "valid_letters": [
+     "A"
+    ],
+    "passing_letters": [
+     "A",
+     "D"
+    ],
+    "prompt_tokens": 196
+   },
+   {
+    "task": "B-lock_contention-p4",
+    "correct": "A",
+    "valid_letters": [
+     "A"
+    ],
+    "passing_letters": [
+     "A",
+     "B"
+    ],
+    "prompt_tokens": 401
+   },
+   {
+    "task": "B-lock_contention-p6",
+    "correct": "D",
+    "valid_letters": [
+     "D"
+    ],
+    "passing_letters": [
+     "B",
+     "D"
+    ],
+    "prompt_tokens": 410
+   },
+   {
+    "task": "B-json_parse_dedup-p4",
+    "correct": "B",
+    "valid_letters": [
+     "B"
+    ],
+    "passing_letters": [
+     "B",
+     "D"
+    ],
+    "prompt_tokens": 195
+   },
+   {
+    "task": "B-json_parse_dedup-p6",
+    "correct": "C",
+    "valid_letters": [
+     "C"
+    ],
+    "passing_letters": [
+     "A",
+     "C"
+    ],
+    "prompt_tokens": 205
+   },
+   {
+    "task": "B-deep_vs_shallow_copy-p4",
+    "correct": "C",
+    "valid_letters": [
+     "C"
+    ],
+    "passing_letters": [
+     "A",
+     "C"
+    ],
+    "prompt_tokens": 153
+   },
+   {
+    "task": "B-deep_vs_shallow_copy-p6",
+    "correct": "C",
+    "valid_letters": [
+     "C"
+    ],
+    "passing_letters": [
+     "C",
+     "D"
+    ],
+    "prompt_tokens": 160
+   },
+   {
+    "task": "B-chunked_write-p4",
+    "correct": "B",
+    "valid_letters": [
+     "B"
+    ],
+    "passing_letters": [
+     "B",
+     "D"
+    ],
+    "prompt_tokens": 203
+   },
+   {
+    "task": "B-chunked_write-p6",
+    "correct": "C",
+    "valid_letters": [
+     "C"
+    ],
+    "passing_letters": [
+     "B",
+     "C"
+    ],
+    "prompt_tokens": 196
+   },
+   {
+    "task": "C-matmul-p4",
+    "correct": "C",
+    "valid_letters": [
+     "C"
+    ],
+    "passing_letters": [
+     "C",
+     "D"
+    ],
+    "prompt_tokens": 324
+   },
+   {
+    "task": "C-matmul-p6",
+    "correct": "D",
+    "valid_letters": [
+     "D"
+    ],
+    "passing_letters": [
+     "B",
+     "D"
+    ],
+    "prompt_tokens": 308
+   },
+   {
+    "task": "C-tokenize_text-p4",
+    "correct": "A",
+    "valid_letters": [],
+    "passing_letters": [
+     "A",
+     "D"
+    ],
+    "prompt_tokens": 267
+   },
+   {
+    "task": "C-tokenize_text-p6",
+    "correct": "A",
+    "valid_letters": [],
+    "passing_letters": [
+     "C",
+     "D"
+    ],
+    "prompt_tokens": 291
+   },
+   {
+    "task": "C-kv_cache_copy-p4",
+    "correct": "B",
+    "valid_letters": [
+     "B"
+    ],
+    "passing_letters": [
+     "A",
+     "B"
+    ],
+    "prompt_tokens": 274
+   },
+   {
+    "task": "C-kv_cache_copy-p6",
+    "correct": "C",
+    "valid_letters": [
+     "C"
+    ],
+    "passing_letters": [
+     "C",
+     "D"
+    ],
+    "prompt_tokens": 331
+   },
+   {
+    "task": "C-batching_overhead-p4",
+    "correct": "D",
+    "valid_letters": [
+     "D"
+    ],
+    "passing_letters": [
+     "B",
+     "D"
+    ],
+    "prompt_tokens": 251
+   },
+   {
+    "task": "C-batching_overhead-p6",
+    "correct": "D",
+    "valid_letters": [
+     "D"
+    ],
+    "passing_letters": [
+     "A",
+     "D"
+    ],
+    "prompt_tokens": 257
+   },
+   {
+    "task": "C-softmax-p4",
+    "correct": "A",
+    "valid_letters": [
+     "A"
+    ],
+    "passing_letters": [
+     "A",
+     "D"
+    ],
+    "prompt_tokens": 349
+   },
+   {
+    "task": "C-softmax-p6",
+    "correct": "C",
+    "valid_letters": [
+     "C"
+    ],
+    "passing_letters": [
+     "B",
+     "C"
+    ],
+    "prompt_tokens": 286
+   }
+  ]
+ },
+ "label_build_seconds": 82.7,
+ "heldout_no_valid_option": 2,
+ "always_letter_baseline": {
+  "A": {
+   "label": 9,
+   "verified": 7
+  },
+  "B": {
+   "label": 7,
+   "verified": 7
+  },
+  "C": {
+   "label": 9,
+   "verified": 9
+  },
+  "D": {
+   "label": 5,
+   "verified": 5
+  }
+ },
+ "before": {
+  "heldout": {
+   "entropy_nats": 0.4729,
+   "letter_mass": 0.9999,
+   "mean_letter_probs": {
+    "A": 0.8813,
+    "B": 0.0515,
+    "C": 0.0447,
+    "D": 0.0224
+   },
+   "greedy_distribution": {
+    "A": 30,
+    "B": 0,
+    "C": 0,
+    "D": 0
+   },
+   "label_success": 9,
+   "verified_success": 7
+  },
+  "train": {
+   "entropy_nats": 0.4749,
+   "letter_mass": 0.9999,
+   "mean_letter_probs": {
+    "A": 0.8809,
+    "B": 0.051,
+    "C": 0.0477,
+    "D": 0.0202
+   },
+   "greedy_distribution": {
+    "A": 8,
+    "B": 0,
+    "C": 0,
+    "D": 0
+   },
+   "label_success": 1,
+   "verified_success": 1
+  }
+ },
+ "rollout_groups": [
+  {
+   "task": "A-sum_of_squares-p1",
+   "choices": [
+    "A",
+    "A",
+    "A",
+    "C"
+   ],
+   "rewards": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tokens": [
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "C",
+     "<|im_end|>",
+     "\n"
+    ]
+   ],
+   "valid_letters": [
+    "B"
+   ]
+  },
+  {
+   "task": "A-sum_of_squares-p2",
+   "choices": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "rewards": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tokens": [
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ]
+   ],
+   "valid_letters": [
+    "B"
+   ]
+  },
+  {
+   "task": "A-dedupe_order-p1",
+   "choices": [
+    "A",
+    "D",
+    "A",
+    "A"
+   ],
+   "rewards": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "tokens": [
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "D",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ]
+   ],
+   "valid_letters": [
+    "D"
+   ]
+  },
+  {
+   "task": "A-dedupe_order-p2",
+   "choices": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "rewards": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tokens": [
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ]
+   ],
+   "valid_letters": [
+    "B"
+   ]
+  },
+  {
+   "task": "A-fibonacci-p1",
+   "choices": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "rewards": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tokens": [
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ]
+   ],
+   "valid_letters": [
+    "B"
+   ]
+  },
+  {
+   "task": "A-fibonacci-p2",
+   "choices": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "rewards": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tokens": [
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ]
+   ],
+   "valid_letters": [
+    "A"
+   ]
+  },
+  {
+   "task": "A-string_concat-p1",
+   "choices": [
+    "A",
+    "B",
+    "A",
+    "A"
+   ],
+   "rewards": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tokens": [
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "B",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ]
+   ],
+   "valid_letters": [
+    "D"
+   ]
+  },
+  {
+   "task": "A-string_concat-p2",
+   "choices": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "rewards": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tokens": [
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ],
+    [
+     "A",
+     "<|im_end|>",
+     "\n"
+    ]
+   ],
+   "valid_letters": [
+    "C"
+   ]
+  }
+ ],
+ "informative_groups": 1,
+ "generated_tokens": 96,
+ "conditions": {
+  "original_lr1e-3": {
+   "config": {
+    "lr": 0.001
+   },
+   "steps": [
+    {
+     "step": 0,
+     "groups_used": 1,
+     "grad_norm_preclip": 10.07077,
+     "update_norm": 0.312786,
+     "ratio_mean": [
+      1.000000774169691
+     ],
+     "clip_fraction": 0.0
+    },
+    {
+     "step": 1,
+     "groups_used": 1,
+     "grad_norm_preclip": 0.01535,
+     "update_norm": 0.357241,
+     "ratio_mean": [
+      4.46854347414952
+     ],
+     "clip_fraction": 0.3333333333333333
+    }
+   ],
+   "weight_change": {
+    "mean_rel_dW": 0.00634,
+    "max_rel_dW": 0.011706
+   },
+   "heldout": {
+    "entropy_nats": 1.1692,
+    "letter_mass": 0.9964,
+    "mean_letter_probs": {
+     "A": 0.1529,
+     "B": 0.118,
+     "C": 0.1588,
+     "D": 0.5666
+    },
+    "greedy_distribution": {
+     "A": 0,
+     "B": 0,
+     "C": 0,
+     "D": 30
+    },
+    "label_success": 5,
+    "verified_success": 5,
+    "kl_from_init_mean": 1.427,
+    "kl_from_init_max": 1.7989
+   },
+   "train": {
+    "entropy_nats": 1.2192,
+    "letter_mass": 0.9962,
+    "mean_letter_probs": {
+     "A": 0.15,
+     "B": 0.1302,
+     "C": 0.1801,
+     "D": 0.5359
+    },
+    "greedy_distribution": {
+     "A": 0,
+     "B": 0,
+     "C": 0,
+     "D": 8
+    },
+    "label_success": 2,
+    "verified_success": 2,
+    "kl_from_init_mean": 1.4168,
+    "kl_from_init_max": 1.5869
+   },
+   "seconds": 132.7
+  },
+  "lr3e-4": {
+   "config": {
+    "lr": 0.0003
+   },
+   "steps": [
+    {
+     "step": 0,
+     "groups_used": 1,
+     "grad_norm_preclip": 10.07077,
+     "update_norm": 0.093836,
+     "ratio_mean": [
+      1.000000774169691
+     ],
+     "clip_fraction": 0.0
+    },
+    {
+     "step": 1,
+     "groups_used": 1,
+     "grad_norm_preclip": 0.82831,
+     "update_norm": 0.123837,
+     "ratio_mean": [
+      1.4766690224039092
+     ],
+     "clip_fraction": 0.08333333333333333
+    }
+   ],
+   "weight_change": {
+    "mean_rel_dW": 0.002084,
+    "max_rel_dW": 0.003858
+   },
+   "heldout": {
+    "entropy_nats": 1.2253,
+    "letter_mass": 0.9986,
+    "mean_letter_probs": {
+     "A": 0.4463,
+     "B": 0.1239,
+     "C": 0.1341,
+     "D": 0.2943
+    },
+    "greedy_distribution": {
+     "A": 23,
+     "B": 0,
+     "C": 0,
+     "D": 7
+    },
+    "label_success": 9,
+    "verified_success": 8,
+    "kl_from_init_mean": 0.4716,
+    "kl_from_init_max": 0.6986
+   },
+   "train": {
+    "entropy_nats": 1.2508,
+    "letter_mass": 0.9987,
+    "mean_letter_probs": {
+     "A": 0.4439,
+     "B": 0.1325,
+     "C": 0.1497,
+     "D": 0.2727
+    },
+    "greedy_distribution": {
+     "A": 6,
+     "B": 0,
+     "C": 0,
+     "D": 2
+    },
+    "label_success": 0,
+    "verified_success": 0,
+    "kl_from_init_mean": 0.472,
+    "kl_from_init_max": 0.6858
+   },
+   "seconds": 146.7
+  },
+  "lr1e-4": {
+   "config": {
+    "lr": 0.0001
+   },
+   "steps": [
+    {
+     "step": 0,
+     "groups_used": 1,
+     "grad_norm_preclip": 10.07077,
+     "update_norm": 0.031279,
+     "ratio_mean": [
+      1.000000774169691
+     ],
+     "clip_fraction": 0.0
+    },
+    {
+     "step": 1,
+     "groups_used": 1,
+     "grad_norm_preclip": 0.55822,
+     "update_norm": 0.040291,
+     "ratio_mean": [
+      1.086227371834931
+     ],
+     "clip_fraction": 0.08333333333333333
+    }
+   ],
+   "weight_change": {
+    "mean_rel_dW": 0.00068,
+    "max_rel_dW": 0.001269
+   },
+   "heldout": {
+    "entropy_nats": 0.7556,
+    "letter_mass": 0.9997,
+    "mean_letter_probs": {
+     "A": 0.7754,
+     "B": 0.0806,
+     "C": 0.0748,
+     "D": 0.069
+    },
+    "greedy_distribution": {
+     "A": 30,
+     "B": 0,
+     "C": 0,
+     "D": 0
+    },
+    "label_success": 9,
+    "verified_success": 7,
+    "kl_from_init_mean": 0.0432,
+    "kl_from_init_max": 0.0746
+   },
+   "train": {
+    "entropy_nats": 0.7621,
+    "letter_mass": 0.9997,
+    "mean_letter_probs": {
+     "A": 0.7732,
+     "B": 0.0822,
+     "C": 0.0814,
+     "D": 0.0629
+    },
+    "greedy_distribution": {
+     "A": 8,
+     "B": 0,
+     "C": 0,
+     "D": 0
+    },
+    "label_success": 1,
+    "verified_success": 1,
+    "kl_from_init_mean": 0.0438,
+    "kl_from_init_max": 0.075
+   },
+   "seconds": 150.3
+  },
+  "lr5e-5": {
+   "config": {
+    "lr": 5e-05
+   },
+   "steps": [
+    {
+     "step": 0,
+     "groups_used": 1,
+     "grad_norm_preclip": 10.07077,
+     "update_norm": 0.015639,
+     "ratio_mean": [
+      1.000000774169691
+     ],
+     "clip_fraction": 0.0
+    },
+    {
+     "step": 1,
+     "groups_used": 1,
+     "grad_norm_preclip": 0.4958,
+     "update_norm": 0.019896,
+     "ratio_mean": [
+      1.0362309720228648
+     ],
+     "clip_fraction": 0.08333333333333333
+    }
+   ],
+   "weight_change": {
+    "mean_rel_dW": 0.000338,
+    "max_rel_dW": 0.000631
+   },
+   "heldout": {
+    "entropy_nats": 0.6066,
+    "letter_mass": 0.9998,
+    "mean_letter_probs": {
+     "A": 0.835,
+     "B": 0.0655,
+     "C": 0.0587,
+     "D": 0.0406
+    },
+    "greedy_distribution": {
+     "A": 30,
+     "B": 0,
+     "C": 0,
+     "D": 0
+    },
+    "label_success": 9,
+    "verified_success": 7,
+    "kl_from_init_mean": 0.01,
+    "kl_from_init_max": 0.0175
+   },
+   "train": {
+    "entropy_nats": 0.6108,
+    "letter_mass": 0.9998,
+    "mean_letter_probs": {
+     "A": 0.8337,
+     "B": 0.0659,
+     "C": 0.0634,
+     "D": 0.0369
+    },
+    "greedy_distribution": {
+     "A": 8,
+     "B": 0,
+     "C": 0,
+     "D": 0
+    },
+    "label_success": 1,
+    "verified_success": 1,
+    "kl_from_init_mean": 0.0101,
+    "kl_from_init_max": 0.0178
+   },
+   "seconds": 174.7
+  },
+  "lr1e-5": {
+   "config": {
+    "lr": 1e-05
+   },
+   "steps": [
+    {
+     "step": 0,
+     "groups_used": 1,
+     "grad_norm_preclip": 10.07077,
+     "update_norm": 0.003128,
+     "ratio_mean": [
+      1.000000774169691
+     ],
+     "clip_fraction": 0.0
+    },
+    {
+     "step": 1,
+     "groups_used": 1,
+     "grad_norm_preclip": 10.75073,
+     "update_norm": 0.004318,
+     "ratio_mean": [
+      1.0062831382109354
+     ],
+     "clip_fraction": 0.0
+    }
+   ],
+   "weight_change": {
+    "mean_rel_dW": 7.6e-05,
+    "max_rel_dW": 0.00014
+   },
+   "heldout": {
+    "entropy_nats": 0.4979,
+    "letter_mass": 0.9999,
+    "mean_letter_probs": {
+     "A": 0.8732,
+     "B": 0.0539,
+     "C": 0.0471,
+     "D": 0.0256
+    },
+    "greedy_distribution": {
+     "A": 30,
+     "B": 0,
+     "C": 0,
+     "D": 0
+    },
+    "label_success": 9,
+    "verified_success": 7,
+    "kl_from_init_mean": 0.0004,
+    "kl_from_init_max": 0.0007
+   },
+   "train": {
+    "entropy_nats": 0.5002,
+    "letter_mass": 0.9999,
+    "mean_letter_probs": {
+     "A": 0.8726,
+     "B": 0.0536,
+     "C": 0.0504,
+     "D": 0.0232
+    },
+    "greedy_distribution": {
+     "A": 8,
+     "B": 0,
+     "C": 0,
+     "D": 0
+    },
+    "label_success": 1,
+    "verified_success": 1,
+    "kl_from_init_mean": 0.0004,
+    "kl_from_init_max": 0.0007
+   },
+   "seconds": 190.8
+  },
+  "lr1e-3_eos_truncated": {
+   "config": {
+    "lr": 0.001,
+    "trunc": true
+   },
+   "steps": [
+    {
+     "step": 0,
+     "groups_used": 1,
+     "grad_norm_preclip": 15.10617,
+     "update_norm": 0.312787,
+     "ratio_mean": [
+      1.0000011613780613
+     ],
+     "clip_fraction": 0.0
+    },
+    {
+     "step": 1,
+     "groups_used": 1,
+     "grad_norm_preclip": 0.02301,
+     "update_norm": 0.361113,
+     "ratio_mean": [
+      6.2027312305538125
+     ],
+     "clip_fraction": 0.5
+    }
+   ],
+   "weight_change": {
+    "mean_rel_dW": 0.00633,
+    "max_rel_dW": 0.011693
+   },
+   "heldout": {
+    "entropy_nats": 1.1691,
+    "letter_mass": 0.9963,
+    "mean_letter_probs": {
+     "A": 0.1529,
+     "B": 0.1179,
+     "C": 0.1586,
+     "D": 0.5669
+    },
+    "greedy_distribution": {
+     "A": 0,
+     "B": 0,
+     "C": 0,
+     "D": 30
+    },
+    "label_success": 5,
+    "verified_success": 5,
+    "kl_from_init_mean": 1.4265,
+    "kl_from_init_max": 1.7962
+   },
+   "train": {
+    "entropy_nats": 1.2192,
+    "letter_mass": 0.9962,
+    "mean_letter_probs": {
+     "A": 0.1502,
+     "B": 0.1301,
+     "C": 0.1798,
+     "D": 0.5361
+    },
+    "greedy_distribution": {
+     "A": 0,
+     "B": 0,
+     "C": 0,
+     "D": 8
+    },
+    "label_success": 2,
+    "verified_success": 2,
+    "kl_from_init_mean": 1.4155,
+    "kl_from_init_max": 1.5816
+   },
+   "seconds": 190.9
+  },
+  "lr1e-3_flipped_advantages": {
+   "config": {
+    "lr": 0.001,
+    "flip": true
+   },
+   "steps": [
+    {
+     "step": 0,
+     "groups_used": 1,
+     "grad_norm_preclip": 10.07077,
+     "update_norm": 0.312786,
+     "ratio_mean": [
+      1.000000774169691
+     ],
+     "clip_fraction": 0.0
+    },
+    {
+     "step": 1,
+     "groups_used": 1,
+     "grad_norm_preclip": 0.02928,
+     "update_norm": 0.364887,
+     "ratio_mean": [
+      0.93623239090183
+     ],
+     "clip_fraction": 0.08333333333333333
+    }
+   ],
+   "weight_change": {
+    "mean_rel_dW": 0.006352,
+    "max_rel_dW": 0.011782
+   },
+   "heldout": {
+    "entropy_nats": 0.0001,
+    "letter_mass": 1.0,
+    "mean_letter_probs": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0
+    },
+    "greedy_distribution": {
+     "A": 30,
+     "B": 0,
+     "C": 0,
+     "D": 0
+    },
+    "label_success": 9,
+    "verified_success": 7,
+    "kl_from_init_mean": 1.2066,
+    "kl_from_init_max": 2.2001
+   },
+   "train": {
+    "entropy_nats": 0.0001,
+    "letter_mass": 1.0,
+    "mean_letter_probs": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0
+    },
+    "greedy_distribution": {
+     "A": 8,
+     "B": 0,
+     "C": 0,
+     "D": 0
+    },
+    "label_success": 1,
+    "verified_success": 1,
+    "kl_from_init_mean": 1.2115,
+    "kl_from_init_max": 2.1454
+   },
+   "seconds": 173.0
+  },
+  "sgd_lr1e-3": {
+   "config": {
+    "lr": 0.001,
+    "optim": "sgd"
+   },
+   "steps": [
+    {
+     "step": 0,
+     "groups_used": 1,
+     "grad_norm_preclip": 10.07077,
+     "update_norm": 0.001,
+     "ratio_mean": [
+      1.000000774169691
+     ],
+     "clip_fraction": 0.0
+    },
+    {
+     "step": 1,
+     "groups_used": 1,
+     "grad_norm_preclip": 10.62622,
+     "update_norm": 0.001,
+     "ratio_mean": [
+      1.0051556478585872
+     ],
+     "clip_fraction": 0.0
+    }
+   ],
+   "weight_change": {
+    "mean_rel_dW": 3.7e-05,
+    "max_rel_dW": 0.000195
+   },
+   "heldout": {
+    "entropy_nats": 0.4943,
+    "letter_mass": 0.9999,
+    "mean_letter_probs": {
+     "A": 0.8744,
+     "B": 0.0537,
+     "C": 0.0468,
+     "D": 0.0251
+    },
+    "greedy_distribution": {
+     "A": 30,
+     "B": 0,
+     "C": 0,
+     "D": 0
+    },
+    "label_success": 9,
+    "verified_success": 7,
+    "kl_from_init_mean": 0.0003,
+    "kl_from_init_max": 0.0005
+   },
+   "train": {
+    "entropy_nats": 0.4965,
+    "letter_mass": 0.9999,
+    "mean_letter_probs": {
+     "A": 0.8738,
+     "B": 0.0533,
+     "C": 0.0501,
+     "D": 0.0227
+    },
+    "greedy_distribution": {
+     "A": 8,
+     "B": 0,
+     "C": 0,
+     "D": 0
+    },
+    "label_success": 1,
+    "verified_success": 1,
+    "kl_from_init_mean": 0.0003,
+    "kl_from_init_max": 0.0005
+   },
+   "seconds": 196.0
+  }
+ },
+ "peak_rss_mb": 2061.13671875,
+ "env": {
+  "python": "3.13.15",
+  "torch": "2.14.0+cpu",
+  "transformers": "5.17.0",
+  "threads": 4,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel"
+ },
+ "saved_at": "2026-12-11 18:56:40"
+}

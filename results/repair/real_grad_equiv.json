@@ -1,0 +1,132 @@
+{
+ "groups": [
+  {
+   "family": "deps",
+   "G": 8,
+   "prompt_tokens": 95,
+   "response_tokens": [
+    10,
+    10,
+    9,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "advantages": [
+    1.0,
+    -1.0,
+    1.0,
+    -1.0,
+    1.0,
+    -1.0,
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "family": "config",
+   "G": 8,
+   "prompt_tokens": 76,
+   "response_tokens": [
+    5,
+    12,
+    6,
+    5,
+    7,
+    5,
+    14,
+    5
+   ],
+   "advantages": [
+    0.9998000399920016,
+    -0.9998000399920016,
+    0.9998000399920016,
+    -0.9998000399920016,
+    -0.9998000399920016,
+    -0.9998000399920016,
+    0.9998000399920016,
+    0.9998000399920016
+   ]
+  },
+  {
+   "family": "repair",
+   "G": 8,
+   "prompt_tokens": 139,
+   "response_tokens": [
+    3,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3,
+    2
+   ],
+   "advantages": [
+    2.6449515528887324,
+    -0.3778502218412475,
+    -0.3778502218412475,
+    -0.3778502218412475,
+    -0.3778502218412475,
+    -0.3778502218412475,
+    -0.3778502218412475,
+    -0.3778502218412475
+   ]
+  }
+ ],
+ "lora_params": 1081344,
+ "dense": {
+  "loss_ref": -0.009564734995365143,
+  "loss": -0.009565096348524094,
+  "loss_abs_diff": 3.6135315895080566e-07,
+  "grad_max_abs": 1.03730708360672e-05,
+  "grad_rel_l2": 3.279875748228725e-05,
+  "ref_grad_norm": 3.684911012649536,
+  "param_update_max_abs_diff": 0.0001933869207277894,
+  "adam_exp_avg_max_abs_diff": 1.0373187251389027e-06,
+  "post_update_logit_max_abs_diff": 0.0001277327537536621,
+  "post_update_greedy_equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "seconds": 15.019475299995975,
+  "ref_seconds": 76.10047109999869
+ },
+ "tree": {
+  "loss_ref": -0.009564734995365143,
+  "loss": -0.009564371779561043,
+  "loss_abs_diff": 3.632158041000366e-07,
+  "grad_max_abs": 1.5094876289367676e-05,
+  "grad_rel_l2": 3.408059102658427e-05,
+  "ref_grad_norm": 3.684911012649536,
+  "param_update_max_abs_diff": 0.0001932771410793066,
+  "adam_exp_avg_max_abs_diff": 1.5096738934516907e-06,
+  "post_update_logit_max_abs_diff": 0.00010061264038085938,
+  "post_update_greedy_equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "seconds": 21.612384599997313,
+  "ref_seconds": 76.10047109999869
+ },
+ "peak_rss_mb": 2384.3515625,
+ "env": {
+  "python": "3.13.15",
+  "torch": "2.14.0+cpu",
+  "transformers": "5.17.0",
+  "threads": 4,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel"
+ },
+ "saved_at": "2026-12-11 19:46:02"
+}

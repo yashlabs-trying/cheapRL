@@ -1,0 +1,11 @@
+........................................................................ [ 94%]
+....                                                                     [100%]Running teardown with pytest sessionfinish...
+
+============================== warnings summary ===============================
+tests/test_tree_attention.py::test_tree_logits_and_grads_match[2-5-lens0]
+  C:\Users\yashs\OneDrive\Desktop\cheapURL\cheapRL-repair\tests\test_tree_attention.py:66: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+    assert abs(float(l_ref) - float(l_den)) < 1e-12
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+exit=0

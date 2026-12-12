@@ -1,0 +1,917 @@
+{
+ "pilot": [
+  {
+   "G": 8,
+   "T": 0.7,
+   "groups": 24,
+   "informative": 7,
+   "succ": 29.0,
+   "samples": 192,
+   "tokens": 3651,
+   "seconds": 200.3442400999993,
+   "by_family": {
+    "deps": {
+     "groups": 16,
+     "informative": 4,
+     "succ": 7.0,
+     "samples": 128
+    },
+    "config": {
+     "groups": 8,
+     "informative": 3,
+     "succ": 22.0,
+     "samples": 64
+    }
+   },
+   "informative_group_rate": 0.2916666666666667,
+   "success_rate": 0.15104166666666666,
+   "mean_unique_answers": 4.208333333333333,
+   "sample_seconds_per_group": 8.347676670833303
+  },
+  {
+   "G": 8,
+   "T": 1.0,
+   "groups": 24,
+   "informative": 6,
+   "succ": 24.0,
+   "samples": 192,
+   "tokens": 3843,
+   "seconds": 216.75271559999965,
+   "by_family": {
+    "deps": {
+     "groups": 16,
+     "informative": 2,
+     "succ": 5.0,
+     "samples": 128
+    },
+    "config": {
+     "groups": 8,
+     "informative": 4,
+     "succ": 19.0,
+     "samples": 64
+    }
+   },
+   "informative_group_rate": 0.25,
+   "success_rate": 0.125,
+   "mean_unique_answers": 5.333333333333333,
+   "sample_seconds_per_group": 9.031363149999985
+  },
+  {
+   "G": 8,
+   "T": 1.2,
+   "groups": 24,
+   "informative": 8,
+   "succ": 20.0,
+   "samples": 192,
+   "tokens": 4331,
+   "seconds": 233.4974873000392,
+   "by_family": {
+    "deps": {
+     "groups": 16,
+     "informative": 3,
+     "succ": 6.0,
+     "samples": 128
+    },
+    "config": {
+     "groups": 8,
+     "informative": 5,
+     "succ": 14.0,
+     "samples": 64
+    }
+   },
+   "informative_group_rate": 0.3333333333333333,
+   "success_rate": 0.10416666666666667,
+   "mean_unique_answers": 6.25,
+   "sample_seconds_per_group": 9.729061970834968
+  },
+  {
+   "G": 16,
+   "T": 1.0,
+   "groups": 24,
+   "informative": 9,
+   "succ": 47.0,
+   "samples": 384,
+   "tokens": 6091,
+   "seconds": 271.20199459999276,
+   "by_family": {
+    "deps": {
+     "groups": 16,
+     "informative": 4,
+     "succ": 9.0,
+     "samples": 256
+    },
+    "config": {
+     "groups": 8,
+     "informative": 5,
+     "succ": 38.0,
+     "samples": 128
+    }
+   },
+   "informative_group_rate": 0.375,
+   "success_rate": 0.12239583333333333,
+   "mean_unique_answers": 9.166666666666666,
+   "sample_seconds_per_group": 11.300083108333032
+  }
+ ],
+ "frozen_eval": {
+  "dev": {
+   "n": 32,
+   "ok": 13,
+   "ok_first": 13,
+   "by_family": {
+    "deps": {
+     "n": 8,
+     "ok": 0,
+     "ok_first": 0
+    },
+    "config": {
+     "n": 8,
+     "ok": 5,
+     "ok_first": 5
+    },
+    "repair": {
+     "n": 8,
+     "ok": 4,
+     "ok_first": 4
+    },
+    "repair_ood": {
+     "n": 8,
+     "ok": 4,
+     "ok_first": 4
+    }
+   },
+   "rows": [
+    {
+     "task": "deps-dev-0",
+     "family": "deps",
+     "answer": "stdlib, vm, lexer, opt",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-dev-1",
+     "family": "deps",
+     "answer": "ast, codegen, lexer, vm, repl, gc",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-dev-2",
+     "family": "deps",
+     "answer": "ast, opt, repl",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-dev-3",
+     "family": "deps",
+     "answer": "vm, stdlib, lexer, repl, ast",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-dev-4",
+     "family": "deps",
+     "answer": "stdlib, codegen, ast, lexer, parser",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-dev-5",
+     "family": "deps",
+     "answer": "vm, stdlib, parser",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-dev-6",
+     "family": "deps",
+     "answer": "stdlib,opt,lexer,repl",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-dev-7",
+     "family": "deps",
+     "answer": "vm, lexer, parser, ast",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "config-dev-0",
+     "family": "config",
+     "answer": "workers=4, port=70001, log_level",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "config-dev-1",
+     "family": "config",
+     "answer": "port=2200",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "config-dev-2",
+     "family": "config",
+     "answer": "batch_size=256",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "config-dev-3",
+     "family": "config",
+     "answer": "retries=10, timeout_s=30, workers=",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "config-dev-4",
+     "family": "config",
+     "answer": "batch_size=1",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "config-dev-5",
+     "family": "config",
+     "answer": "log_level=DEBUG",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "config-dev-6",
+     "family": "config",
+     "answer": "log_level=DEBUG",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "config-dev-7",
+     "family": "config",
+     "answer": "batch_size=16",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "repair-dev-0",
+     "family": "repair",
+     "answer": "B",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "repair-dev-1",
+     "family": "repair",
+     "answer": "A",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-dev-2",
+     "family": "repair",
+     "answer": "B",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "repair-dev-3",
+     "family": "repair",
+     "answer": "B",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "repair-dev-4",
+     "family": "repair",
+     "answer": "A)",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-dev-5",
+     "family": "repair",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-dev-6",
+     "family": "repair",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-dev-7",
+     "family": "repair",
+     "answer": "B) line",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "repair_ood-dev-0",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-dev-1",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "repair_ood-dev-2",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "repair_ood-dev-3",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-dev-4",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-dev-5",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-dev-6",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "repair_ood-dev-7",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok_first": true,
+     "ok": true
+    }
+   ],
+   "seconds": 167.06,
+   "generated_tokens": 190
+  },
+  "test": {
+   "n": 64,
+   "ok": 12,
+   "ok_first": 12,
+   "by_family": {
+    "deps": {
+     "n": 16,
+     "ok": 2,
+     "ok_first": 2
+    },
+    "config": {
+     "n": 16,
+     "ok": 6,
+     "ok_first": 6
+    },
+    "repair": {
+     "n": 16,
+     "ok": 2,
+     "ok_first": 2
+    },
+    "repair_ood": {
+     "n": 16,
+     "ok": 2,
+     "ok_first": 2
+    }
+   },
+   "rows": [
+    {
+     "task": "deps-test-0",
+     "family": "deps",
+     "answer": "shell, log, mem",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-test-1",
+     "family": "deps",
+     "answer": "log, mem, net, shell",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-test-2",
+     "family": "deps",
+     "answer": "kernel, log, init, mem",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-test-3",
+     "family": "deps",
+     "answer": "net, mem, driver, shell",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-test-4",
+     "family": "deps",
+     "answer": "mem, init, net, driver, shell",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-test-5",
+     "family": "deps",
+     "answer": "init, net, mem, log",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "deps-test-6",
+     "family": "deps",
+     "answer": "fs, net, init, driver",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-test-7",
+     "family": "deps",
+     "answer": "fs, driver, init, mem",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-test-8",
+     "family": "deps",
+     "answer": "net, log, kernel, driver",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-test-9",
+     "family": "deps",
+     "answer": "shell, net, mem, kernel",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-test-10",
+     "family": "deps",
+     "answer": "net, kernel, log, mem",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-test-11",
+     "family": "deps",
+     "answer": "kernel, fs, driver",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-test-12",
+     "family": "deps",
+     "answer": "kernel, log, driver, init, net",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-test-13",
+     "family": "deps",
+     "answer": "kernel, mem, init, net, shell",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-test-14",
+     "family": "deps",
+     "answer": "kernel, init, fs, shell",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "deps-test-15",
+     "family": "deps",
+     "answer": "net, log, shell",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "config-test-0",
+     "family": "config",
+     "answer": "workers=4, batch_size=96",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "config-test-1",
+     "family": "config",
+     "answer": "port=8080,timeout_s=10",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "config-test-2",
+     "family": "config",
+     "answer": "workers=16",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "config-test-3",
+     "family": "config",
+     "answer": "log_level=INFO",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "config-test-4",
+     "family": "config",
+     "answer": "retries=5",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "config-test-5",
+     "family": "config",
+     "answer": "workers=4,log_level=DEBUG",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "config-test-6",
+     "family": "config",
+     "answer": "workers=4",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "config-test-7",
+     "family": "config",
+     "answer": "workers=2",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "config-test-8",
+     "family": "config",
+     "answer": "port=70000",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "config-test-9",
+     "family": "config",
+     "answer": "workers=32",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "config-test-10",
+     "family": "config",
+     "answer": "workers=2",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "config-test-11",
+     "family": "config",
+     "answer": "config.ini:",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "config-test-12",
+     "family": "config",
+     "answer": "The line that fixes the issue is:",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "config-test-13",
+     "family": "config",
+     "answer": "log_level=INFO",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "config-test-14",
+     "family": "config",
+     "answer": "port=22",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "config-test-15",
+     "family": "config",
+     "answer": "workers=4,retries=-2",
+     "ok_first": false,
+     "ok": false
+    },
+    {
+     "task": "repair-test-0",
+     "family": "repair",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-test-1",
+     "family": "repair",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-test-2",
+     "family": "repair",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-test-3",
+     "family": "repair",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-test-4",
+     "family": "repair",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-test-5",
+     "family": "repair",
+     "answer": "B) line",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "repair-test-6",
+     "family": "repair",
+     "answer": "B",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "repair-test-7",
+     "family": "repair",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-test-8",
+     "family": "repair",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-test-9",
+     "family": "repair",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-test-10",
+     "family": "repair",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-test-11",
+     "family": "repair",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-test-12",
+     "family": "repair",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-test-13",
+     "family": "repair",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-test-14",
+     "family": "repair",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair-test-15",
+     "family": "repair",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-0",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-1",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-2",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-3",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-4",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-5",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-6",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-7",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-8",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-9",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-10",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-11",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok_first": true,
+     "ok": true
+    },
+    {
+     "task": "repair_ood-test-12",
+     "family": "repair_ood",
+     "answer": "A)",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-13",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-14",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok_first": false,
+     "ok": false,
+     "answer2": "B"
+    },
+    {
+     "task": "repair_ood-test-15",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok_first": true,
+     "ok": true
+    }
+   ],
+   "seconds": 334.5,
+   "generated_tokens": 381
+  }
+ },
+ "position_baseline": {
+  "dev": {
+   "A": 1,
+   "B": 8,
+   "C": 5,
+   "D": 2
+  },
+  "test": {
+   "A": 9,
+   "B": 4,
+   "C": 9,
+   "D": 10
+  }
+ },
+ "verifier": {
+  "calls": 455,
+  "hits": 685,
+  "seconds": 178.11864220014104
+ },
+ "peak_rss_mb": 1947.34765625,
+ "env": {
+  "python": "3.13.15",
+  "torch": "2.14.0+cpu",
+  "transformers": "5.17.0",
+  "threads": 4,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel"
+ },
+ "saved_at": "2026-12-11 19:34:12"
+}

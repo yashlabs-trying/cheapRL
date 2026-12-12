@@ -1,0 +1,597 @@
+{
+ "rows": [
+  {
+   "task": "D-stale_cache_invalidation-p4",
+   "mode": "independent",
+   "tier": "cheap",
+   "wall_s": 25.214741600000707,
+   "ok": true,
+   "subprocesses": 16,
+   "times_s": {
+    "hash_tree": 0.22142,
+    "fsenv.digest": 0.22184,
+    "subprocess:check": 17.08504,
+    "run_check(subprocess)": 17.08608
+   },
+   "counts": {
+    "hash_tree": 9,
+    "fsenv.digest": 9,
+    "subprocess:check": 16,
+    "run_check(subprocess)": 16
+   }
+  },
+  {
+   "task": "D-stale_cache_invalidation-p4",
+   "mode": "cache",
+   "tier": "cheap",
+   "wall_s": 9.366042599998764,
+   "ok": true,
+   "subprocesses": 9,
+   "times_s": {
+    "hash_tree": 0.26537,
+    "fsenv.digest": 0.10996,
+    "fsenv.snapshot": 0.01018,
+    "store.put(fsync+sqlite)": 0.26513,
+    "store.get(verify)": 0.2279,
+    "fsenv.restore": 0.05522,
+    "fsenv.clone": 0.12188,
+    "build_dependency_set(incl hash)": 0.17807,
+    "subprocess:check": 6.3868,
+    "cache.test(total)": 3.89946,
+    "run_check(subprocess)": 2.91645,
+    "subprocess:py_compile": 1.85155,
+    "cache.build(total)": 1.95856
+   },
+   "counts": {
+    "hash_tree": 33,
+    "fsenv.digest": 9,
+    "fsenv.snapshot": 1,
+    "store.put(fsync+sqlite)": 19,
+    "store.get(verify)": 38,
+    "fsenv.restore": 1,
+    "fsenv.clone": 8,
+    "build_dependency_set(incl hash)": 24,
+    "subprocess:check": 10,
+    "cache.test(total)": 16,
+    "run_check(subprocess)": 5,
+    "subprocess:py_compile": 4,
+    "cache.build(total)": 8
+   }
+  },
+  {
+   "task": "A-dedupe_order-p1",
+   "mode": "cache",
+   "tier": "cheap",
+   "wall_s": 10.119891599999391,
+   "ok": true,
+   "subprocesses": 9,
+   "times_s": {
+    "hash_tree": 0.30766,
+    "fsenv.digest": 0.08543,
+    "fsenv.snapshot": 0.00277,
+    "store.put(fsync+sqlite)": 0.48135,
+    "store.get(verify)": 0.32622,
+    "fsenv.restore": 0.01066,
+    "fsenv.clone": 0.11893,
+    "build_dependency_set(incl hash)": 0.26192,
+    "subprocess:check": 5.56346,
+    "cache.test(total)": 3.59099,
+    "run_check(subprocess)": 2.83107,
+    "subprocess:py_compile": 2.96483,
+    "cache.build(total)": 3.10515
+   },
+   "counts": {
+    "hash_tree": 33,
+    "fsenv.digest": 9,
+    "fsenv.snapshot": 1,
+    "store.put(fsync+sqlite)": 19,
+    "store.get(verify)": 38,
+    "fsenv.restore": 1,
+    "fsenv.clone": 8,
+    "build_dependency_set(incl hash)": 24,
+    "subprocess:check": 10,
+    "cache.test(total)": 16,
+    "run_check(subprocess)": 5,
+    "subprocess:py_compile": 4,
+    "cache.build(total)": 8
+   }
+  },
+  {
+   "task": "A-dedupe_order-p1",
+   "mode": "independent",
+   "tier": "cheap",
+   "wall_s": 9.090560600001481,
+   "ok": true,
+   "subprocesses": 16,
+   "times_s": {
+    "hash_tree": 0.07706,
+    "fsenv.digest": 0.07743,
+    "subprocess:check": 8.74107,
+    "run_check(subprocess)": 8.7424
+   },
+   "counts": {
+    "hash_tree": 9,
+    "fsenv.digest": 9,
+    "subprocess:check": 16,
+    "run_check(subprocess)": 16
+   }
+  },
+  {
+   "task": "B-queue_pop_front-p1",
+   "mode": "independent",
+   "tier": "cheap",
+   "wall_s": 10.465753500000574,
+   "ok": true,
+   "subprocesses": 16,
+   "times_s": {
+    "hash_tree": 0.07508,
+    "fsenv.digest": 0.07543,
+    "subprocess:check": 10.05887,
+    "run_check(subprocess)": 10.06
+   },
+   "counts": {
+    "hash_tree": 9,
+    "fsenv.digest": 9,
+    "subprocess:check": 16,
+    "run_check(subprocess)": 16
+   }
+  },
+  {
+   "task": "B-queue_pop_front-p1",
+   "mode": "cache",
+   "tier": "cheap",
+   "wall_s": 13.207431999995606,
+   "ok": true,
+   "subprocesses": 9,
+   "times_s": {
+    "hash_tree": 0.26598,
+    "fsenv.digest": 0.09057,
+    "fsenv.snapshot": 0.00265,
+    "store.put(fsync+sqlite)": 2.36038,
+    "store.get(verify)": 0.2146,
+    "fsenv.restore": 0.01131,
+    "fsenv.clone": 0.08492,
+    "build_dependency_set(incl hash)": 0.19882,
+    "subprocess:check": 6.78499,
+    "cache.test(total)": 5.28499,
+    "run_check(subprocess)": 3.73865,
+    "subprocess:py_compile": 2.9255,
+    "cache.build(total)": 3.60253
+   },
+   "counts": {
+    "hash_tree": 33,
+    "fsenv.digest": 9,
+    "fsenv.snapshot": 1,
+    "store.put(fsync+sqlite)": 19,
+    "store.get(verify)": 38,
+    "fsenv.restore": 1,
+    "fsenv.clone": 8,
+    "build_dependency_set(incl hash)": 24,
+    "subprocess:check": 10,
+    "cache.test(total)": 16,
+    "run_check(subprocess)": 5,
+    "subprocess:py_compile": 4,
+    "cache.build(total)": 8
+   }
+  },
+  {
+   "task": "A-sum_of_squares-p4",
+   "mode": "cache",
+   "tier": "cheap",
+   "wall_s": 6.551175599997805,
+   "ok": true,
+   "subprocesses": 9,
+   "times_s": {
+    "hash_tree": 0.20749,
+    "fsenv.digest": 0.06734,
+    "fsenv.snapshot": 0.0047,
+    "store.put(fsync+sqlite)": 0.21097,
+    "store.get(verify)": 0.17646,
+    "fsenv.restore": 0.01171,
+    "fsenv.clone": 0.08098,
+    "build_dependency_set(incl hash)": 0.1658,
+    "subprocess:check": 4.11391,
+    "cache.test(total)": 2.5094,
+    "run_check(subprocess)": 1.94189,
+    "subprocess:py_compile": 1.59369,
+    "cache.build(total)": 1.6838
+   },
+   "counts": {
+    "hash_tree": 33,
+    "fsenv.digest": 9,
+    "fsenv.snapshot": 1,
+    "store.put(fsync+sqlite)": 19,
+    "store.get(verify)": 38,
+    "fsenv.restore": 1,
+    "fsenv.clone": 8,
+    "build_dependency_set(incl hash)": 24,
+    "subprocess:check": 10,
+    "cache.test(total)": 16,
+    "run_check(subprocess)": 5,
+    "subprocess:py_compile": 4,
+    "cache.build(total)": 8
+   }
+  },
+  {
+   "task": "A-sum_of_squares-p4",
+   "mode": "independent",
+   "tier": "cheap",
+   "wall_s": 8.323165699999663,
+   "ok": true,
+   "subprocesses": 16,
+   "times_s": {
+    "hash_tree": 0.07592,
+    "fsenv.digest": 0.07622,
+    "subprocess:check": 8.08948,
+    "run_check(subprocess)": 8.09053
+   },
+   "counts": {
+    "hash_tree": 9,
+    "fsenv.digest": 9,
+    "subprocess:check": 16,
+    "run_check(subprocess)": 16
+   }
+  },
+  {
+   "task": "E-config_search-p2",
+   "mode": "independent",
+   "tier": "cheap",
+   "wall_s": 6.717129600001499,
+   "ok": true,
+   "subprocesses": 16,
+   "times_s": {
+    "hash_tree": 0.05793,
+    "fsenv.digest": 0.05822,
+    "subprocess:check": 6.50319,
+    "run_check(subprocess)": 6.5043
+   },
+   "counts": {
+    "hash_tree": 9,
+    "fsenv.digest": 9,
+    "subprocess:check": 16,
+    "run_check(subprocess)": 16
+   }
+  },
+  {
+   "task": "E-config_search-p2",
+   "mode": "cache",
+   "tier": "cheap",
+   "wall_s": 7.1721562999955495,
+   "ok": true,
+   "subprocesses": 9,
+   "times_s": {
+    "hash_tree": 0.1657,
+    "fsenv.digest": 0.04442,
+    "fsenv.snapshot": 0.00508,
+    "store.put(fsync+sqlite)": 0.23491,
+    "store.get(verify)": 0.16939,
+    "fsenv.restore": 0.01378,
+    "fsenv.clone": 0.08536,
+    "build_dependency_set(incl hash)": 0.14106,
+    "subprocess:check": 4.07022,
+    "cache.test(total)": 2.24026,
+    "run_check(subprocess)": 2.1694,
+    "subprocess:py_compile": 2.28622,
+    "cache.build(total)": 2.38147
+   },
+   "counts": {
+    "hash_tree": 33,
+    "fsenv.digest": 9,
+    "fsenv.snapshot": 1,
+    "store.put(fsync+sqlite)": 19,
+    "store.get(verify)": 38,
+    "fsenv.restore": 1,
+    "fsenv.clone": 8,
+    "build_dependency_set(incl hash)": 24,
+    "subprocess:check": 10,
+    "cache.test(total)": 16,
+    "run_check(subprocess)": 5,
+    "subprocess:py_compile": 4,
+    "cache.build(total)": 8
+   }
+  },
+  {
+   "task": "A-sum_of_squares-p6",
+   "mode": "cache",
+   "tier": "cheap",
+   "wall_s": 6.67816170000151,
+   "ok": true,
+   "subprocesses": 9,
+   "times_s": {
+    "hash_tree": 0.20265,
+    "fsenv.digest": 0.06182,
+    "fsenv.snapshot": 0.00514,
+    "store.put(fsync+sqlite)": 0.22263,
+    "store.get(verify)": 0.17479,
+    "fsenv.restore": 0.01062,
+    "fsenv.clone": 0.08034,
+    "build_dependency_set(incl hash)": 0.16308,
+    "subprocess:check": 4.13167,
+    "cache.test(total)": 2.40656,
+    "run_check(subprocess)": 2.07081,
+    "subprocess:py_compile": 1.70313,
+    "cache.build(total)": 1.79998
+   },
+   "counts": {
+    "hash_tree": 33,
+    "fsenv.digest": 9,
+    "fsenv.snapshot": 1,
+    "store.put(fsync+sqlite)": 19,
+    "store.get(verify)": 38,
+    "fsenv.restore": 1,
+    "fsenv.clone": 8,
+    "build_dependency_set(incl hash)": 24,
+    "subprocess:check": 10,
+    "cache.test(total)": 16,
+    "run_check(subprocess)": 5,
+    "subprocess:py_compile": 4,
+    "cache.build(total)": 8
+   }
+  },
+  {
+   "task": "A-sum_of_squares-p6",
+   "mode": "independent",
+   "tier": "cheap",
+   "wall_s": 6.560204299996258,
+   "ok": true,
+   "subprocesses": 16,
+   "times_s": {
+    "hash_tree": 0.06664,
+    "fsenv.digest": 0.06695,
+    "subprocess:check": 6.371,
+    "run_check(subprocess)": 6.37209
+   },
+   "counts": {
+    "hash_tree": 9,
+    "fsenv.digest": 9,
+    "subprocess:check": 16,
+    "run_check(subprocess)": 16
+   }
+  },
+  {
+   "task": "D-race_condition-p6",
+   "mode": "independent",
+   "tier": "expensive",
+   "wall_s": 12.72116079999978,
+   "ok": true,
+   "subprocesses": 16,
+   "times_s": {
+    "hash_tree": 0.05127,
+    "fsenv.digest": 0.05158,
+    "subprocess:check": 12.52736,
+    "run_check(subprocess)": 12.52854
+   },
+   "counts": {
+    "hash_tree": 9,
+    "fsenv.digest": 9,
+    "subprocess:check": 16,
+    "run_check(subprocess)": 16
+   }
+  },
+  {
+   "task": "D-race_condition-p6",
+   "mode": "cache",
+   "tier": "expensive",
+   "wall_s": 10.748398499999894,
+   "ok": true,
+   "subprocesses": 9,
+   "times_s": {
+    "hash_tree": 0.20337,
+    "fsenv.digest": 0.07102,
+    "fsenv.snapshot": 0.00363,
+    "store.put(fsync+sqlite)": 0.22001,
+    "store.get(verify)": 0.20592,
+    "fsenv.restore": 0.01614,
+    "fsenv.clone": 0.08044,
+    "build_dependency_set(incl hash)": 0.1557,
+    "subprocess:check": 7.77313,
+    "cache.test(total)": 4.04664,
+    "run_check(subprocess)": 4.08566,
+    "subprocess:py_compile": 2.10525,
+    "cache.build(total)": 2.20375
+   },
+   "counts": {
+    "hash_tree": 33,
+    "fsenv.digest": 9,
+    "fsenv.snapshot": 1,
+    "store.put(fsync+sqlite)": 19,
+    "store.get(verify)": 38,
+    "fsenv.restore": 1,
+    "fsenv.clone": 8,
+    "build_dependency_set(incl hash)": 24,
+    "subprocess:check": 10,
+    "cache.test(total)": 16,
+    "run_check(subprocess)": 5,
+    "subprocess:py_compile": 4,
+    "cache.build(total)": 8
+   }
+  },
+  {
+   "task": "A-dedupe_order-p4",
+   "mode": "cache",
+   "tier": "expensive",
+   "wall_s": 9.685147500000312,
+   "ok": true,
+   "subprocesses": 9,
+   "times_s": {
+    "hash_tree": 0.17417,
+    "fsenv.digest": 0.05264,
+    "fsenv.snapshot": 0.00388,
+    "store.put(fsync+sqlite)": 0.25046,
+    "store.get(verify)": 0.1874,
+    "fsenv.restore": 0.00856,
+    "fsenv.clone": 0.08224,
+    "build_dependency_set(incl hash)": 0.15148,
+    "subprocess:check": 6.88051,
+    "cache.test(total)": 3.85555,
+    "run_check(subprocess)": 3.40328,
+    "subprocess:py_compile": 1.93911,
+    "cache.build(total)": 2.0374
+   },
+   "counts": {
+    "hash_tree": 33,
+    "fsenv.digest": 9,
+    "fsenv.snapshot": 1,
+    "store.put(fsync+sqlite)": 19,
+    "store.get(verify)": 38,
+    "fsenv.restore": 1,
+    "fsenv.clone": 8,
+    "build_dependency_set(incl hash)": 24,
+    "subprocess:check": 10,
+    "cache.test(total)": 16,
+    "run_check(subprocess)": 5,
+    "subprocess:py_compile": 4,
+    "cache.build(total)": 8
+   }
+  },
+  {
+   "task": "A-dedupe_order-p4",
+   "mode": "independent",
+   "tier": "expensive",
+   "wall_s": 12.413025999994716,
+   "ok": true,
+   "subprocesses": 16,
+   "times_s": {
+    "hash_tree": 0.0611,
+    "fsenv.digest": 0.06294,
+    "subprocess:check": 12.21966,
+    "run_check(subprocess)": 12.22101
+   },
+   "counts": {
+    "hash_tree": 9,
+    "fsenv.digest": 9,
+    "subprocess:check": 16,
+    "run_check(subprocess)": 16
+   }
+  },
+  {
+   "task": "C-matmul-p4",
+   "mode": "independent",
+   "tier": "expensive",
+   "wall_s": 19.23864109999704,
+   "ok": true,
+   "subprocesses": 16,
+   "times_s": {
+    "hash_tree": 0.06437,
+    "fsenv.digest": 0.06469,
+    "subprocess:check": 19.04131,
+    "run_check(subprocess)": 19.04239
+   },
+   "counts": {
+    "hash_tree": 9,
+    "fsenv.digest": 9,
+    "subprocess:check": 16,
+    "run_check(subprocess)": 16
+   }
+  },
+  {
+   "task": "C-matmul-p4",
+   "mode": "cache",
+   "tier": "expensive",
+   "wall_s": 15.166351699997904,
+   "ok": true,
+   "subprocesses": 9,
+   "times_s": {
+    "hash_tree": 0.20603,
+    "fsenv.digest": 0.05394,
+    "fsenv.snapshot": 0.00259,
+    "store.put(fsync+sqlite)": 1.38802,
+    "store.get(verify)": 0.98594,
+    "fsenv.restore": 0.01368,
+    "fsenv.clone": 0.15914,
+    "build_dependency_set(incl hash)": 0.17685,
+    "subprocess:check": 10.23781,
+    "cache.test(total)": 6.82198,
+    "run_check(subprocess)": 5.34056,
+    "subprocess:py_compile": 1.90898,
+    "cache.build(total)": 2.50705
+   },
+   "counts": {
+    "hash_tree": 33,
+    "fsenv.digest": 9,
+    "fsenv.snapshot": 1,
+    "store.put(fsync+sqlite)": 19,
+    "store.get(verify)": 38,
+    "fsenv.restore": 1,
+    "fsenv.clone": 8,
+    "build_dependency_set(incl hash)": 24,
+    "subprocess:check": 10,
+    "cache.test(total)": 16,
+    "run_check(subprocess)": 5,
+    "subprocess:py_compile": 4,
+    "cache.build(total)": 8
+   }
+  },
+  {
+   "task": "C-matmul-p6",
+   "mode": "cache",
+   "tier": "expensive",
+   "wall_s": 17.7805373999945,
+   "ok": true,
+   "subprocesses": 9,
+   "times_s": {
+    "hash_tree": 0.20323,
+    "fsenv.digest": 0.05893,
+    "fsenv.snapshot": 0.00572,
+    "store.put(fsync+sqlite)": 0.25719,
+    "store.get(verify)": 0.33689,
+    "fsenv.restore": 0.01588,
+    "fsenv.clone": 0.08453,
+    "build_dependency_set(incl hash)": 0.16817,
+    "subprocess:check": 14.87819,
+    "cache.test(total)": 7.94842,
+    "run_check(subprocess)": 7.31973,
+    "subprocess:py_compile": 1.73443,
+    "cache.build(total)": 1.84243
+   },
+   "counts": {
+    "hash_tree": 33,
+    "fsenv.digest": 9,
+    "fsenv.snapshot": 1,
+    "store.put(fsync+sqlite)": 19,
+    "store.get(verify)": 38,
+    "fsenv.restore": 1,
+    "fsenv.clone": 8,
+    "build_dependency_set(incl hash)": 24,
+    "subprocess:check": 10,
+    "cache.test(total)": 16,
+    "run_check(subprocess)": 5,
+    "subprocess:py_compile": 4,
+    "cache.build(total)": 8
+   }
+  },
+  {
+   "task": "C-matmul-p6",
+   "mode": "independent",
+   "tier": "expensive",
+   "wall_s": 28.762150399998063,
+   "ok": true,
+   "subprocesses": 16,
+   "times_s": {
+    "hash_tree": 0.0554,
+    "fsenv.digest": 0.05585,
+    "subprocess:check": 28.56368,
+    "run_check(subprocess)": 28.56485
+   },
+   "counts": {
+    "hash_tree": 9,
+    "fsenv.digest": 9,
+    "subprocess:check": 16,
+    "run_check(subprocess)": 16
+   }
+  }
+ ],
+ "pyc_probe": {
+  "restored_pyc_rewritten_by_import": false,
+  "meaning": "restored build output was used"
+ },
+ "env": {
+  "python": "3.13.15",
+  "torch": "2.14.0+cpu",
+  "transformers": "5.17.0",
+  "threads": 4,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel"
+ },
+ "saved_at": "2026-12-11 20:28:08"
+}

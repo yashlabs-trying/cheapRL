@@ -162,10 +162,15 @@ class TaskResult:
 
 
 class BenchEngine:
-    def __init__(self, root: str | os.PathLike):
+    """`repaired=True` applies the measured cache repairs (CACHE_PROFITABILITY.md):
+    non-durable cache store (digest-verified reads), one execution per miss, and no
+    separate build subprocess for interpreted Python (the check compiles anyway)."""
+
+    def __init__(self, root: str | os.PathLike, *, repaired: bool = False):
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
-        self.store = ArtifactStore(self.root / "artifacts", budget_bytes=2 << 30)
+        self.repaired = repaired
+        self.store = ArtifactStore(self.root / "artifacts", budget_bytes=2 << 30, durable=not repaired)
         self.cache = ReuseCache(self.store)
         self.tree = TrajectoryTree(self.store, model=ModelIdentity("benchmark"), nonce="bench")
         self._workspace_seq = 0
@@ -181,15 +186,23 @@ class BenchEngine:
                                    cwd=ws.root, argv=[sys.executable, "check.py"],
                                    env_names=["PYTHONHASHSEED"], normalize_cwd=True,
                                    audited_path_independence=True)
+        t0 = time.perf_counter()
         r = self.cache.test(dep, [sys.executable, "check.py"], cwd=ws.root)
-        if r.cached:
-            # cached stdout holds the JSON payload
+        if r.cached or self.repaired:
+            # stdout holds the JSON payload. The frozen engine ignored it on a miss
+            # and executed check.py a second time (double execution per miss).
             for line in reversed(r.stdout.strip().splitlines()):
                 if line.startswith("{"):
-                    payload = json.loads(line)
-                    payload["cached"] = True
-                    payload["wall_s"] = 0.0
+                    try:
+                        payload = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    payload["cached"] = r.cached
+                    payload["wall_s"] = 0.0 if r.cached else time.perf_counter() - t0
                     return payload
+            if self.repaired and not r.cached:
+                return {"ok": False, "error": (r.stderr or r.stdout or "no output")[-800:],
+                        "cached": False, "wall_s": time.perf_counter() - t0}
         return run_check(ws.root)
 
     def run_task(self, spec: TaskSpec, mode: str) -> TaskResult:
@@ -246,15 +259,16 @@ class BenchEngine:
                 payload = run_check(ws.root)
                 res.subprocesses += 1
             else:
-                # build cache: compile the candidate only (real work, declared output)
-                depb = build_dependency_set(op="py_compile", op_class=OpClass.PURE,
-                                            coverage=Coverage.FULL_TREE, cwd=ws.root,
-                                            argv=[sys.executable, "-m", "py_compile", "impl.py"],
-                                            normalize_cwd=True, audited_path_independence=True)
-                built = self.cache.build(depb, [sys.executable, "-m", "py_compile", "impl.py"],
-                                         cwd=ws.root, outputs=["__pycache__"])
-                if not built.cached:
-                    res.subprocesses += 1
+                if not self.repaired:
+                    # build cache: compile the candidate only (real work, declared output)
+                    depb = build_dependency_set(op="py_compile", op_class=OpClass.PURE,
+                                                coverage=Coverage.FULL_TREE, cwd=ws.root,
+                                                argv=[sys.executable, "-m", "py_compile", "impl.py"],
+                                                normalize_cwd=True, audited_path_independence=True)
+                    built = self.cache.build(depb, [sys.executable, "-m", "py_compile", "impl.py"],
+                                             cwd=ws.root, outputs=["__pycache__"])
+                    if not built.cached:
+                        res.subprocesses += 1
                 payload = self._run_cached(ws, op=f"check:{spec.id}")
                 if not payload.get("cached"):
                     res.subprocesses += 1

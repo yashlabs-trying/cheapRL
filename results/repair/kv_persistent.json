@@ -1,0 +1,1346 @@
+{
+ "model": {
+  "name": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "local",
+  "layers": 24,
+  "hidden": 896,
+  "heads": 14,
+  "kv_heads": 2,
+  "head_dim": 64,
+  "vocab": 151936,
+  "dtype": "torch.float32",
+  "device": "cpu"
+ },
+ "rows": [
+  {
+   "P": 64,
+   "N": 2,
+   "steps": 1,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.006666199995379429,
+    "decode_s": 0.46868759999779286,
+    "step_s_mean": 0.46868759999779286,
+    "physical_kv_bytes": 3194880
+   },
+   "segmented": {
+    "fork_s": 0.0024086000048555434,
+    "decode_s": 0.5042899000036414,
+    "step_s_mean": 0.5042899000036414,
+    "physical_kv_bytes": 1671168,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 49152,
+     "suffix_allocated_bytes": 98304,
+     "total_allocated_bytes": 1671168,
+     "total_used_bytes": 1622016
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 3244032,
+   "theory_ideal_shared_bytes": 1671168,
+   "physical_reduction_vs_hf": 0.4769230769230769,
+   "decode_speedup_vs_hf": 0.9294011242232069,
+   "max_logit_diff_vs_hf": 7.867813110351562e-06,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 9.1,
+    "seg": 0.9
+   },
+   "max_logit_diff_vs_reference": 2.0891427993774414e-05,
+   "reference_tokens_equal": true
+  },
+  {
+   "P": 64,
+   "N": 2,
+   "steps": 8,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.0027711000002454966,
+    "decode_s": 1.7904943999965326,
+    "step_s_mean": 0.22381179999956657,
+    "physical_kv_bytes": 3538944
+   },
+   "segmented": {
+    "fork_s": 0.00036619999445974827,
+    "decode_s": 2.2186513999986346,
+    "step_s_mean": 0.2773314249998293,
+    "physical_kv_bytes": 2015232,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 393216,
+     "suffix_allocated_bytes": 442368,
+     "total_allocated_bytes": 2015232,
+     "total_used_bytes": 1966080
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 3588096,
+   "theory_ideal_shared_bytes": 2015232,
+   "physical_reduction_vs_hf": 0.4305555555555556,
+   "decode_speedup_vs_hf": 0.8070192550292644,
+   "max_logit_diff_vs_hf": 1.430511474609375e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 11.3,
+    "seg": 1.8
+   },
+   "max_logit_diff_vs_reference": 2.0891427993774414e-05,
+   "reference_tokens_equal": true
+  },
+  {
+   "P": 64,
+   "N": 2,
+   "steps": 32,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.00284799999644747,
+    "decode_s": 8.096980700000131,
+    "step_s_mean": 0.2530306468750041,
+    "physical_kv_bytes": 4718592
+   },
+   "segmented": {
+    "fork_s": 0.0009210999996867031,
+    "decode_s": 9.8698465000125,
+    "step_s_mean": 0.3084327031253906,
+    "physical_kv_bytes": 3194880,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 1572864,
+     "suffix_allocated_bytes": 1622016,
+     "total_allocated_bytes": 3194880,
+     "total_used_bytes": 3145728
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 4767744,
+   "theory_ideal_shared_bytes": 3194880,
+   "physical_reduction_vs_hf": 0.32291666666666663,
+   "decode_speedup_vs_hf": 0.8203755448466069,
+   "max_logit_diff_vs_hf": 1.430511474609375e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -34.0,
+    "seg": 23.2
+   },
+   "max_logit_diff_vs_reference": 2.765655517578125e-05,
+   "reference_tokens_equal": true
+  },
+  {
+   "P": 64,
+   "N": 2,
+   "steps": 128,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.003657199995359406,
+    "decode_s": 31.14845720001904,
+    "step_s_mean": 0.24334732187514874,
+    "physical_kv_bytes": 9437184
+   },
+   "segmented": {
+    "fork_s": 0.003886399994371459,
+    "decode_s": 29.803721200019936,
+    "step_s_mean": 0.23284157187515575,
+    "physical_kv_bytes": 7913472,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 6291456,
+     "suffix_allocated_bytes": 6340608,
+     "total_allocated_bytes": 7913472,
+     "total_used_bytes": 7864320
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 9486336,
+   "theory_ideal_shared_bytes": 7913472,
+   "physical_reduction_vs_hf": 0.16145833333333337,
+   "decode_speedup_vs_hf": 1.0451197349141155,
+   "max_logit_diff_vs_hf": 1.9073486328125e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -91.8,
+    "seg": 112.6
+   }
+  },
+  {
+   "P": 64,
+   "N": 4,
+   "steps": 1,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.006140199999208562,
+    "decode_s": 0.29796199999691453,
+    "step_s_mean": 0.29796199999691453,
+    "physical_kv_bytes": 6389760
+   },
+   "segmented": {
+    "fork_s": 0.0007494999954360537,
+    "decode_s": 0.3249389999982668,
+    "step_s_mean": 0.3249389999982668,
+    "physical_kv_bytes": 1769472,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 98304,
+     "suffix_allocated_bytes": 196608,
+     "total_allocated_bytes": 1769472,
+     "total_used_bytes": 1671168
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 6488064,
+   "theory_ideal_shared_bytes": 1769472,
+   "physical_reduction_vs_hf": 0.7230769230769231,
+   "decode_speedup_vs_hf": 0.9169782636079505,
+   "max_logit_diff_vs_hf": 1.33514404296875e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -9.2,
+    "seg": -119.2
+   },
+   "max_logit_diff_vs_reference": 2.193450927734375e-05,
+   "reference_tokens_equal": true
+  },
+  {
+   "P": 64,
+   "N": 4,
+   "steps": 8,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.0021577999941655435,
+    "decode_s": 2.4971578999829944,
+    "step_s_mean": 0.3121447374978743,
+    "physical_kv_bytes": 7077888
+   },
+   "segmented": {
+    "fork_s": 0.0009796000013011508,
+    "decode_s": 2.7747564000092098,
+    "step_s_mean": 0.3468445500011512,
+    "physical_kv_bytes": 2457600,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 786432,
+     "suffix_allocated_bytes": 884736,
+     "total_allocated_bytes": 2457600,
+     "total_used_bytes": 2359296
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 7176192,
+   "theory_ideal_shared_bytes": 2457600,
+   "physical_reduction_vs_hf": 0.6527777777777778,
+   "decode_speedup_vs_hf": 0.899955722230141,
+   "max_logit_diff_vs_hf": 1.811981201171875e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 9.1,
+    "seg": -75.2
+   },
+   "max_logit_diff_vs_reference": 2.193450927734375e-05,
+   "reference_tokens_equal": true
+  },
+  {
+   "P": 64,
+   "N": 4,
+   "steps": 32,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.005183799999940675,
+    "decode_s": 10.494388300008723,
+    "step_s_mean": 0.3279496343752726,
+    "physical_kv_bytes": 9437184
+   },
+   "segmented": {
+    "fork_s": 0.00290839999797754,
+    "decode_s": 10.517641399987042,
+    "step_s_mean": 0.32867629374959506,
+    "physical_kv_bytes": 4816896,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 3145728,
+     "suffix_allocated_bytes": 3244032,
+     "total_allocated_bytes": 4816896,
+     "total_used_bytes": 4718592
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 9535488,
+   "theory_ideal_shared_bytes": 4816896,
+   "physical_reduction_vs_hf": 0.48958333333333337,
+   "decode_speedup_vs_hf": 0.9977891336000153,
+   "max_logit_diff_vs_hf": 2.3365020751953125e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -59.2,
+    "seg": 47.2
+   },
+   "max_logit_diff_vs_reference": 3.0040740966796875e-05,
+   "reference_tokens_equal": true
+  },
+  {
+   "P": 64,
+   "N": 4,
+   "steps": 128,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.006476700000348501,
+    "decode_s": 41.386949600069784,
+    "step_s_mean": 0.3233355437505452,
+    "physical_kv_bytes": 18874368
+   },
+   "segmented": {
+    "fork_s": 0.007585999999719206,
+    "decode_s": 50.88994069999171,
+    "step_s_mean": 0.39757766171868525,
+    "physical_kv_bytes": 14254080,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 12582912,
+     "suffix_allocated_bytes": 12681216,
+     "total_allocated_bytes": 14254080,
+     "total_used_bytes": 14155776
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 18972672,
+   "theory_ideal_shared_bytes": 14254080,
+   "physical_reduction_vs_hf": 0.24479166666666663,
+   "decode_speedup_vs_hf": 0.813263859827538,
+   "max_logit_diff_vs_hf": 2.6702880859375e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 13.1,
+    "seg": 222.6
+   }
+  },
+  {
+   "P": 64,
+   "N": 8,
+   "steps": 1,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.025241600000299513,
+    "decode_s": 0.4193110999985947,
+    "step_s_mean": 0.4193110999985947,
+    "physical_kv_bytes": 12779520
+   },
+   "segmented": {
+    "fork_s": 0.0005103000003146008,
+    "decode_s": 0.46295349999854807,
+    "step_s_mean": 0.46295349999854807,
+    "physical_kv_bytes": 1966080,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 196608,
+     "suffix_allocated_bytes": 393216,
+     "total_allocated_bytes": 1966080,
+     "total_used_bytes": 1769472
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 12976128,
+   "theory_ideal_shared_bytes": 1966080,
+   "physical_reduction_vs_hf": 0.8461538461538461,
+   "decode_speedup_vs_hf": 0.905730489131003,
+   "max_logit_diff_vs_hf": 2.3365020751953125e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -76.6,
+    "seg": -262.2
+   }
+  },
+  {
+   "P": 64,
+   "N": 8,
+   "steps": 8,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.01666529999783961,
+    "decode_s": 3.1423577000095975,
+    "step_s_mean": 0.3927947125011997,
+    "physical_kv_bytes": 14155776
+   },
+   "segmented": {
+    "fork_s": 0.000589100003708154,
+    "decode_s": 3.1234329999933834,
+    "step_s_mean": 0.3904291249991729,
+    "physical_kv_bytes": 3342336,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 1572864,
+     "suffix_allocated_bytes": 1769472,
+     "total_allocated_bytes": 3342336,
+     "total_used_bytes": 3145728
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 14352384,
+   "theory_ideal_shared_bytes": 3342336,
+   "physical_reduction_vs_hf": 0.7638888888888888,
+   "decode_speedup_vs_hf": 1.0060589422011788,
+   "max_logit_diff_vs_hf": 2.3365020751953125e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -291.5,
+    "seg": -2.3
+   }
+  },
+  {
+   "P": 64,
+   "N": 8,
+   "steps": 32,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.017106700004660524,
+    "decode_s": 12.155513799989421,
+    "step_s_mean": 0.3798598062496694,
+    "physical_kv_bytes": 18874368
+   },
+   "segmented": {
+    "fork_s": 0.008927499999117572,
+    "decode_s": 12.975355499991565,
+    "step_s_mean": 0.4054798593747364,
+    "physical_kv_bytes": 8060928,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 6291456,
+     "suffix_allocated_bytes": 6488064,
+     "total_allocated_bytes": 8060928,
+     "total_used_bytes": 7864320
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 19070976,
+   "theory_ideal_shared_bytes": 8060928,
+   "physical_reduction_vs_hf": 0.5729166666666667,
+   "decode_speedup_vs_hf": 0.9368154729939633,
+   "max_logit_diff_vs_hf": 2.3365020751953125e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 168.5,
+    "seg": 92.7
+   }
+  },
+  {
+   "P": 64,
+   "N": 8,
+   "steps": 128,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.009877200005576015,
+    "decode_s": 58.99869419999595,
+    "step_s_mean": 0.4609272984374684,
+    "physical_kv_bytes": 37748736
+   },
+   "segmented": {
+    "fork_s": 0.008073000004515052,
+    "decode_s": 74.83251359999849,
+    "step_s_mean": 0.5846290124999882,
+    "physical_kv_bytes": 26935296,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 25165824,
+     "suffix_allocated_bytes": 25362432,
+     "total_allocated_bytes": 26935296,
+     "total_used_bytes": 26738688
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 37945344,
+   "theory_ideal_shared_bytes": 26935296,
+   "physical_reduction_vs_hf": 0.28645833333333337,
+   "decode_speedup_vs_hf": 0.7884098951341004,
+   "max_logit_diff_vs_hf": 2.6702880859375e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 444.2,
+    "seg": -204.7
+   }
+  },
+  {
+   "P": 64,
+   "N": 16,
+   "steps": 1,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.3001130999982706,
+    "decode_s": 1.8265683999998146,
+    "step_s_mean": 1.8265683999998146,
+    "physical_kv_bytes": 25559040
+   },
+   "segmented": {
+    "fork_s": 0.0009040000004461035,
+    "decode_s": 0.6200457000013557,
+    "step_s_mean": 0.6200457000013557,
+    "physical_kv_bytes": 2359296,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 393216,
+     "suffix_allocated_bytes": 786432,
+     "total_allocated_bytes": 2359296,
+     "total_used_bytes": 1966080
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 25952256,
+   "theory_ideal_shared_bytes": 2359296,
+   "physical_reduction_vs_hf": 0.9076923076923077,
+   "decode_speedup_vs_hf": 2.945860926050807,
+   "max_logit_diff_vs_hf": 1.7642974853515625e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 332.9,
+    "seg": -747.4
+   }
+  },
+  {
+   "P": 64,
+   "N": 16,
+   "steps": 8,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.040774399996735156,
+    "decode_s": 4.748085100000026,
+    "step_s_mean": 0.5935106375000032,
+    "physical_kv_bytes": 28311552
+   },
+   "segmented": {
+    "fork_s": 0.007950799998070579,
+    "decode_s": 4.214608299997053,
+    "step_s_mean": 0.5268260374996316,
+    "physical_kv_bytes": 5111808,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 3145728,
+     "suffix_allocated_bytes": 3538944,
+     "total_allocated_bytes": 5111808,
+     "total_used_bytes": 4718592
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 28704768,
+   "theory_ideal_shared_bytes": 5111808,
+   "physical_reduction_vs_hf": 0.8194444444444444,
+   "decode_speedup_vs_hf": 1.1265780262434697,
+   "max_logit_diff_vs_hf": 2.288818359375e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -290.9,
+    "seg": -36.2
+   }
+  },
+  {
+   "P": 64,
+   "N": 16,
+   "steps": 32,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.012647399998968467,
+    "decode_s": 17.907707600032154,
+    "step_s_mean": 0.5596158625010048,
+    "physical_kv_bytes": 37748736
+   },
+   "segmented": {
+    "fork_s": 0.06485080000129528,
+    "decode_s": 20.101492100016912,
+    "step_s_mean": 0.6281716281255285,
+    "physical_kv_bytes": 14548992,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 12582912,
+     "suffix_allocated_bytes": 12976128,
+     "total_allocated_bytes": 14548992,
+     "total_used_bytes": 14155776
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 38141952,
+   "theory_ideal_shared_bytes": 14548992,
+   "physical_reduction_vs_hf": 0.6145833333333333,
+   "decode_speedup_vs_hf": 0.8908645940774261,
+   "max_logit_diff_vs_hf": 2.956390380859375e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 295.9,
+    "seg": 203.6
+   }
+  },
+  {
+   "P": 64,
+   "N": 32,
+   "steps": 1,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.05062800000450807,
+    "decode_s": 0.7659466999975848,
+    "step_s_mean": 0.7659466999975848,
+    "physical_kv_bytes": 51118080
+   },
+   "segmented": {
+    "fork_s": 0.005863700003828853,
+    "decode_s": 0.8235664000021643,
+    "step_s_mean": 0.8235664000021643,
+    "physical_kv_bytes": 3145728,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 786432,
+     "suffix_allocated_bytes": 1572864,
+     "total_allocated_bytes": 3145728,
+     "total_used_bytes": 2359296
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 51904512,
+   "theory_ideal_shared_bytes": 3145728,
+   "physical_reduction_vs_hf": 0.9384615384615385,
+   "decode_speedup_vs_hf": 0.9300363637899408,
+   "max_logit_diff_vs_hf": 2.2411346435546875e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 18.9,
+    "seg": -354.4
+   }
+  },
+  {
+   "P": 64,
+   "N": 32,
+   "steps": 8,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.03358470000239322,
+    "decode_s": 6.9741181999925175,
+    "step_s_mean": 0.8717647749990647,
+    "physical_kv_bytes": 56623104
+   },
+   "segmented": {
+    "fork_s": 0.021614600002067164,
+    "decode_s": 7.247830599990266,
+    "step_s_mean": 0.9059788249987832,
+    "physical_kv_bytes": 8650752,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 6291456,
+     "suffix_allocated_bytes": 7077888,
+     "total_allocated_bytes": 8650752,
+     "total_used_bytes": 7864320
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 57409536,
+   "theory_ideal_shared_bytes": 8650752,
+   "physical_reduction_vs_hf": 0.8472222222222222,
+   "decode_speedup_vs_hf": 0.9622352652670834,
+   "max_logit_diff_vs_hf": 2.765655517578125e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -58.6,
+    "seg": 55.7
+   }
+  },
+  {
+   "P": 64,
+   "N": 32,
+   "steps": 32,
+   "prefill_s": 1.8144,
+   "hf_batched": {
+    "fork_s": 0.044582599999557715,
+    "decode_s": 26.744637300012982,
+    "step_s_mean": 0.8357699156254057,
+    "physical_kv_bytes": 75497472
+   },
+   "segmented": {
+    "fork_s": 0.03274519999831682,
+    "decode_s": 27.869024600018747,
+    "step_s_mean": 0.8709070187505858,
+    "physical_kv_bytes": 27525120,
+    "allocated": {
+     "prefix_bytes": 1572864,
+     "suffix_used_bytes": 25165824,
+     "suffix_allocated_bytes": 25952256,
+     "total_allocated_bytes": 27525120,
+     "total_used_bytes": 26738688
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 76283904,
+   "theory_ideal_shared_bytes": 27525120,
+   "physical_reduction_vs_hf": 0.6354166666666667,
+   "decode_speedup_vs_hf": 0.9596545872651385,
+   "max_logit_diff_vs_hf": 5.793571472167969e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 660.3,
+    "seg": 443.9
+   }
+  },
+  {
+   "P": 512,
+   "N": 2,
+   "steps": 1,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.03417800000170246,
+    "decode_s": 0.4949512000021059,
+    "step_s_mean": 0.4949512000021059,
+    "physical_kv_bytes": 25214976
+   },
+   "segmented": {
+    "fork_s": 0.002538499997172039,
+    "decode_s": 0.3078607999996166,
+    "step_s_mean": 0.3078607999996166,
+    "physical_kv_bytes": 12681216,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 49152,
+     "suffix_allocated_bytes": 98304,
+     "total_allocated_bytes": 12681216,
+     "total_used_bytes": 12632064
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 25264128,
+   "theory_ideal_shared_bytes": 12681216,
+   "physical_reduction_vs_hf": 0.4970760233918129,
+   "decode_speedup_vs_hf": 1.6077110174556888,
+   "max_logit_diff_vs_hf": 1.1324882507324219e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 181.0,
+    "seg": -408.6
+   },
+   "max_logit_diff_vs_reference": 1.7762184143066406e-05,
+   "reference_tokens_equal": true
+  },
+  {
+   "P": 512,
+   "N": 2,
+   "steps": 8,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.3725814999997965,
+    "decode_s": 1.5966678999902797,
+    "step_s_mean": 0.19958348749878496,
+    "physical_kv_bytes": 25559040
+   },
+   "segmented": {
+    "fork_s": 0.00046149999980116263,
+    "decode_s": 1.7762109999894165,
+    "step_s_mean": 0.22202637499867706,
+    "physical_kv_bytes": 13025280,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 393216,
+     "suffix_allocated_bytes": 442368,
+     "total_allocated_bytes": 13025280,
+     "total_used_bytes": 12976128
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 25608192,
+   "theory_ideal_shared_bytes": 13025280,
+   "physical_reduction_vs_hf": 0.4903846153846154,
+   "decode_speedup_vs_hf": 0.898917921350444,
+   "max_logit_diff_vs_hf": 1.2874603271484375e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 21.3,
+    "seg": -3.9
+   },
+   "max_logit_diff_vs_reference": 1.7762184143066406e-05,
+   "reference_tokens_equal": true
+  },
+  {
+   "P": 512,
+   "N": 2,
+   "steps": 32,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.023479700001189485,
+    "decode_s": 8.029541699979745,
+    "step_s_mean": 0.25092317812436704,
+    "physical_kv_bytes": 26738688
+   },
+   "segmented": {
+    "fork_s": 0.0032102999975904822,
+    "decode_s": 12.374209699992207,
+    "step_s_mean": 0.38669405312475646,
+    "physical_kv_bytes": 14204928,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 1572864,
+     "suffix_allocated_bytes": 1622016,
+     "total_allocated_bytes": 14204928,
+     "total_used_bytes": 14155776
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 26787840,
+   "theory_ideal_shared_bytes": 14204928,
+   "physical_reduction_vs_hf": 0.46875,
+   "decode_speedup_vs_hf": 0.6488932945741822,
+   "max_logit_diff_vs_hf": 1.71661376953125e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -563.1,
+    "seg": -16.8
+   },
+   "max_logit_diff_vs_reference": 1.7762184143066406e-05,
+   "reference_tokens_equal": true
+  },
+  {
+   "P": 512,
+   "N": 2,
+   "steps": 128,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.011505599999509286,
+    "decode_s": 24.319845499965595,
+    "step_s_mean": 0.1899987929684812,
+    "physical_kv_bytes": 31457280
+   },
+   "segmented": {
+    "fork_s": 0.004484899996896274,
+    "decode_s": 24.68696269999782,
+    "step_s_mean": 0.19286689609373298,
+    "physical_kv_bytes": 18923520,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 6291456,
+     "suffix_allocated_bytes": 6340608,
+     "total_allocated_bytes": 18923520,
+     "total_used_bytes": 18874368
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 31506432,
+   "theory_ideal_shared_bytes": 18923520,
+   "physical_reduction_vs_hf": 0.3984375,
+   "decode_speedup_vs_hf": 0.9851291062212258,
+   "max_logit_diff_vs_hf": 2.47955322265625e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -407.4,
+    "seg": 68.9
+   }
+  },
+  {
+   "P": 512,
+   "N": 4,
+   "steps": 1,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.011044100006984081,
+    "decode_s": 0.34943700000440003,
+    "step_s_mean": 0.34943700000440003,
+    "physical_kv_bytes": 50429952
+   },
+   "segmented": {
+    "fork_s": 0.00031709999893791974,
+    "decode_s": 0.38242109999555396,
+    "step_s_mean": 0.38242109999555396,
+    "physical_kv_bytes": 12779520,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 98304,
+     "suffix_allocated_bytes": 196608,
+     "total_allocated_bytes": 12779520,
+     "total_used_bytes": 12681216
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 50528256,
+   "theory_ideal_shared_bytes": 12779520,
+   "physical_reduction_vs_hf": 0.746588693957115,
+   "decode_speedup_vs_hf": 0.9137492675180909,
+   "max_logit_diff_vs_hf": 2.0265579223632812e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 27.6,
+    "seg": -199.9
+   },
+   "max_logit_diff_vs_reference": 2.0503997802734375e-05,
+   "reference_tokens_equal": true
+  },
+  {
+   "P": 512,
+   "N": 4,
+   "steps": 8,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.028756200001225807,
+    "decode_s": 2.596241800012649,
+    "step_s_mean": 0.32453022500158113,
+    "physical_kv_bytes": 51118080
+   },
+   "segmented": {
+    "fork_s": 0.0013318000055733137,
+    "decode_s": 2.579954999979236,
+    "step_s_mean": 0.3224943749974045,
+    "physical_kv_bytes": 13467648,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 786432,
+     "suffix_allocated_bytes": 884736,
+     "total_allocated_bytes": 13467648,
+     "total_used_bytes": 13369344
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 51216384,
+   "theory_ideal_shared_bytes": 13467648,
+   "physical_reduction_vs_hf": 0.7365384615384616,
+   "decode_speedup_vs_hf": 1.0063128232986793,
+   "max_logit_diff_vs_hf": 7.510185241699219e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -556.5,
+    "seg": -45.0
+   },
+   "max_logit_diff_vs_reference": 6.401538848876953e-05,
+   "reference_tokens_equal": true
+  },
+  {
+   "P": 512,
+   "N": 4,
+   "steps": 32,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.03057079999416601,
+    "decode_s": 14.193587500027206,
+    "step_s_mean": 0.4435496093758502,
+    "physical_kv_bytes": 53477376
+   },
+   "segmented": {
+    "fork_s": 0.0033766000051400624,
+    "decode_s": 13.23201300000801,
+    "step_s_mean": 0.4135004062502503,
+    "physical_kv_bytes": 15826944,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 3145728,
+     "suffix_allocated_bytes": 3244032,
+     "total_allocated_bytes": 15826944,
+     "total_used_bytes": 15728640
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 53575680,
+   "theory_ideal_shared_bytes": 15826944,
+   "physical_reduction_vs_hf": 0.7040441176470589,
+   "decode_speedup_vs_hf": 1.0726703110115305,
+   "max_logit_diff_vs_hf": 7.510185241699219e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -1493.3,
+    "seg": 20.7
+   },
+   "max_logit_diff_vs_reference": 0.00012922286987304688,
+   "reference_tokens_equal": true
+  },
+  {
+   "P": 512,
+   "N": 4,
+   "steps": 128,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.04865300000528805,
+    "decode_s": 58.394510900005116,
+    "step_s_mean": 0.45620711640628997,
+    "physical_kv_bytes": 62914560
+   },
+   "segmented": {
+    "fork_s": 0.009062099998118356,
+    "decode_s": 65.23881960001017,
+    "step_s_mean": 0.5096782781250795,
+    "physical_kv_bytes": 25264128,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 12582912,
+     "suffix_allocated_bytes": 12681216,
+     "total_allocated_bytes": 25264128,
+     "total_used_bytes": 25165824
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 63012864,
+   "theory_ideal_shared_bytes": 25264128,
+   "physical_reduction_vs_hf": 0.5984375,
+   "decode_speedup_vs_hf": 0.8950884037760243,
+   "max_logit_diff_vs_hf": 7.510185241699219e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 164.0,
+    "seg": 154.6
+   }
+  },
+  {
+   "P": 512,
+   "N": 8,
+   "steps": 1,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.06981599999562604,
+    "decode_s": 0.5960230999990017,
+    "step_s_mean": 0.5960230999990017,
+    "physical_kv_bytes": 100859904
+   },
+   "segmented": {
+    "fork_s": 0.0008262000046670437,
+    "decode_s": 0.7501055000029737,
+    "step_s_mean": 0.7501055000029737,
+    "physical_kv_bytes": 12976128,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 196608,
+     "suffix_allocated_bytes": 393216,
+     "total_allocated_bytes": 12976128,
+     "total_used_bytes": 12779520
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 101056512,
+   "theory_ideal_shared_bytes": 12976128,
+   "physical_reduction_vs_hf": 0.8713450292397661,
+   "decode_speedup_vs_hf": 0.7945856949410968,
+   "max_logit_diff_vs_hf": 2.09808349609375e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 118.5,
+    "seg": -502.0
+   }
+  },
+  {
+   "P": 512,
+   "N": 8,
+   "steps": 8,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.05774340000061784,
+    "decode_s": 4.896899899991695,
+    "step_s_mean": 0.6121124874989619,
+    "physical_kv_bytes": 102236160
+   },
+   "segmented": {
+    "fork_s": 0.006864099996164441,
+    "decode_s": 5.715459200000623,
+    "step_s_mean": 0.7144324000000779,
+    "physical_kv_bytes": 14352384,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 1572864,
+     "suffix_allocated_bytes": 1769472,
+     "total_allocated_bytes": 14352384,
+     "total_used_bytes": 14155776
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 102432768,
+   "theory_ideal_shared_bytes": 14352384,
+   "physical_reduction_vs_hf": 0.8596153846153847,
+   "decode_speedup_vs_hf": 0.8567815338426632,
+   "max_logit_diff_vs_hf": 7.510185241699219e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -75.1,
+    "seg": -34.0
+   }
+  },
+  {
+   "P": 512,
+   "N": 8,
+   "steps": 32,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.024953599997388665,
+    "decode_s": 19.30132110001432,
+    "step_s_mean": 0.6031662843754475,
+    "physical_kv_bytes": 106954752
+   },
+   "segmented": {
+    "fork_s": 0.032349699999031145,
+    "decode_s": 19.972713099996326,
+    "step_s_mean": 0.6241472843748852,
+    "physical_kv_bytes": 19070976,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 6291456,
+     "suffix_allocated_bytes": 6488064,
+     "total_allocated_bytes": 19070976,
+     "total_used_bytes": 18874368
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 107151360,
+   "theory_ideal_shared_bytes": 19070976,
+   "physical_reduction_vs_hf": 0.8216911764705882,
+   "decode_speedup_vs_hf": 0.9663845369119066,
+   "max_logit_diff_vs_hf": 7.510185241699219e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 209.5,
+    "seg": -77.9
+   }
+  },
+  {
+   "P": 512,
+   "N": 8,
+   "steps": 128,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.02493759999924805,
+    "decode_s": 65.57849230001739,
+    "step_s_mean": 0.5123319710938858,
+    "physical_kv_bytes": 125829120
+   },
+   "segmented": {
+    "fork_s": 0.04180099999939557,
+    "decode_s": 72.80110729997978,
+    "step_s_mean": 0.568758650781092,
+    "physical_kv_bytes": 37945344,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 25165824,
+     "suffix_allocated_bytes": 25362432,
+     "total_allocated_bytes": 37945344,
+     "total_used_bytes": 37748736
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 126025728,
+   "theory_ideal_shared_bytes": 37945344,
+   "physical_reduction_vs_hf": 0.6984375,
+   "decode_speedup_vs_hf": 0.9007897644990299,
+   "max_logit_diff_vs_hf": 7.510185241699219e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 652.1,
+    "seg": -664.4
+   }
+  },
+  {
+   "P": 512,
+   "N": 16,
+   "steps": 1,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.07231509999837726,
+    "decode_s": 1.7393164000022807,
+    "step_s_mean": 1.7393164000022807,
+    "physical_kv_bytes": 201719808
+   },
+   "segmented": {
+    "fork_s": 0.0037328999969759025,
+    "decode_s": 1.0740277000004426,
+    "step_s_mean": 1.0740277000004426,
+    "physical_kv_bytes": 13369344,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 393216,
+     "suffix_allocated_bytes": 786432,
+     "total_allocated_bytes": 13369344,
+     "total_used_bytes": 12976128
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 202113024,
+   "theory_ideal_shared_bytes": 13369344,
+   "physical_reduction_vs_hf": 0.9337231968810916,
+   "decode_speedup_vs_hf": 1.6194334652649685,
+   "max_logit_diff_vs_hf": 3.0040740966796875e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -663.8,
+    "seg": -440.1
+   }
+  },
+  {
+   "P": 512,
+   "N": 16,
+   "steps": 8,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.07186360000196146,
+    "decode_s": 7.3456579000048805,
+    "step_s_mean": 0.9182072375006101,
+    "physical_kv_bytes": 204472320
+   },
+   "segmented": {
+    "fork_s": 0.015007300004072022,
+    "decode_s": 5.596358000009786,
+    "step_s_mean": 0.6995447500012233,
+    "physical_kv_bytes": 16121856,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 3145728,
+     "suffix_allocated_bytes": 3538944,
+     "total_allocated_bytes": 16121856,
+     "total_used_bytes": 15728640
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 204865536,
+   "theory_ideal_shared_bytes": 16121856,
+   "physical_reduction_vs_hf": 0.9211538461538462,
+   "decode_speedup_vs_hf": 1.312578269651805,
+   "max_logit_diff_vs_hf": 8.0108642578125e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": -17.1,
+    "seg": -207.7
+   }
+  },
+  {
+   "P": 512,
+   "N": 16,
+   "steps": 32,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.09385479999764357,
+    "decode_s": 23.132513699987612,
+    "step_s_mean": 0.7228910531246129,
+    "physical_kv_bytes": 213909504
+   },
+   "segmented": {
+    "fork_s": 0.018084700001054443,
+    "decode_s": 23.700197399994067,
+    "step_s_mean": 0.7406311687498146,
+    "physical_kv_bytes": 25559040,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 12582912,
+     "suffix_allocated_bytes": 12976128,
+     "total_allocated_bytes": 25559040,
+     "total_used_bytes": 25165824
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 214302720,
+   "theory_ideal_shared_bytes": 25559040,
+   "physical_reduction_vs_hf": 0.8805147058823529,
+   "decode_speedup_vs_hf": 0.9760473007703051,
+   "max_logit_diff_vs_hf": 9.72747802734375e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 407.4,
+    "seg": -134.9
+   }
+  },
+  {
+   "P": 512,
+   "N": 32,
+   "steps": 1,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.24291500000254018,
+    "decode_s": 1.6986793000032776,
+    "step_s_mean": 1.6986793000032776,
+    "physical_kv_bytes": 403439616
+   },
+   "segmented": {
+    "fork_s": 0.004979600002116058,
+    "decode_s": 1.1977738999994472,
+    "step_s_mean": 1.1977738999994472,
+    "physical_kv_bytes": 14155776,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 786432,
+     "suffix_allocated_bytes": 1572864,
+     "total_allocated_bytes": 14155776,
+     "total_used_bytes": 13369344
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 404226048,
+   "theory_ideal_shared_bytes": 14155776,
+   "physical_reduction_vs_hf": 0.9649122807017544,
+   "decode_speedup_vs_hf": 1.4181969568748005,
+   "max_logit_diff_vs_hf": 3.0994415283203125e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 634.5,
+    "seg": -707.0
+   }
+  },
+  {
+   "P": 512,
+   "N": 32,
+   "steps": 8,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.29854669999622274,
+    "decode_s": 11.848046099992644,
+    "step_s_mean": 1.4810057624990804,
+    "physical_kv_bytes": 408944640
+   },
+   "segmented": {
+    "fork_s": 0.01864239999849815,
+    "decode_s": 7.172680899988336,
+    "step_s_mean": 0.896585112498542,
+    "physical_kv_bytes": 19660800,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 6291456,
+     "suffix_allocated_bytes": 7077888,
+     "total_allocated_bytes": 19660800,
+     "total_used_bytes": 18874368
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 409731072,
+   "theory_ideal_shared_bytes": 19660800,
+   "physical_reduction_vs_hf": 0.9519230769230769,
+   "decode_speedup_vs_hf": 1.6518295272290602,
+   "max_logit_diff_vs_hf": 7.653236389160156e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 199.7,
+    "seg": -423.6
+   }
+  },
+  {
+   "P": 512,
+   "N": 32,
+   "steps": 32,
+   "prefill_s": 9.005,
+   "hf_batched": {
+    "fork_s": 0.1616554000065662,
+    "decode_s": 30.034198599983938,
+    "step_s_mean": 0.9385687062494981,
+    "physical_kv_bytes": 427819008
+   },
+   "segmented": {
+    "fork_s": 0.04048470000270754,
+    "decode_s": 30.348564099993382,
+    "step_s_mean": 0.9483926281247932,
+    "physical_kv_bytes": 38535168,
+    "allocated": {
+     "prefix_bytes": 12582912,
+     "suffix_used_bytes": 25165824,
+     "suffix_allocated_bytes": 25952256,
+     "total_allocated_bytes": 38535168,
+     "total_used_bytes": 37748736
+    },
+    "prefix_storage_shared": true
+   },
+   "theory_independent_bytes": 428605440,
+   "theory_ideal_shared_bytes": 38535168,
+   "physical_reduction_vs_hf": 0.9099264705882353,
+   "decode_speedup_vs_hf": 0.9896415033352596,
+   "max_logit_diff_vs_hf": 9.775161743164062e-05,
+   "greedy_tokens_equal": true,
+   "rss_delta_mb": {
+    "hf": 978.1,
+    "seg": -38.1
+   }
+  }
+ ],
+ "peak_rss_mb": 3474.3046875,
+ "env": {
+  "python": "3.13.15",
+  "torch": "2.14.0+cpu",
+  "transformers": "5.17.0",
+  "threads": 4,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel"
+ },
+ "saved_at": "2026-12-11 20:11:18"
+}

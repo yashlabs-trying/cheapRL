@@ -55,6 +55,7 @@ class CacheStats:
     avoided_seconds: float = 0.0
     lookup_seconds: float = 0.0
     integrity_rejections: int = 0
+    bookkeeping_seconds: float = 0.0
 
     def as_dict(self) -> dict:
         total = self.hits + self.misses
@@ -67,6 +68,7 @@ class CacheStats:
             "avoided_seconds": round(self.avoided_seconds, 6),
             "lookup_seconds": round(self.lookup_seconds, 6),
             "integrity_rejections": self.integrity_rejections,
+            "bookkeeping_seconds": round(self.bookkeeping_seconds, 6),
         }
 
 
@@ -274,6 +276,7 @@ class ReuseCache:
     def test(self, dep: DependencySet, argv: list[str], *, cwd: str | os.PathLike,
              env: Optional[dict] = None, timeout: float = 900.0,
              coverage: Coverage = Coverage.FULL_TREE) -> RunResult:
+        tb = time.perf_counter()
         key = dep.key()
         row = self._db.execute("SELECT artifact,duration_s FROM test_cache WHERE key=?", (key,)).fetchone()
         if row is not None and self.store.has(row[0]):
@@ -284,10 +287,12 @@ class ReuseCache:
                     err = self.store.get(meta["stderr"], verify=True)
                     self.stats.hits += 1
                     self.stats.avoided_seconds += row[1]
+                    self.stats.bookkeeping_seconds += time.perf_counter() - tb
                     return RunResult(meta["rc"], out.decode("utf-8", "replace"),
                                      err.decode("utf-8", "replace"), row[1], cached=True)
             except (ArtifactCorrupt, ArtifactMissing, ValueError, KeyError):
                 self.stats.integrity_rejections += 1
+        lookup_s = time.perf_counter() - tb
         t0 = time.perf_counter()
         try:
             proc = subprocess.run(argv, cwd=str(cwd), env=env, capture_output=True, timeout=timeout)
@@ -296,6 +301,7 @@ class ReuseCache:
             rc, out, err = 124, e.stdout or b"", (e.stderr or b"") + b"\n[cheaprl timeout]"
         duration = time.perf_counter() - t0
         self.stats.misses += 1
+        tw = time.perf_counter()
         if coverage is Coverage.FULL_TREE or coverage is Coverage.DECLARED:
             meta = {"key": key, "rc": rc, "stdout": self.store.put(out), "stderr": self.store.put(err)}
             art = self.store.put(json.dumps(meta).encode())
@@ -305,6 +311,7 @@ class ReuseCache:
                     (key, art, time.time(), duration),
                 )
             self.stats.stores += 1
+        self.stats.bookkeeping_seconds += lookup_s + (time.perf_counter() - tw)
         return RunResult(rc, out.decode("utf-8", "replace"), err.decode("utf-8", "replace"), duration, cached=False)
 
     # -- experiment records ---------------------------------------------

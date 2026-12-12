@@ -24,7 +24,9 @@ from cheaprl.artifacts import ArtifactStore
 from cheaprl.benchmarks.runner import materialize, run_check
 from cheaprl.benchmarks.tasks import build_tasks
 from cheaprl.environments import FsEnv, MemoryEnv, backend_report
-from cheaprl.inference import prompts, scheduler
+from cheaprl.inference import prompts, batching
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'repair'))
+import legacy_affinity_sim  # frozen simulator, evidence only
 from cheaprl.inference.model import LocalModel
 from cheaprl.scheduling import Pipeline, WorkItem, synchronous
 from cheaprl.training.tree_pack import Branch, gradient_equivalence, pack_shared, packed_gradients
@@ -82,7 +84,7 @@ def model_section(model):
         strategies[k]["summary"]["prefill_reduction_vs_sliding"] = 1 - strategies[k]["summary"]["total_computed_tokens"] / base
     ids = model.apply_chat_template([{"role": "user", "content": "Task: list three files."}])
     nexts = [model.tokenizer.encode(t, add_special_tokens=False)[0] for t in (" a", " b", " c", " d", " e", " f", " g", " h")]
-    batched = scheduler.batched_vs_individual(model, tuple(ids), nexts)
+    batched = batching.batched_vs_individual(model, tuple(ids), nexts)
     return {
         "scenario_turns": len(sc.steps),
         "strategies": {k: v["summary"] for k, v in strategies.items()},
@@ -122,9 +124,9 @@ def training_section():
 
 def schedule_section():
     base = tuple(range(140))
-    reqs = [scheduler.Request(f"r{i}", base[:120] + (i % 7, i % 11), arrival=i * 0.01, decode_tokens=8) for i in range(48)]
-    fcfs = scheduler.simulate(reqs, policy="fcfs", cache_capacity=5000)
-    aff = scheduler.simulate(reqs, policy="affinity", cache_capacity=5000)
+    reqs = [legacy_affinity_sim.Request(f"r{i}", base[:120] + (i % 7, i % 11), arrival=i * 0.01, decode_tokens=8) for i in range(48)]
+    fcfs = legacy_affinity_sim.simulate(reqs, policy="fcfs", cache_capacity=5000)
+    aff = legacy_affinity_sim.simulate(reqs, policy="affinity", cache_capacity=5000)
 
     def sleeper(ms):
         def fn(item):

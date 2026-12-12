@@ -1,0 +1,383 @@
+{
+ "name": "smoke_grpo",
+ "seed": 0,
+ "steps": 2,
+ "sft_warm": 0,
+ "rank": 8,
+ "config": {
+  "method": "grpo",
+  "lr": 0.0001,
+  "group_size": 8,
+  "temperature": 1.0,
+  "prompts_per_step": 3,
+  "clip": 0.2,
+  "clip_high": null,
+  "scale_by_std": true,
+  "kl_beta": 0.0,
+  "grad_clip": 1.0,
+  "dynamic_sampling": false,
+  "max_resample": 1,
+  "shared_prefix": true,
+  "train_mode": "tree",
+  "shaped_reward": false
+ },
+ "before": {
+  "dev": {
+   "n": 4,
+   "ok": 1,
+   "ok_first": 1,
+   "by_family": {
+    "deps": {
+     "n": 1,
+     "ok": 0,
+     "ok_first": 0
+    },
+    "config": {
+     "n": 1,
+     "ok": 0,
+     "ok_first": 0
+    },
+    "repair": {
+     "n": 1,
+     "ok": 1,
+     "ok_first": 1
+    },
+    "repair_ood": {
+     "n": 1,
+     "ok": 0,
+     "ok_first": 0
+    }
+   },
+   "seconds": 26.04,
+   "generated_tokens": 28
+  },
+  "test": {
+   "n": 8,
+   "ok": 0,
+   "ok_first": 0,
+   "by_family": {
+    "deps": {
+     "n": 2,
+     "ok": 0,
+     "ok_first": 0
+    },
+    "config": {
+     "n": 2,
+     "ok": 0,
+     "ok_first": 0
+    },
+    "repair": {
+     "n": 2,
+     "ok": 0,
+     "ok_first": 0
+    },
+    "repair_ood": {
+     "n": 2,
+     "ok": 0,
+     "ok_first": 0
+    }
+   },
+   "seconds": 49.59,
+   "generated_tokens": 49
+  }
+ },
+ "after": {
+  "dev": {
+   "n": 4,
+   "ok": 1,
+   "ok_first": 1,
+   "by_family": {
+    "deps": {
+     "n": 1,
+     "ok": 0,
+     "ok_first": 0
+    },
+    "config": {
+     "n": 1,
+     "ok": 0,
+     "ok_first": 0
+    },
+    "repair": {
+     "n": 1,
+     "ok": 1,
+     "ok_first": 1
+    },
+    "repair_ood": {
+     "n": 1,
+     "ok": 0,
+     "ok_first": 0
+    }
+   },
+   "seconds": 25.8,
+   "generated_tokens": 28
+  },
+  "test": {
+   "n": 8,
+   "ok": 0,
+   "ok_first": 0,
+   "by_family": {
+    "deps": {
+     "n": 2,
+     "ok": 0,
+     "ok_first": 0
+    },
+    "config": {
+     "n": 2,
+     "ok": 0,
+     "ok_first": 0
+    },
+    "repair": {
+     "n": 2,
+     "ok": 0,
+     "ok_first": 0
+    },
+    "repair_ood": {
+     "n": 2,
+     "ok": 0,
+     "ok_first": 0
+    }
+   },
+   "seconds": 46.17,
+   "generated_tokens": 48
+  }
+ },
+ "train_subset_after": {
+  "n": 5,
+  "ok": 3,
+  "ok_first": 2,
+  "by_family": {
+   "deps": {
+    "n": 2,
+    "ok": 0,
+    "ok_first": 0
+   },
+   "config": {
+    "n": 1,
+    "ok": 1,
+    "ok_first": 1
+   },
+   "repair": {
+    "n": 2,
+    "ok": 2,
+    "ok_first": 1
+   }
+  },
+  "seconds": 25.32,
+  "generated_tokens": 34
+ },
+ "after_rows": [
+  {
+   "task": "deps-test-0",
+   "family": "deps",
+   "answer": "shell, log, mem",
+   "ok_first": false,
+   "ok": false
+  },
+  {
+   "task": "deps-test-8",
+   "family": "deps",
+   "answer": "net, log, kernel, driver",
+   "ok_first": false,
+   "ok": false
+  },
+  {
+   "task": "config-test-0",
+   "family": "config",
+   "answer": "workers=4, batch_size=96",
+   "ok_first": false,
+   "ok": false
+  },
+  {
+   "task": "config-test-8",
+   "family": "config",
+   "answer": "port=70000",
+   "ok_first": false,
+   "ok": false
+  },
+  {
+   "task": "repair-test-0",
+   "family": "repair",
+   "answer": "A",
+   "ok_first": false,
+   "ok": false,
+   "answer2": "B"
+  },
+  {
+   "task": "repair-test-8",
+   "family": "repair",
+   "answer": "B",
+   "ok_first": false,
+   "ok": false,
+   "answer2": "B"
+  },
+  {
+   "task": "repair_ood-test-0",
+   "family": "repair_ood",
+   "answer": "B",
+   "ok_first": false,
+   "ok": false,
+   "answer2": "B"
+  },
+  {
+   "task": "repair_ood-test-8",
+   "family": "repair_ood",
+   "answer": "B",
+   "ok_first": false,
+   "ok": false,
+   "answer2": "B"
+  }
+ ],
+ "before_rows": [
+  {
+   "task": "deps-test-0",
+   "family": "deps",
+   "answer": "shell, log, mem",
+   "ok_first": false,
+   "ok": false
+  },
+  {
+   "task": "deps-test-8",
+   "family": "deps",
+   "answer": "net, log, kernel, driver",
+   "ok_first": false,
+   "ok": false
+  },
+  {
+   "task": "config-test-0",
+   "family": "config",
+   "answer": "workers=4, batch_size=96",
+   "ok_first": false,
+   "ok": false
+  },
+  {
+   "task": "config-test-8",
+   "family": "config",
+   "answer": "port=70000",
+   "ok_first": false,
+   "ok": false
+  },
+  {
+   "task": "repair-test-0",
+   "family": "repair",
+   "answer": "B",
+   "ok_first": false,
+   "ok": false,
+   "answer2": "B"
+  },
+  {
+   "task": "repair-test-8",
+   "family": "repair",
+   "answer": "B) line",
+   "ok_first": false,
+   "ok": false,
+   "answer2": "B"
+  },
+  {
+   "task": "repair_ood-test-0",
+   "family": "repair_ood",
+   "answer": "B",
+   "ok_first": false,
+   "ok": false,
+   "answer2": "B"
+  },
+  {
+   "task": "repair_ood-test-8",
+   "family": "repair_ood",
+   "answer": "B",
+   "ok_first": false,
+   "ok": false,
+   "answer2": "B"
+  }
+ ],
+ "history": [
+  {
+   "step": 1,
+   "method": "grpo",
+   "groups_used": 2,
+   "groups_sampled": 3,
+   "informative_rate": 0.6666666666666666,
+   "sample_success": 0.16666666666666666,
+   "mean_reward": 0.16666666666666666,
+   "grad_norm": 4.22317,
+   "update_norm": 0.062611,
+   "clip_frac": 0.0,
+   "kl_to_base": 0.0
+  },
+  {
+   "step": 2,
+   "method": "grpo",
+   "groups_used": 3,
+   "groups_sampled": 3,
+   "informative_rate": 1.0,
+   "sample_success": 0.4583333333333333,
+   "mean_reward": 0.4583333333333333,
+   "grad_norm": 4.90422,
+   "update_norm": 0.077308,
+   "clip_frac": 0.0,
+   "kl_to_base": 0.0
+  }
+ ],
+ "dev_curve": [
+  {
+   "step": 0,
+   "dev": 1,
+   "dev_n": 4
+  },
+  {
+   "step": 2,
+   "dev": 1,
+   "dev_n": 4,
+   "by_family": {
+    "deps": {
+     "n": 1,
+     "ok": 0,
+     "ok_first": 0
+    },
+    "config": {
+     "n": 1,
+     "ok": 0,
+     "ok_first": 0
+    },
+    "repair": {
+     "n": 1,
+     "ok": 1,
+     "ok_first": 1
+    },
+    "repair_ood": {
+     "n": 1,
+     "ok": 0,
+     "ok_first": 0
+    }
+   }
+  }
+ ],
+ "cost": {
+  "sample_tokens": 913,
+  "generated_tokens": 198,
+  "train_tokens": 759,
+  "sample_s": 33.259745900009875,
+  "train_s": 29.157587000001513,
+  "eval_s": 192.68300789999194,
+  "groups_sampled": 6,
+  "groups_used": 5,
+  "groups_discarded": 1,
+  "samples": 48
+ },
+ "verifier": {
+  "calls": 57,
+  "hits": 46,
+  "seconds": 26.93
+ },
+ "wall_s": 268.6,
+ "cpu_s": 506.9,
+ "peak_rss_mb": 2007.57421875,
+ "env": {
+  "python": "3.13.15",
+  "torch": "2.14.0+cpu",
+  "transformers": "5.17.0",
+  "threads": 4,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel"
+ },
+ "saved_at": "2026-12-11 19:40:55"
+}

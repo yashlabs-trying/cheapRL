@@ -71,7 +71,8 @@ class PackedBatch:
         return float(self.loss_mask[0, s:e].sum() + self.first_masks[i])
 
 
-def pack_shared(prefix: Iterable[int], branches: list[Branch], *, dtype=torch.float64) -> PackedBatch:
+def pack_shared(prefix: Iterable[int], branches: list[Branch], *, dtype=torch.float64,
+                build_mask: bool = True) -> PackedBatch:
     prefix = tuple(prefix)
     if not branches:
         raise ValueError("no branches")
@@ -90,10 +91,12 @@ def pack_shared(prefix: Iterable[int], branches: list[Branch], *, dtype=torch.fl
     positions = torch.zeros(1, total, dtype=torch.long)
     positions[0, :p] = torch.arange(p)
     minv = torch.finfo(dtype).min
-    bias = torch.full((1, 1, total, total), minv, dtype=dtype)
+    # the dense (T, T) mask is O(T^2) memory; segmented tree attention skips it
+    bias = torch.full((1, 1, total, total), minv, dtype=dtype) if build_mask else None
     idx = torch.arange(total)
     qi, ki = idx[:p].unsqueeze(1), idx[:p].unsqueeze(0)
-    bias[0, 0, :p, :p][ki <= qi] = 0.0
+    if build_mask:
+        bias[0, 0, :p, :p][ki <= qi] = 0.0
     first_targets: list[int] = []
     first_masks: list[float] = []
     for (s, e), b in zip(slices, branches):
@@ -105,11 +108,11 @@ def pack_shared(prefix: Iterable[int], branches: list[Branch], *, dtype=torch.fl
         # response token 0 is predicted by the shared last prefix position
         first_targets.append(int(b.suffix[0]))
         first_masks.append(float(m[0]))
-        qi = idx[s:e].unsqueeze(1)
-        bias[0, 0, s:e, :p] = 0.0
-        sub_q = idx[s:e].unsqueeze(1)
-        sub_k = idx[s:e].unsqueeze(0)
-        bias[0, 0, s:e, s:e][sub_k <= sub_q] = 0.0
+        if build_mask:
+            bias[0, 0, s:e, :p] = 0.0
+            sub_q = idx[s:e].unsqueeze(1)
+            sub_k = idx[s:e].unsqueeze(0)
+            bias[0, 0, s:e, s:e][sub_k <= sub_q] = 0.0
     return PackedBatch(ids, targets, loss_mask, bias, positions, slices,
                        [b.weight for b in branches], p, first_targets, first_masks)
 

@@ -78,6 +78,9 @@ class LocalModel:
             device=device,
         )
         self.stats = ForwardStats()
+        # Weight identity for KV reuse: bump after every optimizer step / adapter
+        # load so cached prefix states computed with old weights can never hit.
+        self.policy_version = 0
         self._hook_tokens = 0
         self._hook = self.model.model.embed_tokens.register_forward_hook(self._count_tokens)
         self.context_limit = getattr(cfg, "max_position_embeddings", 32768)
@@ -86,6 +89,10 @@ class LocalModel:
         x = args[0] if args else None
         if x is not None and hasattr(x, "numel"):
             self._hook_tokens += int(x.numel())
+
+    def bump_policy_version(self) -> int:
+        self.policy_version += 1
+        return self.policy_version
 
     def close(self):
         try:
@@ -151,8 +158,11 @@ class LocalModel:
 
         Returns (new_tokens, logprobs, seconds, computed_tokens). `computed_tokens`
         is what the embedding hook saw, i.e. actual model work.
+
+        Logprobs are those of the behavior (sampling) distribution: log softmax of
+        logits / temperature (T=1 for greedy). Generation stops at EOS (included).
         """
-        stop = stop or set()
+        stop = {self.tokenizer.eos_token_id} if stop is None else stop
         ids = torch.tensor([list(input_ids)], dtype=torch.long)
         t0 = time.perf_counter()
         hook0 = self._hook_tokens
@@ -162,7 +172,7 @@ class LocalModel:
         lps: list[float] = []
         for _ in range(max_new_tokens):
             lg = logits[0, -1].double()
-            logp = torch.log_softmax(lg, -1)
+            logp = torch.log_softmax(lg / (temperature if temperature > 0 else 1.0), -1)
             if temperature <= 0:
                 tok = int(torch.argmax(lg))
             else:

@@ -37,6 +37,9 @@ def _key(model: LocalModel, tokens: tuple[int, ...]) -> str:
     h.update(b"\x00")
     h.update(model.revision.encode())
     h.update(b"\x00")
+    # adapters/optimizer steps change the weights without changing name/revision
+    h.update(str(getattr(model, "policy_version", 0)).encode())
+    h.update(b"\x00")
     for t in tokens:
         h.update(int(t).to_bytes(4, "little", signed=False))
     return h.hexdigest()

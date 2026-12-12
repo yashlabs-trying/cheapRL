@@ -1,6 +1,6 @@
 import pytest
 
-from cheaprl.inference import prompts, scheduler
+from cheaprl.inference import prompts, batching
 from cheaprl.inference.model import LocalModel
 
 MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
@@ -42,22 +42,10 @@ def test_compaction_rebuilds_and_stays_correct(model):
     assert cp["total_computed_tokens"] > 0
 
 
-def test_simulator_affinity_beats_fcfs_on_shared_prefix():
-    base = tuple(range(100))
-    reqs = []
-    for i in range(40):
-        shared = 90 if i % 2 == 0 else 40
-        reqs.append(scheduler.Request(f"r{i}", base[:shared] + (i, i + 1), arrival=0.0, decode_tokens=4))
-    a = scheduler.simulate(reqs, policy="affinity", cache_capacity=4000)
-    f = scheduler.simulate(reqs, policy="fcfs", cache_capacity=4000)
-    assert a.cache_hit_tokens >= f.cache_hit_tokens
-    assert a.cache_hit_tokens > 0
-
-
 @pytest.mark.slow
 def test_batched_decode_matches_individual(model):
     ids = model.apply_chat_template([{"role": "user", "content": "Task: list three files in the current directory."}])
     nexts = [model.tokenizer.encode(t, add_special_tokens=False)[0] for t in (" one", " two", " three", " four")]
-    r = scheduler.batched_vs_individual(model, tuple(ids), nexts)
+    r = batching.batched_vs_individual(model, tuple(ids), nexts)
     assert r["max_logit_diff"] < 2e-3
     assert r["branches"] == 4

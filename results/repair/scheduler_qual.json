@@ -1,0 +1,189 @@
+{
+ "simulator": {
+  "original_cap5000": {
+   "fcfs": {
+    "policy": "fcfs",
+    "makespan": 2.0074999999999994,
+    "cache_hit_tokens": 5681,
+    "cache_miss_tokens": 175,
+    "p50_wait": 0.7954999999999997,
+    "p95_wait": 1.4359999999999993,
+    "evictions": 0
+   },
+   "affinity": {
+    "policy": "affinity",
+    "makespan": 2.0074999999999994,
+    "cache_hit_tokens": 5681,
+    "cache_miss_tokens": 175,
+    "p50_wait": 0.7954999999999997,
+    "p95_wait": 1.4359999999999993,
+    "evictions": 0
+   }
+  },
+  "original_cap400": {
+   "fcfs": {
+    "policy": "fcfs",
+    "makespan": 2.0074999999999994,
+    "cache_hit_tokens": 5681,
+    "cache_miss_tokens": 175,
+    "p50_wait": 0.7954999999999997,
+    "p95_wait": 1.4359999999999993,
+    "evictions": 0
+   },
+   "affinity": {
+    "policy": "affinity",
+    "makespan": 2.0074999999999994,
+    "cache_hit_tokens": 5681,
+    "cache_miss_tokens": 175,
+    "p50_wait": 0.7954999999999997,
+    "p95_wait": 1.4359999999999993,
+    "evictions": 0
+   }
+  },
+  "original_cap200": {
+   "fcfs": {
+    "policy": "fcfs",
+    "makespan": 2.0074999999999994,
+    "cache_hit_tokens": 5681,
+    "cache_miss_tokens": 175,
+    "p50_wait": 0.7954999999999997,
+    "p95_wait": 1.4359999999999993,
+    "evictions": 0
+   },
+   "affinity": {
+    "policy": "affinity",
+    "makespan": 2.0074999999999994,
+    "cache_hit_tokens": 5681,
+    "cache_miss_tokens": 175,
+    "p50_wait": 0.7954999999999997,
+    "p95_wait": 1.4359999999999993,
+    "evictions": 0
+   }
+  },
+  "interleaved_cap200": {
+   "fcfs": {
+    "policy": "fcfs",
+    "makespan": 3.1709999999999994,
+    "cache_hit_tokens": 1050,
+    "cache_miss_tokens": 3782,
+    "p50_wait": 1.6229999999999993,
+    "p95_wait": 3.0149999999999992,
+    "evictions": 24
+   },
+   "affinity": {
+    "policy": "affinity",
+    "makespan": 3.170999999999999,
+    "cache_hit_tokens": 1050,
+    "cache_miss_tokens": 3782,
+    "p50_wait": 1.6229999999999993,
+    "p95_wait": 2.939999999999999,
+    "evictions": 24
+   }
+  },
+  "interleaved_cap700": {
+   "fcfs": {
+    "policy": "fcfs",
+    "makespan": 1.5959999999999994,
+    "cache_hit_tokens": 4200,
+    "cache_miss_tokens": 632,
+    "p50_wait": 0.9479999999999997,
+    "p95_wait": 1.5149999999999995,
+    "evictions": 0
+   },
+   "affinity": {
+    "policy": "affinity",
+    "makespan": 1.5959999999999994,
+    "cache_hit_tokens": 4200,
+    "cache_miss_tokens": 632,
+    "p50_wait": 0.9479999999999997,
+    "p95_wait": 1.5149999999999995,
+    "evictions": 0
+   }
+  }
+ },
+ "real_model": {
+  "prefix_tokens": [
+   138,
+   144,
+   132
+  ],
+  "requests": 12,
+  "budget_tokens": 152,
+  "orders_differ": {
+   "grouped_vs_fcfs": true,
+   "affinity_vs_fcfs": true
+  },
+  "results": {
+   "fcfs": [
+    {
+     "wall_s": 39.799,
+     "prefill_tokens": 1716,
+     "hits": 0,
+     "misses": 12,
+     "evictions": 11,
+     "completion_p50_s": 23.914,
+     "completion_max_s": 39.799
+    },
+    {
+     "wall_s": 42.7,
+     "prefill_tokens": 1716,
+     "hits": 0,
+     "misses": 12,
+     "evictions": 11,
+     "completion_p50_s": 23.496,
+     "completion_max_s": 42.699
+    }
+   ],
+   "grouped": [
+    {
+     "wall_s": 17.077,
+     "prefill_tokens": 474,
+     "hits": 9,
+     "misses": 3,
+     "evictions": 2,
+     "completion_p50_s": 10.682,
+     "completion_max_s": 17.077
+    },
+    {
+     "wall_s": 12.769,
+     "prefill_tokens": 474,
+     "hits": 9,
+     "misses": 3,
+     "evictions": 2,
+     "completion_p50_s": 7.417,
+     "completion_max_s": 12.769
+    }
+   ],
+   "affinity_w4": [
+    {
+     "wall_s": 20.519,
+     "prefill_tokens": 756,
+     "hits": 7,
+     "misses": 5,
+     "evictions": 4,
+     "completion_p50_s": 11.389,
+     "completion_max_s": 20.519
+    },
+    {
+     "wall_s": 26.472,
+     "prefill_tokens": 756,
+     "hits": 7,
+     "misses": 5,
+     "evictions": 4,
+     "completion_p50_s": 18.995,
+     "completion_max_s": 26.472
+    }
+   ]
+  }
+ },
+ "peak_rss_mb": 1920.84765625,
+ "env": {
+  "python": "3.13.15",
+  "torch": "2.14.0+cpu",
+  "transformers": "5.17.0",
+  "threads": 4,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel"
+ },
+ "saved_at": "2026-12-11 20:32:21"
+}

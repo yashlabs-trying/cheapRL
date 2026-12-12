@@ -85,7 +85,12 @@ class ArtifactStore:
     silently dropping live data.
     """
 
-    def __init__(self, root: str | os.PathLike, budget_bytes: Optional[int] = None):
+    def __init__(self, root: str | os.PathLike, budget_bytes: Optional[int] = None, *, durable: bool = True):
+        # durable=False drops fsync and uses SQLite synchronous=NORMAL (WAL stays
+        # consistent; only the last commits can be lost on power failure). Safe for
+        # reconstructible caches because every reuse read verifies the content
+        # digest: a torn blob becomes a miss, never a wrong hit.
+        self.durable = durable
         self.root = Path(root)
         self.blob_dir = self.root / "blobs"
         self.blob_dir.mkdir(parents=True, exist_ok=True)
@@ -94,7 +99,7 @@ class ArtifactStore:
         self._lock = threading.RLock()
         self._db = sqlite3.connect(str(self.db_path), check_same_thread=False, isolation_level=None)
         self._db.execute("PRAGMA journal_mode=WAL")
-        self._db.execute("PRAGMA synchronous=FULL")
+        self._db.execute("PRAGMA synchronous=FULL" if durable else "PRAGMA synchronous=NORMAL")
         self._db.executescript(_SCHEMA)
 
     # -- paths -----------------------------------------------------------
@@ -117,7 +122,8 @@ class ArtifactStore:
                 with open(tmp, "wb") as f:
                     f.write(data)
                     f.flush()
-                    os.fsync(f.fileno())
+                    if self.durable:
+                        os.fsync(f.fileno())
                 os.replace(tmp, p)
             now = time.time()
             row = self._db.execute(

@@ -9,7 +9,7 @@ Command: `python -m pytest tests -q` (exit code 0).
 | `tests/test_artifacts_tree.py` | 14 | store integrity/refcounts/budget, fingerprints, tool/build/test cache, tree sharing/release/snapshot/invalidation/determinism/concurrency |
 | `tests/test_environments.py` | 8 | memory COW isolation/freeze/latency, FS snapshot/restore/isolation/alias guard, backend honesty |
 | `tests/test_kv.py` | 6 | extend-vs-full logits, fork isolation, prefix-cache hit without forward, embedding-hook accounting, storage sharing, eviction |
-| `tests/test_prompts_scheduler.py` | 4 | append-vs-sliding prefill reduction, compaction, affinity simulator, batched-vs-individual decode |
+| `tests/test_prompts_scheduler.py` | 3 | append-vs-sliding prefill reduction, compaction, batched-vs-individual decode (affinity simulator test removed with the scheduler) |
 | `tests/test_training.py` | 9 | GRPO advantages, gradient equivalence 2/4/8/16 + multiple seeds, packed GRPO incl. clipping, logged logprobs + drift, recompute accounting |
 | `tests/test_adversarial.py` | 7 | corrupted tool/test results, crash-partial blobs, experiment source separation, stale policy rejection, unsafe tar paths, nondeterminism refusal |
 | `tests/test_pipeline.py` | 6 | all-items delivery, bounded queue, stale rejection, cancellation, async speedup, deterministic mode |

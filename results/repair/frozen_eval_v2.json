@@ -1,0 +1,947 @@
+{
+ "before": {
+  "dev": {
+   "n": 32,
+   "ok": 5,
+   "ok_first": 5,
+   "by_family": {
+    "deps": {
+     "n": 8,
+     "ok": 0,
+     "ok_first": 0,
+     "ok_rot_mean": 0.0
+    },
+    "config": {
+     "n": 8,
+     "ok": 5,
+     "ok_first": 5,
+     "ok_rot_mean": 5.0
+    },
+    "repair": {
+     "n": 8,
+     "ok": 0,
+     "ok_first": 0,
+     "ok_rot_mean": 2.0
+    },
+    "repair_ood": {
+     "n": 8,
+     "ok": 0,
+     "ok_first": 0,
+     "ok_rot_mean": 2.0
+    }
+   },
+   "rows": [
+    {
+     "task": "deps-dev-0",
+     "family": "deps",
+     "answer": "stdlib, vm, lexer, opt",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-dev-1",
+     "family": "deps",
+     "answer": "ast, codegen, lexer, vm, repl, gc",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-dev-2",
+     "family": "deps",
+     "answer": "ast, opt, repl",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-dev-3",
+     "family": "deps",
+     "answer": "vm, stdlib, lexer, repl, ast",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-dev-4",
+     "family": "deps",
+     "answer": "stdlib, codegen, ast, lexer, parser",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-dev-5",
+     "family": "deps",
+     "answer": "vm, stdlib, parser",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-dev-6",
+     "family": "deps",
+     "answer": "stdlib,opt,lexer,repl",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-dev-7",
+     "family": "deps",
+     "answer": "vm, lexer, parser, ast",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "config-dev-0",
+     "family": "config",
+     "answer": "workers=4, port=70001, log_level",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "config-dev-1",
+     "family": "config",
+     "answer": "port=2200",
+     "ok": true,
+     "ok_first": true,
+     "ok_rot_mean": 1.0,
+     "letters": null
+    },
+    {
+     "task": "config-dev-2",
+     "family": "config",
+     "answer": "batch_size=256",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "config-dev-3",
+     "family": "config",
+     "answer": "retries=10, timeout_s=30, workers=",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "config-dev-4",
+     "family": "config",
+     "answer": "batch_size=1",
+     "ok": true,
+     "ok_first": true,
+     "ok_rot_mean": 1.0,
+     "letters": null
+    },
+    {
+     "task": "config-dev-5",
+     "family": "config",
+     "answer": "log_level=DEBUG",
+     "ok": true,
+     "ok_first": true,
+     "ok_rot_mean": 1.0,
+     "letters": null
+    },
+    {
+     "task": "config-dev-6",
+     "family": "config",
+     "answer": "log_level=DEBUG",
+     "ok": true,
+     "ok_first": true,
+     "ok_rot_mean": 1.0,
+     "letters": null
+    },
+    {
+     "task": "config-dev-7",
+     "family": "config",
+     "answer": "batch_size=16",
+     "ok": true,
+     "ok_first": true,
+     "ok_rot_mean": 1.0,
+     "letters": null
+    },
+    {
+     "task": "repair-dev-0",
+     "family": "repair",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-dev-1",
+     "family": "repair",
+     "answer": "A",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "ABBB"
+    },
+    {
+     "task": "repair-dev-2",
+     "family": "repair",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-dev-3",
+     "family": "repair",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-dev-4",
+     "family": "repair",
+     "answer": "A)",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "AABB"
+    },
+    {
+     "task": "repair-dev-5",
+     "family": "repair",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-dev-6",
+     "family": "repair",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBA"
+    },
+    {
+     "task": "repair-dev-7",
+     "family": "repair",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-dev-0",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-dev-1",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-dev-2",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-dev-3",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-dev-4",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-dev-5",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-dev-6",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-dev-7",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    }
+   ],
+   "seconds": 355.09,
+   "generated_tokens": 400
+  },
+  "test": {
+   "n": 64,
+   "ok": 8,
+   "ok_first": 8,
+   "by_family": {
+    "deps": {
+     "n": 16,
+     "ok": 2,
+     "ok_first": 2,
+     "ok_rot_mean": 2.0
+    },
+    "config": {
+     "n": 16,
+     "ok": 6,
+     "ok_first": 6,
+     "ok_rot_mean": 6.0
+    },
+    "repair": {
+     "n": 16,
+     "ok": 0,
+     "ok_first": 0,
+     "ok_rot_mean": 4.0
+    },
+    "repair_ood": {
+     "n": 16,
+     "ok": 0,
+     "ok_first": 0,
+     "ok_rot_mean": 4.0
+    }
+   },
+   "rows": [
+    {
+     "task": "deps-test-0",
+     "family": "deps",
+     "answer": "shell, log, mem",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-1",
+     "family": "deps",
+     "answer": "log, mem, net, shell",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-2",
+     "family": "deps",
+     "answer": "kernel, log, init, mem",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-3",
+     "family": "deps",
+     "answer": "net, mem, driver, shell",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-4",
+     "family": "deps",
+     "answer": "mem, init, net, driver, shell",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-5",
+     "family": "deps",
+     "answer": "init, net, mem, log",
+     "ok": true,
+     "ok_first": true,
+     "ok_rot_mean": 1.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-6",
+     "family": "deps",
+     "answer": "fs, net, init, driver",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-7",
+     "family": "deps",
+     "answer": "fs, driver, init, mem",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-8",
+     "family": "deps",
+     "answer": "net, log, kernel, driver",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-9",
+     "family": "deps",
+     "answer": "shell, net, mem, kernel",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-10",
+     "family": "deps",
+     "answer": "net, kernel, log, mem",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-11",
+     "family": "deps",
+     "answer": "kernel, fs, driver",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-12",
+     "family": "deps",
+     "answer": "kernel, log, driver, init, net",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-13",
+     "family": "deps",
+     "answer": "kernel, mem, init, net, shell",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-14",
+     "family": "deps",
+     "answer": "kernel, init, fs, shell",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "deps-test-15",
+     "family": "deps",
+     "answer": "net, log, shell",
+     "ok": true,
+     "ok_first": true,
+     "ok_rot_mean": 1.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-0",
+     "family": "config",
+     "answer": "workers=4, batch_size=96",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-1",
+     "family": "config",
+     "answer": "port=8080,timeout_s=10",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-2",
+     "family": "config",
+     "answer": "workers=16",
+     "ok": true,
+     "ok_first": true,
+     "ok_rot_mean": 1.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-3",
+     "family": "config",
+     "answer": "log_level=INFO",
+     "ok": true,
+     "ok_first": true,
+     "ok_rot_mean": 1.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-4",
+     "family": "config",
+     "answer": "retries=5",
+     "ok": true,
+     "ok_first": true,
+     "ok_rot_mean": 1.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-5",
+     "family": "config",
+     "answer": "workers=4,log_level=DEBUG",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-6",
+     "family": "config",
+     "answer": "workers=4",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-7",
+     "family": "config",
+     "answer": "workers=2",
+     "ok": true,
+     "ok_first": true,
+     "ok_rot_mean": 1.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-8",
+     "family": "config",
+     "answer": "port=70000",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-9",
+     "family": "config",
+     "answer": "workers=32",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-10",
+     "family": "config",
+     "answer": "workers=2",
+     "ok": true,
+     "ok_first": true,
+     "ok_rot_mean": 1.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-11",
+     "family": "config",
+     "answer": "config.ini:",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-12",
+     "family": "config",
+     "answer": "The line that fixes the issue is:",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-13",
+     "family": "config",
+     "answer": "log_level=INFO",
+     "ok": true,
+     "ok_first": true,
+     "ok_rot_mean": 1.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-14",
+     "family": "config",
+     "answer": "port=22",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "config-test-15",
+     "family": "config",
+     "answer": "workers=4,retries=-2",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.0,
+     "letters": null
+    },
+    {
+     "task": "repair-test-0",
+     "family": "repair",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-test-1",
+     "family": "repair",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-test-2",
+     "family": "repair",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-test-3",
+     "family": "repair",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-test-4",
+     "family": "repair",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-test-5",
+     "family": "repair",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-test-6",
+     "family": "repair",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-test-7",
+     "family": "repair",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-test-8",
+     "family": "repair",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-test-9",
+     "family": "repair",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-test-10",
+     "family": "repair",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-test-11",
+     "family": "repair",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBAA"
+    },
+    {
+     "task": "repair-test-12",
+     "family": "repair",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-test-13",
+     "family": "repair",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-test-14",
+     "family": "repair",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair-test-15",
+     "family": "repair",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-test-0",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-test-1",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-test-2",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-test-3",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-test-4",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBAB"
+    },
+    {
+     "task": "repair_ood-test-5",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BABB"
+    },
+    {
+     "task": "repair_ood-test-6",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-test-7",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-test-8",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-test-9",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-test-10",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-test-11",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-test-12",
+     "family": "repair_ood",
+     "answer": "A)",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "AABB"
+    },
+    {
+     "task": "repair_ood-test-13",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    },
+    {
+     "task": "repair_ood-test-14",
+     "family": "repair_ood",
+     "answer": "B) line",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBAB"
+    },
+    {
+     "task": "repair_ood-test-15",
+     "family": "repair_ood",
+     "answer": "B",
+     "ok": false,
+     "ok_first": false,
+     "ok_rot_mean": 0.25,
+     "letters": "BBBB"
+    }
+   ],
+   "seconds": 527.68,
+   "generated_tokens": 762
+  }
+ },
+ "env": {
+  "python": "3.13.15",
+  "torch": "2.14.0+cpu",
+  "transformers": "5.17.0",
+  "threads": 4,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel"
+ },
+ "saved_at": "2026-12-11 23:42:16"
+}

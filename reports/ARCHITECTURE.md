@@ -18,7 +18,7 @@ cheaprl/
 │   ├── model.py     local transformers wrapper, token accounting via embedding hook
 │   ├── kv.py        KVCache fork, reference-counted PrefixCache, budget eviction
 │   ├── prompts.py   sliding / append-only / checkpointed-compaction strategies
-│   └── scheduler.py prefix-affinity simulation + real batched decode
+│   └── batching.py   real batched decode (prefix-affinity scheduler removed; see reports/repair/SCHEDULER_QUALIFICATION.md)
 ├── training/
 │   ├── tiny_model.py float64 test transformer with explicit masks/positions
 │   ├── tree_pack.py  packed shared-prefix batches + GRPO objective + equivalence proof

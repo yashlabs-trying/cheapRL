@@ -85,7 +85,7 @@ def build_mc_task(model: LocalModel, spec: TaskSpec, distractor: TaskSpec, *, se
             opt.valid_fast = bool(ok and secs is not None and base_s is not None
                                   and base_s / max(secs, 1e-9) >= threshold)
     valid = [o for o in options if o.valid_fast]
-    correct = valid[0].letter if valid else "A"
+    correct = valid[0].letter if valid else None  # no silent "A" fallback
     body = re.sub(r"\n{2,}", "\n\n", spec.slow.strip())
     opts_text = "\n\n".join(f"{o.letter}) {o.source.strip()}" for o in options)
     messages = [
@@ -115,7 +115,7 @@ def evaluate(model: LocalModel, tasks: list[MCTask], *, max_new_tokens: int = 3)
         valid = next((o for o in t.options if o.letter == choice), None)
         rows.append({
             "task": t.spec.id, "choice": choice, "correct_letter": t.correct,
-            "success": bool(choice and choice == t.correct),
+            "success": bool(valid and valid.valid_fast),  # verified execution only
             "reward_verified": bool(valid and valid.valid_fast) or bool(choice and choice == t.correct),
             "generated": text.strip()[:40], "tokens": len(toks), "computed_tokens": computed,
             "seconds": round(secs, 4),
@@ -129,10 +129,11 @@ def evaluate(model: LocalModel, tasks: list[MCTask], *, max_new_tokens: int = 3)
             "mean_computed_tokens": statistics.mean(r["computed_tokens"] for r in rows) if rows else None}
 
 
-def response_logprobs_real(model: LocalModel, prompt: list[int], response: list[int]) -> torch.Tensor:
+def response_logprobs_real(model: LocalModel, prompt: list[int], response: list[int],
+                           temperature: float = 1.0) -> torch.Tensor:
     ids = torch.tensor([prompt + response], dtype=torch.long)
     logits, _past, _dt = model.prefill(ids)
-    logp = torch.log_softmax(logits[0].double(), -1)
+    logp = torch.log_softmax(logits[0].double() / temperature, -1)
     p = len(prompt)
     boundary = logp[p - 1, response[0]]
     body = logp[p:p + len(response) - 1, :].gather(
@@ -141,10 +142,11 @@ def response_logprobs_real(model: LocalModel, prompt: list[int], response: list[
 
 
 
-def packed_grpo_loss_hf(model, batch, old_logprobs, advs, clip: float = 0.2, *, ntok_norm: int | None = None):
+def packed_grpo_loss_hf(model, batch, old_logprobs, advs, clip: float = 0.2, *, ntok_norm: int | None = None,
+                        temperature: float = 1.0):
     """GRPO on the packed tree for a HuggingFace model (float32)."""
     logits = model.model(input_ids=batch.input_ids, attention_mask=batch.attn_bias,
-                         position_ids=batch.positions).logits.double()
+                         position_ids=batch.positions).logits.double() / temperature
     logp = torch.log_softmax(logits, -1)
     p = batch.prefix_len
     boundary = logp[0, p - 1]
@@ -208,7 +210,7 @@ def train_grpo(model: LocalModel, groups: list[dict], layers, *, steps: int = 2,
             batch = pack_shared(t.prompt, whole, dtype=torch.float32)
             olds = [torch.tensor(s["logprobs"], dtype=torch.float64) for s in g["samples"]]
             ntok = int(batch.total_tokens)
-            loss, _stats = packed_grpo_loss_hf(model, batch, olds, advs, clip, ntok_norm=ntok)
+            loss, _stats = packed_grpo_loss_hf(model, batch, olds, advs, clip, ntok_norm=ntok, temperature=0.9)
             loss.backward()
             total_loss += float(loss.item())
             ntok_total += ntok
@@ -246,7 +248,7 @@ def main(out_path: str = "results/real_training.json", *, train_tasks: int = 8,
         for s in g["samples"][:1]:
             if not s["tokens"]:
                 continue
-            lp = response_logprobs_real(model, g["task"].prompt, s["tokens"])
+            lp = response_logprobs_real(model, g["task"].prompt, s["tokens"], temperature=0.9)
             verify.append(float((lp - torch.tensor(s["logprobs"], dtype=torch.float64)).abs().max()))
     train = train_grpo(model, roll["groups"], layers, steps=steps)
     after = evaluate(model, held_mc)
