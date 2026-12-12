@@ -1,0 +1,23 @@
+{
+ "split": "sealed",
+ "tag": "base",
+ "k": 1,
+ "temp": 0.0,
+ "n_tasks": 30,
+ "pass@1": 0.03333333333333333,
+ "solved": [
+  "gen-05"
+ ],
+ "by_family": {
+  "codegen": "1/5",
+  "repair": "0/5",
+  "deps": "0/5",
+  "config": "0/5",
+  "sql": "0/5",
+  "ood": "0/5"
+ },
+ "truncated_frac": 0.06666666666666667,
+ "mean_tokens": 73.16666666666667,
+ "gen_s": 316.7,
+ "verify_s": 8.9
+}

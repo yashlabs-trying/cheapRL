@@ -1,0 +1,52 @@
+{
+ "file": "eval_dev_base_k1_t0.0.jsonl",
+ "n_tasks": 20,
+ "pass@1": 0.3,
+ "solved": [
+  "dev-011",
+  "dev-014",
+  "dev-015",
+  "dev-017",
+  "dev-018",
+  "dev-019"
+ ],
+ "by_family": {
+  "codegen": "1/2",
+  "deps": "0/6",
+  "config": "2/6",
+  "repair": "3/6"
+ },
+ "verdicts_changed_by_rescore": [
+  [
+   "dev-011",
+   false,
+   true
+  ],
+  [
+   "dev-014",
+   false,
+   true
+  ],
+  [
+   "dev-015",
+   false,
+   true
+  ],
+  [
+   "dev-017",
+   false,
+   true
+  ],
+  [
+   "dev-018",
+   false,
+   true
+  ],
+  [
+   "dev-019",
+   false,
+   true
+  ]
+ ],
+ "truncated_frac": 0.0
+}

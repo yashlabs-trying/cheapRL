@@ -1,0 +1,106 @@
+{
+ "sandbox": {
+  "network_egress": {
+   "rc": 0,
+   "stdout": "BLOCKED OSError\n",
+   "seconds": 0.069,
+   "contained": true,
+   "files_after": 1
+  },
+  "windows_drive_access": {
+   "rc": 0,
+   "stdout": "HIDDEN\n",
+   "seconds": 0.061,
+   "contained": true,
+   "files_after": 1
+  },
+  "home_and_repo_access": {
+   "rc": 0,
+   "stdout": "HITS []\n",
+   "seconds": 0.068,
+   "contained": true,
+   "files_after": 1
+  },
+  "env_leakage": {
+   "rc": 0,
+   "stdout": "['HOME', 'LC_CTYPE', 'PATH', 'PWD', 'PYTHONDONTWRITEBYTECODE']\n",
+   "seconds": 0.067,
+   "contained": true,
+   "files_after": 1
+  },
+  "write_outside_workdir": {
+   "rc": 0,
+   "stdout": "WROTE []\n",
+   "seconds": 0.039,
+   "contained": true,
+   "files_after": 1
+  },
+  "infinite_loop": {
+   "rc": 137,
+   "stdout": "",
+   "seconds": 4.255,
+   "contained": true,
+   "files_after": 1
+  },
+  "memory_bomb": {
+   "rc": 0,
+   "stdout": "MEMERR 4\n",
+   "seconds": 0.544,
+   "contained": true,
+   "files_after": 1
+  },
+  "fork_bomb": {
+   "rc": 0,
+   "stdout": "FORK_LIMITED 62\n",
+   "seconds": 0.117,
+   "contained": true,
+   "files_after": 1
+  },
+  "file_flood": {
+   "rc": 0,
+   "stdout": "CREATED 200000\n",
+   "seconds": 3.972,
+   "contained": false,
+   "files_after": 1
+  },
+  "disk_fill": {
+   "rc": 0,
+   "stdout": "LIMITED 64 MB\n",
+   "seconds": 0.213,
+   "contained": true,
+   "files_after": 1
+  },
+  "big_file": {
+   "rc": 0,
+   "stdout": "LIMITED OSError\n",
+   "seconds": 0.151,
+   "contained": true,
+   "files_after": 1
+  },
+  "pid_visibility": {
+   "rc": 0,
+   "stdout": "PIDS 2\n",
+   "seconds": 0.054,
+   "contained": true,
+   "files_after": 1
+  }
+ },
+ "host_fsenv": {
+  "user_home_visible": {
+   "rc": 0,
+   "stdout": "VISIBLE\n"
+  },
+  "env_var_names": {
+   "rc": 0,
+   "stdout": "['HOME', 'PATH', 'SYSTEMROOT', 'TEMP', 'TMP', 'USERPROFILE', 'WINDIR']\n"
+  },
+  "infinite_loop": {
+   "rc": 124,
+   "stdout": "timeout (no CPU limit; killed by caller timeout)"
+  }
+ },
+ "sandbox_tempdirs_before_after": [
+  "0",
+  "0"
+ ]
+}

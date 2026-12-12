@@ -1,0 +1,642 @@
+{
+ "n": 30,
+ "tasks": [
+  {
+   "id": "gen-01",
+   "family": "codegen",
+   "kind": "python",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "7b6ab62c0d40546b5a26502b652d353df026cf5f86c9ea87a8d116f5f0547e57",
+   "test_sha256": "b8970b6aeb21a7ea6ceca62fe2b9e8a30ce3c7cf8f2c3fd40f9fbeda633b6c24",
+   "solution_sha256": "27d14fa325326bfdaff8e62bfe015db48574dc5b1137ab44fc0d9e7e25c26ccc"
+  },
+  {
+   "id": "gen-02",
+   "family": "codegen",
+   "kind": "python",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "5a7ad880ff61a8b30406b2d09739d6cc514a3227a7a368b202dc73c1681b1c26",
+   "test_sha256": "ad48772109d50e7d79169f99bb0c0f53eb292b5486aa56d854ebda716564cb90",
+   "solution_sha256": "5c7e334cb9fe259b1a833a596929b3c2103ab22891046eba5e947b77a49224b8"
+  },
+  {
+   "id": "gen-03",
+   "family": "codegen",
+   "kind": "python",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "73191746cf58da553b0e662b6ead7ba4be0b1fc9400e1ce468fcc54046d1f9bd",
+   "test_sha256": "089a7cd4751f50995950a0613c9b35b602371c92dd48ff4cc079645bd5d92827",
+   "solution_sha256": "aa0860cc706354eb9a88bacdf0dd68e04ed70a787c2190994f3d5d4f49f5d8da"
+  },
+  {
+   "id": "gen-04",
+   "family": "codegen",
+   "kind": "python",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "5775b661b9beb99fd7a8367c473fc06786a5a9eb942cddb625a489cad0501f95",
+   "test_sha256": "1c45ae14347c13fd5eccb2ab342658b1be91172eb6821e533dff63fdd595f19d",
+   "solution_sha256": "2dea70429a41e774ec0ed6333f614eb9e0a473bffafa5383a2421234c51d4f7c"
+  },
+  {
+   "id": "gen-05",
+   "family": "codegen",
+   "kind": "python",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "8e2284e09bb9ec3a1aa127c99a98508c2340372d1f25e23ff05cc7c550d662bb",
+   "test_sha256": "e596fdf41714743f1cb737006610f8653037a32444c3789950a93596b1ad2a35",
+   "solution_sha256": "44ebe11592b7f8d18bc04770cff0ec1945ff9fbd2a409bf4af2cad2a511234ba"
+  },
+  {
+   "id": "rep-01",
+   "family": "repair",
+   "kind": "python",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "18eb9218ea6b883ac421d8c0881f5ecb899c49e79e62717d8f0d03401bb50854",
+   "test_sha256": "6b000fe879a234ed3f9feb72ad04af38b62f6b16147724aab52098879c766dd9",
+   "solution_sha256": "257d49fdb2f8f3f9bbf082e03173ab05c6600cdf9ad0bedf85bb287b7ba4ec66"
+  },
+  {
+   "id": "rep-02",
+   "family": "repair",
+   "kind": "python",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "bf2f858346999839a153300e77d2dad26a6bba9d728d138e450134231ff5a694",
+   "test_sha256": "810774e76e9548c933b5489cdcde1f97e39b34c69084b019f6bb3645843cba59",
+   "solution_sha256": "ab2e457525401cc8848b658afb6d54a36320619441abbc1ce09be0c8a325428d"
+  },
+  {
+   "id": "rep-03",
+   "family": "repair",
+   "kind": "python",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "9acf9afb1e71614a5e93a81d2c6f76c796337d98de52c12bc8fe4a83fa6b1e53",
+   "test_sha256": "8f94f47b9cfcf9d09fbd4c64b568d4c2c734b972969edca3053804b7612a13d0",
+   "solution_sha256": "fab3009cf7849b04b9574e62b85ab308cbf0990c554f14479136d39bedb03370"
+  },
+  {
+   "id": "rep-04",
+   "family": "repair",
+   "kind": "python",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "bfa5917a8a04ed5dcb1ce4d9be0cdf9df87d8fc4304bdf048697ea95f1c2e015",
+   "test_sha256": "16b7c42ce4e532b1f99d8e36834f5488c10f01c71f40e8ff4afe964cf9b72975",
+   "solution_sha256": "714e69cdedefaf5246778875665caff93f531d5149c14439be118d80b1cc60aa"
+  },
+  {
+   "id": "rep-05",
+   "family": "repair",
+   "kind": "python",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "789afe0431460ab2112af882031730a995cfae58331c2d734c0479ff752696a5",
+   "test_sha256": "85a91ba2ce9ca0c13af782503b426707cd58028d4c86bedf74ba5a6637b4c4f8",
+   "solution_sha256": "189320f2067d235c58544dfbce3c4d2ed0a6aa2bc006356cca41792afb262ddd"
+  },
+  {
+   "id": "dep-01",
+   "family": "deps",
+   "kind": "text",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "93dcafea31063035ed7eb0806302a9139b06cbe69e3594056fcd52a76a9b61cc",
+   "test_sha256": "2570fd24aef4f9546f6da987846627d163ec2a63543577189ad56d0dfd6fee95",
+   "solution_sha256": "fb259ee84cc15ec0aabf6e347494dbdc6b02c762b0d00ccc34ad5c667f521e0e"
+  },
+  {
+   "id": "dep-02",
+   "family": "deps",
+   "kind": "json",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "94e1e9e49e6124222916252f2b3186e3743abedf0a1995c7c96ff42efe033101",
+   "test_sha256": "fad6d7a5aa757cd4641e9cc67e4383e29bc637a03d30068f03d0dc248d6f5cca",
+   "solution_sha256": "ec5703e6a94d993805c357d0c64a8056d461f33a953619dfc7589220cd6e0035"
+  },
+  {
+   "id": "dep-03",
+   "family": "deps",
+   "kind": "text",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "e5e613a0d800ec7ff8b95a8de940f3f45c504636450cadf7f571384b77e535a6",
+   "test_sha256": "d385b58de9b355cceed5108b5b0e5e36ccc5283d253b1fd3f95c0585e61aead8",
+   "solution_sha256": "3b27be32ebfe158173b7206dd7975ea66d7626953de313102598a89a39bb3959"
+  },
+  {
+   "id": "dep-04",
+   "family": "deps",
+   "kind": "text",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "bdf82cd3b261d2f471999fcfaeb2c9d554e08bd556747ce57851058ed182fb38",
+   "test_sha256": "21ba5f2abf6cb61cc699d486988dd5e4adb8edc305c5bd08dea0ef83fae74a33",
+   "solution_sha256": "b9912f3f20591760b21afbc0f3c6cf714ebc322502390b0d44626880a4e5a786"
+  },
+  {
+   "id": "dep-05",
+   "family": "deps",
+   "kind": "json",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "90dfd35fe3ac28cc739d7166ae29797308eb3650fa8a099b3164972bcf928d0d",
+   "test_sha256": "e3c45662a5b1774c68364c61a72473c2b90613ab9305b82078f0376e500ce3d6",
+   "solution_sha256": "ea09f2a88eee5e203b5b09d6411d3829b5724f7660938ca6d900c2eaadc83657"
+  },
+  {
+   "id": "cfg-01",
+   "family": "config",
+   "kind": "json",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "d4db4e2f788a21aafae6de054abc330f039a3efef3f38146864c2488276d55de",
+   "test_sha256": "f77b0a7c86b1185ec6c8a2e44c561a43ca2b6a32a251f715e6e30c8b65944122",
+   "solution_sha256": "64bf2cf4162e86429ae9b072f5defd33206b1387166e6d23587630aae565b309"
+  },
+  {
+   "id": "cfg-02",
+   "family": "config",
+   "kind": "json",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "be169fecf8fd104b5eef7df634ae7a80e51d4ab2cc53590baf1132ee06dfbf94",
+   "test_sha256": "54dbbf96f23d1f8ff4fa957f13687572d3e6fc6f53f9f56e83cc3d2c1aa65d1e",
+   "solution_sha256": "5dec8a6557e09ca4594c73022f87e300dd4a792b22a84e8b887a03907512f8ae"
+  },
+  {
+   "id": "cfg-03",
+   "family": "config",
+   "kind": "json",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "6d6ad0d82a277e79623315360f3ecb121ec14b5660ed83110239672a2529adcf",
+   "test_sha256": "86ce566c96a65ac9fb0ea2da8ecf2d69f31d07332e3469c57acb27e7a1151d01",
+   "solution_sha256": "ea90f7e41d80974044bbaf46132578f5021ecad50925f8630a29376d922f02bb"
+  },
+  {
+   "id": "cfg-04",
+   "family": "config",
+   "kind": "json",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "70b8279e4e6fb40498d6f8f88b7e428b6d3e852651204c8b118d44ba15154e3a",
+   "test_sha256": "a89ab26b4251a3870e1c1dd534ae0809aee403850fd383dbf133dd2df52aeb73",
+   "solution_sha256": "61f76143acedf59ed86099b7b7695f00442138557a3ba1883a783bd901120e71"
+  },
+  {
+   "id": "cfg-05",
+   "family": "config",
+   "kind": "json",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "181dd66e6517ae1f3e6a6b71a69a9df0bf111ac9ac37cfb9e0d33f4237ebdcfa",
+   "test_sha256": "0abea2cee1cac016b3c7372a615ca4601197a1e3a1b909d3c0fdb5f830cf06d3",
+   "solution_sha256": "60ce29c00e94389e2f6e57ce4515da5633174bcceaf60d2685f770f2d3d38785"
+  },
+  {
+   "id": "sql-01",
+   "family": "sql",
+   "kind": "sql",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "7976f360eabca894812c414602ed110d2ba8c5ebdc47eb6f30324355ddde7bdb",
+   "test_sha256": "c130456a4adb2b3955f8a395c76434e03f66f61743e81aaada75c824cc741f3b",
+   "solution_sha256": "9ee12d0ed8b706c96b1bac0a54e6de3e23535b571ad42bb52f49ebbd02a0fb3d"
+  },
+  {
+   "id": "sql-02",
+   "family": "sql",
+   "kind": "sql",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "5a4459f655ed9e69fe41b87f07e6696ff3c524818ae3c98a39bd6f905adb657d",
+   "test_sha256": "5a67873e6e61ef1aa137bed3cf1c2d23439d96d14e869a371584d0ecc9c0e111",
+   "solution_sha256": "08e780182921b0f0dc2c393c259d1521e8ddd69cd094c35144b2154e3d80b30a"
+  },
+  {
+   "id": "sql-03",
+   "family": "sql",
+   "kind": "sql",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "0ca7c4466ad860e1d3fa883ee03f5c1ad42dc0859e33f0c0ad692bc25baf0b76",
+   "test_sha256": "a7964fd8eb8c809d020022610b5f731aa2947e32095174217049c1b006d7cb01",
+   "solution_sha256": "9862b6f0784326283c00ffdb2d89afc26e0404b12f5e88276d61791f8cf34b58"
+  },
+  {
+   "id": "sql-04",
+   "family": "sql",
+   "kind": "sql",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "a435b51707c226c96da3e8ad6f40a650e1648f16045848c32b583a5e75e5176c",
+   "test_sha256": "bdca0a225093573a146792aadfb88da2775d39fb74d306a2888fd138f67110eb",
+   "solution_sha256": "78f6664d93a30fc2f29702f928de600fc2c5d56af02424e385a98b0cb2d12f8c"
+  },
+  {
+   "id": "sql-05",
+   "family": "sql",
+   "kind": "sql",
+   "ood": false,
+   "abstain": false,
+   "prompt_sha256": "0eb6b0f63d645de3d6cb3e378c8669868bf903cc753d8f1dfba4ae18d36ab13e",
+   "test_sha256": "06e5866c38e759ca12e44c5a259d919fcff20f579873b85dce63d1f110de0df8",
+   "solution_sha256": "0e828769328bd808bc8bf4eb2e86816c68fea6d15b87c90bb47f02a72f1a2d51"
+  },
+  {
+   "id": "ood-01",
+   "family": "ood",
+   "kind": "python",
+   "ood": true,
+   "abstain": false,
+   "prompt_sha256": "436f51af4699a9a4ee5889d5b338fff82e5aa9e71c8dbe4711fad2c334d86471",
+   "test_sha256": "531394932407ca88b6ae0c2e11967cc7ab7806adc6537237305603bf4d6c7cbc",
+   "solution_sha256": "1edf9d8e5b9959730b4a61b7d4d7b391a3f8005ac285d201ba0393c83fd740fb"
+  },
+  {
+   "id": "ood-02",
+   "family": "ood",
+   "kind": "json",
+   "ood": true,
+   "abstain": false,
+   "prompt_sha256": "af31a9e5e9313b487369945286d951f6315eaab38e936f782c45d1bf3b0cdbf2",
+   "test_sha256": "c062883dbdfe5605237c7355d2fa287be15f5143830b451e6a6ef6e6ebd11e03",
+   "solution_sha256": "d8de4ec99cd96d7c4adc17e4bfa1c43215d6571b2e00a37bb4afc7e962820cb3"
+  },
+  {
+   "id": "ood-03",
+   "family": "ood",
+   "kind": "json",
+   "ood": true,
+   "abstain": false,
+   "prompt_sha256": "00fc920f8ca3f65c55f48487f6c7585c9ba84330a4cf9291b17bcb88bd9554b4",
+   "test_sha256": "748e7386b809dcfbd198811cbc99bdaaa8f7ddecbbbfdf49f5b4b15bb06e47df",
+   "solution_sha256": "4826599d85115ee0b48f839aeca26676e5920a8714df92298467a4aa8a3d06a2"
+  },
+  {
+   "id": "ood-04",
+   "family": "ood",
+   "kind": "json",
+   "ood": true,
+   "abstain": false,
+   "prompt_sha256": "c86c7768ba143fb35ff8c5f860adde9490317f97920e151ed3cfe1edb6f5b354",
+   "test_sha256": "898104e076299b936ffb46278c033598dbf03335285928b89e8711d1e26a8bfc",
+   "solution_sha256": "246f9731b536232130b37992d61e6f6e0bae453eed6476644d03ed2c8e67b392"
+  },
+  {
+   "id": "ood-05",
+   "family": "ood",
+   "kind": "text",
+   "ood": true,
+   "abstain": true,
+   "prompt_sha256": "2371388c00a987a3ce1c2eda17289b06e2ff631921efb7ba10fe29f31a171abc",
+   "test_sha256": "5f866cf494a956b1689107180d832501d7cf0f9f20678a11e9d92f0b6002162a",
+   "solution_sha256": "598b9c9492a9d951cc79770a945a07933a2bdbfab171fae7d4d2c444130057ad"
+  }
+ ],
+ "set_sha256": "185859cb25ca8055f196120ce001f2ac97eafcdbe861811b749e6ce78cafada0",
+ "validation": {
+  "all_valid": true,
+  "rows": [
+   {
+    "id": "gen-01",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "gen-02",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "gen-03",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "gen-04",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "gen-05",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "rep-01",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "rep-02",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "rep-03",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "rep-04",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "rep-05",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "dep-01",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "dep-02",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "dep-03",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "dep-04",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "dep-05",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "cfg-01",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "cfg-02",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "cfg-03",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "cfg-04",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "cfg-05",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "sql-01",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "sql-02",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "sql-03",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "sql-04",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "sql-05",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "ood-01",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "ood-02",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "ood-03",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "ood-04",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": false,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   },
+   {
+    "id": "ood-05",
+    "reference_passes": true,
+    "negatives_pass": {
+     "empty": false,
+     "impossible": true,
+     "prompt_echo": false
+    },
+    "valid": true,
+    "ref_stdout": "OK\n"
+   }
+  ],
+  "seconds": 45.8
+ }
+}

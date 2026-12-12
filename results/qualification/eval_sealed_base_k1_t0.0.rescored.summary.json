@@ -1,0 +1,31 @@
+{
+ "file": "eval_sealed_base_k1_t0.0.jsonl",
+ "n_tasks": 30,
+ "pass@1": 0.1,
+ "solved": [
+  "cfg-01",
+  "dep-04",
+  "gen-05"
+ ],
+ "by_family": {
+  "codegen": "1/5",
+  "repair": "0/5",
+  "deps": "1/5",
+  "config": "1/5",
+  "sql": "0/5",
+  "ood": "0/5"
+ },
+ "verdicts_changed_by_rescore": [
+  [
+   "dep-04",
+   false,
+   true
+  ],
+  [
+   "cfg-01",
+   false,
+   true
+  ]
+ ],
+ "truncated_frac": 0.06666666666666667
+}

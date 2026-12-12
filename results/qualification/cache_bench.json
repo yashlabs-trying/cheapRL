@@ -1,0 +1,3852 @@
+{
+ "summary": {
+  "A_independent": {
+   "correct_tasks": 100,
+   "wrong_branch_outcomes": 0,
+   "wall_sum_s": 636.46,
+   "subprocesses": 1600,
+   "hits": 0,
+   "misses": 0
+  },
+  "B_frozen": {
+   "correct_tasks": 100,
+   "wrong_branch_outcomes": 0,
+   "wall_sum_s": 553.01,
+   "subprocesses": 900,
+   "hits": 1500,
+   "misses": 900,
+   "speedup_total": 1.151,
+   "speedup_median_task": 1.018,
+   "tasks_faster_than_A": 56,
+   "hit_rate": 0.625
+  },
+  "C_repaired": {
+   "correct_tasks": 100,
+   "wrong_branch_outcomes": 0,
+   "wall_sum_s": 208.68,
+   "subprocesses": 500,
+   "hits": 1100,
+   "misses": 500,
+   "speedup_total": 3.05,
+   "speedup_median_task": 2.815,
+   "tasks_faster_than_A": 100,
+   "hit_rate": 0.688
+  },
+  "D_independent_sqlite": {
+   "correct_tasks": 100,
+   "wrong_branch_outcomes": 0,
+   "wall_sum_s": 208.22,
+   "subprocesses": 500,
+   "hits": 1100,
+   "misses": 500,
+   "speedup_total": 3.057,
+   "speedup_median_task": 2.917,
+   "tasks_faster_than_A": 100,
+   "hit_rate": 0.688,
+   "hash_s": 2.66
+  }
+ },
+ "rows": [
+  {
+   "task": "A-sum_of_squares-p1",
+   "category": "A",
+   "modes": {
+    "A_independent": {
+     "wall_s": 6.2538244999996095,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.109806299999036,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.9228542000000743,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.9326483999993798,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-sum_of_squares-p2",
+   "category": "A",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 5.1656817000002775,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.938255000000936,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.745993599999565,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 4.797993199999837,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-sum_of_squares-p4",
+   "category": "A",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 1.6000054000014643,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.0276331000004575,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 6.1365927000006195,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.7646655999997165,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-sum_of_squares-p6",
+   "category": "A",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 2.24616640000022,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 7.012073199999577,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 6.9633808999988105,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.413409999999203,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-dedupe_order-p1",
+   "category": "A",
+   "modes": {
+    "A_independent": {
+     "wall_s": 6.397336600000926,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 6.363383699999758,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.309887499999604,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.1861952999988716,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-dedupe_order-p2",
+   "category": "A",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 6.163090000000011,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.9581617000003462,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.145784599999388,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 6.1432944999996835,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-dedupe_order-p4",
+   "category": "A",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 2.4941990000006626,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.459782100000666,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 7.588771200000338,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 6.5836206000003585,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-dedupe_order-p6",
+   "category": "A",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 3.4819810000008147,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 13.489323499999955,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 8.525675999999294,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 3.28626660000009,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-fibonacci-p1",
+   "category": "A",
+   "modes": {
+    "A_independent": {
+     "wall_s": 4.4026978999991115,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.737522999999783,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.6115738000007696,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.7093933999985893,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-fibonacci-p2",
+   "category": "A",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 5.186522699999841,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.407173400000829,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.1246374000002106,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 6.613107200000741,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-fibonacci-p4",
+   "category": "A",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 3.3561790000003384,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 3.558675799999037,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 11.599430299998858,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 8.493181799998638,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-fibonacci-p6",
+   "category": "A",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 8.707583199999135,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 30.920733400000245,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 15.493407399999342,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 6.660163800001101,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-string_concat-p1",
+   "category": "A",
+   "modes": {
+    "A_independent": {
+     "wall_s": 4.7278344000005745,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.285608300000604,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.8206517999988137,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.6081479999993462,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-string_concat-p2",
+   "category": "A",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 4.610944000000018,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.8090190999992046,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.6295380000010482,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 4.587616300001173,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-string_concat-p4",
+   "category": "A",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 1.7773469999992813,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.5227409999988595,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 4.41958700000032,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.159475099999327,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-string_concat-p6",
+   "category": "A",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 2.0597642000011547,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 4.650450600000113,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.243905799999993,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.8095651000003272,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-count_pairs_sum-p1",
+   "category": "A",
+   "modes": {
+    "A_independent": {
+     "wall_s": 4.52903839999999,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 4.572279800000615,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.5354277000005823,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.5755181000004086,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-count_pairs_sum-p2",
+   "category": "A",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 5.486377699999139,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.961624399998982,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.6440619000004517,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 5.269868299999871,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-count_pairs_sum-p4",
+   "category": "A",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 2.209240000000136,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.042896400000245,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 7.242142600000079,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.762161499998911,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "A-count_pairs_sum-p6",
+   "category": "A",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 3.6219596000009915,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 10.594732199999271,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 6.795185099999799,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.9934192999990046,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-queue_pop_front-p1",
+   "category": "B",
+   "modes": {
+    "A_independent": {
+     "wall_s": 4.573997299999974,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.632758699999613,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.8631648999999015,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.8269142999997712,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-queue_pop_front-p2",
+   "category": "B",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 5.006438200000048,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.7823821000001772,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.780383500001335,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 5.259371600001032,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-queue_pop_front-p4",
+   "category": "B",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 2.1483378000011726,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.8330346000002464,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 6.059647899999618,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 6.184408900000562,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-queue_pop_front-p6",
+   "category": "B",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 2.465850300000966,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 7.220405399999436,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.970004799999515,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.354853400000138,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-lock_contention-p1",
+   "category": "B",
+   "modes": {
+    "A_independent": {
+     "wall_s": 5.1831898000000365,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.660224899998866,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.360844000000725,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.2463895000000775,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-lock_contention-p2",
+   "category": "B",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 6.399149900000339,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.330401000001075,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.2399573999991844,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 6.913047699999879,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-lock_contention-p4",
+   "category": "B",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 2.6570047000004706,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.6013109999985318,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 6.9317642000005435,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 6.5205809000017325,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-lock_contention-p6",
+   "category": "B",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 2.3930260999986785,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 6.691814999998314,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 6.164228599998751,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.2412797000015416,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-json_parse_dedup-p1",
+   "category": "B",
+   "modes": {
+    "A_independent": {
+     "wall_s": 5.634771699998964,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.527493899999172,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.207071499999074,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.312174499998946,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-json_parse_dedup-p2",
+   "category": "B",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 6.151139499999772,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.079525700000886,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.643546299999798,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 7.060601999999562,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-json_parse_dedup-p4",
+   "category": "B",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 2.5642619999998715,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.646265900000799,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 10.66888839999956,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 8.183275900000808,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-json_parse_dedup-p6",
+   "category": "B",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 4.241227300000901,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 16.75657339999998,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 10.795329999999012,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 4.180588799999896,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-deep_vs_shallow_copy-p1",
+   "category": "B",
+   "modes": {
+    "A_independent": {
+     "wall_s": 6.472024599999713,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 6.134672500000306,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.5630992999995215,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.860239300000103,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-deep_vs_shallow_copy-p2",
+   "category": "B",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 7.776926000000458,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.4460148999987723,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.233706799999709,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 6.512228600000526,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-deep_vs_shallow_copy-p4",
+   "category": "B",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 2.3912832000005437,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.606934100000217,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 8.710619399998905,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 7.8587076000003435,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-deep_vs_shallow_copy-p6",
+   "category": "B",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 2.9558305999998993,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 9.460994799999753,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 7.722162500000195,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 3.0676488999997673,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-chunked_write-p1",
+   "category": "B",
+   "modes": {
+    "A_independent": {
+     "wall_s": 6.644229400000768,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 6.08122689999982,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.213881699999547,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.0269255000002886,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-chunked_write-p2",
+   "category": "B",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 6.14349779999975,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.1690868999994564,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.1048857999994652,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 6.312184200000047,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-chunked_write-p4",
+   "category": "B",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 2.3304594999990513,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.051309999998921,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 6.219046000000162,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.926030300001003,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "B-chunked_write-p6",
+   "category": "B",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 2.1345759999985603,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 6.41318019999926,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 6.765934799999741,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.2831322999991244,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-matmul-p1",
+   "category": "C",
+   "modes": {
+    "A_independent": {
+     "wall_s": 13.17037899999923,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 9.947621799999979,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 4.406202000000121,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 3.7700395999981993,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-matmul-p2",
+   "category": "C",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 9.688284800000474,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 4.13161190000028,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 4.0613568000007945,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 14.304181899999094,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-matmul-p4",
+   "category": "C",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 5.980421499998556,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 6.027987599998596,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 20.787298600000213,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 12.739092800002254,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-matmul-p6",
+   "category": "C",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 8.373194200001308,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 33.300288600003114,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 18.655204599999706,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 8.696039999998902,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-tokenize_text-p1",
+   "category": "C",
+   "modes": {
+    "A_independent": {
+     "wall_s": 6.182462699998723,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 6.153477200001362,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.282779799999844,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.14246379999895,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-tokenize_text-p2",
+   "category": "C",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 6.166580799999792,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.233106500003487,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.0437932000022556,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 5.9065907999975025,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-tokenize_text-p4",
+   "category": "C",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 2.1976990999974078,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.2723652999993647,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 5.7655102999997325,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.563385499997821,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-tokenize_text-p6",
+   "category": "C",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 1.7734457000005932,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 5.9468213000000105,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 7.324085899999773,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.609759299997677,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-kv_cache_copy-p1",
+   "category": "C",
+   "modes": {
+    "A_independent": {
+     "wall_s": 6.862703899998451,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 6.888033600000199,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.590877899998304,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.7419219000003068,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-kv_cache_copy-p2",
+   "category": "C",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 7.814885100000538,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 3.00075680000009,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 2.8627789999991364,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 7.487374999996973,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-kv_cache_copy-p4",
+   "category": "C",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 3.1889258999981394,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 3.082384599998477,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 10.968821200000093,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 8.12799339999765,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-kv_cache_copy-p6",
+   "category": "C",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 4.55934200000047,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 14.761281499999313,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 6.934033100002125,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.7744416000023193,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-batching_overhead-p1",
+   "category": "C",
+   "modes": {
+    "A_independent": {
+     "wall_s": 4.202673800002231,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 4.091551599998638,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.6250985999977274,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.456045200000517,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-batching_overhead-p2",
+   "category": "C",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 4.319335000000137,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.48738289999892,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.4756186000013258,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.9470265000018117,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-batching_overhead-p4",
+   "category": "C",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 1.7150354000004882,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.7856443999990006,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 4.667284900002414,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 4.279320899997401,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-batching_overhead-p6",
+   "category": "C",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 1.604837700000644,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 4.906610599999112,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 4.830049800002598,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.725739400000748,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-softmax-p1",
+   "category": "C",
+   "modes": {
+    "A_independent": {
+     "wall_s": 4.820157300000574,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.8232739999984915,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.4476609000012104,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.5789889000006951,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-softmax-p2",
+   "category": "C",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 4.697899599999801,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.0019515000021784,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.762013700001262,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 4.458090699998138,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-softmax-p4",
+   "category": "C",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 2.0720846000003803,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.8279135000011593,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 6.60944169999857,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 4.778600400000869,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "C-softmax-p6",
+   "category": "C",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 2.4233539999986533,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 7.477721700000984,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.70164830000067,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.2289238999983354,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-race_condition-p1",
+   "category": "D",
+   "modes": {
+    "A_independent": {
+     "wall_s": 3.450803399999131,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.2909905000014987,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.0925123000015446,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.1821565000027476,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-race_condition-p2",
+   "category": "D",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 3.568941800000175,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.7221467999988818,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.6897982000009506,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.9783371000012266,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-race_condition-p4",
+   "category": "D",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 1.8475679000002856,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.9032967999992252,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 6.484510900001624,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 4.911628000001656,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-race_condition-p6",
+   "category": "D",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 2.149537400000554,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 6.77730469999733,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 5.265399400002934,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 2.0872875999993994,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-stale_cache_invalidation-p1",
+   "category": "D",
+   "modes": {
+    "A_independent": {
+     "wall_s": 3.519127600000502,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 4.122404300000198,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.4581194999991567,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.2535618000001705,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-stale_cache_invalidation-p2",
+   "category": "D",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 3.6667660000020987,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.3524876000010408,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.2915294000013091,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.6572532999998657,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-stale_cache_invalidation-p4",
+   "category": "D",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 1.3422272999996494,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.2972976000019116,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.8181590999993205,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.616267199999129,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-stale_cache_invalidation-p6",
+   "category": "D",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 1.2634567999994033,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.6365434999970603,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 4.101216900002328,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.4416233999982069,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-state_contamination-p1",
+   "category": "D",
+   "modes": {
+    "A_independent": {
+     "wall_s": 3.456384299999627,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.811901500001113,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.3939514000012423,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.3184610999996949,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-state_contamination-p2",
+   "category": "D",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 3.708698700000241,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.3749463999993168,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.3600612000009278,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.6799017999983334,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-state_contamination-p4",
+   "category": "D",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 1.397195699999429,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.3666647999998531,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 4.170745999999781,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.7307942000006733,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-state_contamination-p6",
+   "category": "D",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 1.3077710999968986,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.5409288000009838,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.829969500002335,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.3656961000015144,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-truncation_on_reopen-p1",
+   "category": "D",
+   "modes": {
+    "A_independent": {
+     "wall_s": 4.500153200002387,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 4.2099653999976,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.5057297999992443,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.4518679000029806,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-truncation_on_reopen-p2",
+   "category": "D",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 4.0731605000000854,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.1936986000000616,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.1557320000028994,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.58007070000167,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-truncation_on_reopen-p4",
+   "category": "D",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 1.217815399999381,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.204464900001767,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.434604300000501,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.492048899999645,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-truncation_on_reopen-p6",
+   "category": "D",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 1.575425200000609,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.400980599999457,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.251028700000461,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.574031299998751,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-version_compare-p1",
+   "category": "D",
+   "modes": {
+    "A_independent": {
+     "wall_s": 3.7756408999994164,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.7398300999993808,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.1230269000006956,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.0962245000009716,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-version_compare-p2",
+   "category": "D",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 3.192950999997265,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.1115447000011045,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.3541169999989506,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.121972900000401,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-version_compare-p4",
+   "category": "D",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 1.172685999998066,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.350084900001093,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.224812100001145,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.4102344999992056,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "D-version_compare-p6",
+   "category": "D",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 1.0302886999998009,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 2.893674999999348,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.1965678999986267,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.1481762000003073,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-config_search-p1",
+   "category": "E",
+   "modes": {
+    "A_independent": {
+     "wall_s": 3.596904400001222,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.5629504999997152,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.3948473000018566,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.4376582000004419,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-config_search-p2",
+   "category": "E",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 4.166123800001515,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.5852675999994972,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.3013826000023982,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.6254675000018324,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-config_search-p4",
+   "category": "E",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 1.3866186999985075,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.2598451999983808,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.4957130000002508,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 4.129355299999588,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-config_search-p6",
+   "category": "E",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 1.2934891000004427,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.3263493000013113,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.5703782999989926,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.3910269000007247,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-variant_selection-p1",
+   "category": "E",
+   "modes": {
+    "A_independent": {
+     "wall_s": 3.5713496999997005,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 4.038853499998368,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.5235882999986643,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.2680104999999458,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-variant_selection-p2",
+   "category": "E",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 3.7394053999996686,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.3604047000007995,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.2821894999979122,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 4.025608399999328,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-variant_selection-p4",
+   "category": "E",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 1.4990271999995457,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.3578621000015119,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 4.235674600000493,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.9777746999970987,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-variant_selection-p6",
+   "category": "E",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 1.4535375000014028,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 4.575164300000324,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 4.171702399999049,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.6213704999972833,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-fallback_recovery-p1",
+   "category": "E",
+   "modes": {
+    "A_independent": {
+     "wall_s": 4.0802352000027895,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.783564600002137,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.5087498000029882,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.4387953000004927,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-fallback_recovery-p2",
+   "category": "E",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 4.24343829999998,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.4157969000007142,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.2567219000011391,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.2401568999994197,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-fallback_recovery-p4",
+   "category": "E",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 1.1814712999985204,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.0760597000007692,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.5176027000015893,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 4.088864099998318,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-fallback_recovery-p6",
+   "category": "E",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 1.298585100001219,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 4.009771400000318,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.743120300001465,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.3515624000028765,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-two_sum_sorted-p1",
+   "category": "E",
+   "modes": {
+    "A_independent": {
+     "wall_s": 3.2498734000000695,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.644865900001605,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.1770243999999366,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.1057090000031167,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-two_sum_sorted-p2",
+   "category": "E",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 2.8967464000015752,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.09080140000151,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.1498648000015237,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 2.712786399999459,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-two_sum_sorted-p4",
+   "category": "E",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 0.9787820000019565,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.0272041000025638,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 2.9532298000012815,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.7480351999984123,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-two_sum_sorted-p6",
+   "category": "E",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 1.1413111000001663,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 2.7213799000019208,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 2.93059809999977,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.2518792000009853,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-hill_climb-p1",
+   "category": "E",
+   "modes": {
+    "A_independent": {
+     "wall_s": 3.147819299996627,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 2.94505879999997,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.043001500001992,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.0843564999995579,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-hill_climb-p2",
+   "category": "E",
+   "modes": {
+    "B_frozen": {
+     "wall_s": 3.202910600000905,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.0408954000013182,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 0.9543029999986175,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 2.400171399996907,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-hill_climb-p4",
+   "category": "E",
+   "modes": {
+    "C_repaired": {
+     "wall_s": 0.979636500000197,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "D_independent_sqlite": {
+     "wall_s": 1.115719599998556,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 2.901296400003048,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 2.9710626999985834,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "task": "E-hill_climb-p6",
+   "category": "E",
+   "modes": {
+    "D_independent_sqlite": {
+     "wall_s": 1.4529815000023518,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    },
+    "A_independent": {
+     "wall_s": 3.365249099999346,
+     "subprocesses": 16,
+     "ok": true,
+     "hits": 0,
+     "misses": 0,
+     "wrong": 0
+    },
+    "B_frozen": {
+     "wall_s": 3.6741852999984985,
+     "subprocesses": 9,
+     "ok": true,
+     "hits": 15,
+     "misses": 9,
+     "wrong": 0
+    },
+    "C_repaired": {
+     "wall_s": 1.4701046000009228,
+     "subprocesses": 5,
+     "ok": true,
+     "hits": 11,
+     "misses": 5,
+     "wrong": 0
+    }
+   }
+  }
+ ],
+ "seconds": 1607.2
+}

@@ -1,0 +1,19 @@
+{
+ "split": "dev",
+ "tag": "base",
+ "k": 1,
+ "temp": 0.0,
+ "n_tasks": 20,
+ "pass@1": 0.0,
+ "solved": [],
+ "by_family": {
+  "codegen": "0/2",
+  "deps": "0/6",
+  "config": "0/6",
+  "repair": "0/6"
+ },
+ "truncated_frac": 0.0,
+ "mean_tokens": 51.85,
+ "gen_s": 207.1,
+ "verify_s": 11.5
+}
