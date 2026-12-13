@@ -1,0 +1,2 @@
+results/phase6/tasks/*.jsonl -text
+results/phase6/tasks/*.json -text
