@@ -5,13 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cheaprl"
 version = "0.1.0"
-description = "Branch-aware agent training engine: compute once, branch intelligently, reuse safely."
+description = "Small, verified GRPO for executable tasks: batched rollout, sandboxed rewards, exact packed loss."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-dependencies = [
-  "numpy>=1.24",
-]
+dependencies = []  # core (artifacts, sandbox, benchmarks) is stdlib-only; training needs the "model" extra
 
 [project.optional-dependencies]
 model = ["torch>=2.2", "transformers>=4.40"]

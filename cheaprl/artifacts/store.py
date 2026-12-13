@@ -97,10 +97,20 @@ class ArtifactStore:
         self.db_path = self.root / "index.sqlite3"
         self.budget_bytes = budget_bytes
         self._lock = threading.RLock()
-        self._db = sqlite3.connect(str(self.db_path), check_same_thread=False, isolation_level=None)
-        self._db.execute("PRAGMA journal_mode=WAL")
+        # one connection per store, every statement under self._lock; other PROCESSES get their own
+        # connection and wait on SQLite's busy handler (timeout) instead of failing
+        self._db = sqlite3.connect(str(self.db_path), check_same_thread=False, isolation_level=None, timeout=60)
+        for attempt in range(100):  # switching to WAL can report "locked" without invoking the busy handler
+            try:
+                self._db.execute("PRAGMA journal_mode=WAL")
+                break
+            except sqlite3.OperationalError:
+                if attempt == 99:
+                    raise
+                time.sleep(0.02 * (attempt + 1))
         self._db.execute("PRAGMA synchronous=FULL" if durable else "PRAGMA synchronous=NORMAL")
-        self._db.executescript(_SCHEMA)
+        with self._lock:
+            self._db.executescript(_SCHEMA)
 
     # -- paths -----------------------------------------------------------
     def _path(self, digest: str) -> Path:
@@ -109,70 +119,56 @@ class ArtifactStore:
         return self.blob_dir / digest[:2] / digest[2:4] / digest
 
     # -- write / read ----------------------------------------------------
+    def _commit_blob(self, digest: str, write) -> None:
+        """Write via a private temp file + atomic rename. Content addressing makes any complete file already at
+        the destination identical, so losing a rename race to another process is success, not an error."""
+        p = self._path(digest)
+        if p.exists():
+            return
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_name(f".tmp-{os.getpid()}-{threading.get_ident()}")
+        with open(tmp, "wb") as f:
+            write(f)
+            f.flush()
+            if self.durable:
+                os.fsync(f.fileno())
+        try:
+            os.replace(tmp, p)
+        except OSError:
+            if not p.exists():
+                raise
+            tmp.unlink(missing_ok=True)
+
+    def _index(self, digest: str, size: int, meta: Optional[dict], refcount: int) -> None:
+        now = time.time()
+        self._db.execute(  # one atomic upsert: no check-then-insert race between processes
+            "INSERT INTO artifacts(digest,size,refcount,created_at,last_used,meta) VALUES(?,?,?,?,?,?) "
+            "ON CONFLICT(digest) DO UPDATE SET last_used=excluded.last_used, refcount=refcount+excluded.refcount",
+            (digest, size, refcount, now, now, json.dumps(meta or {}, sort_keys=True)))
+
     def put(self, data: bytes, meta: Optional[dict] = None, *, refcount: int = 0) -> str:
         if not isinstance(data, (bytes, bytearray, memoryview)):
             raise TypeError("artifact data must be bytes")
         data = bytes(data)
         digest = sha256_bytes(data)
         with self._lock:
-            p = self._path(digest)
-            if not p.exists():
-                p.parent.mkdir(parents=True, exist_ok=True)
-                tmp = p.with_name(f".tmp-{os.getpid()}-{threading.get_ident()}")
-                with open(tmp, "wb") as f:
-                    f.write(data)
-                    f.flush()
-                    if self.durable:
-                        os.fsync(f.fileno())
-                os.replace(tmp, p)
-            now = time.time()
-            row = self._db.execute(
-                "SELECT size, refcount, created_at, meta FROM artifacts WHERE digest=?", (digest,)
-            ).fetchone()
-            if row is None:
-                self._db.execute(
-                    "INSERT INTO artifacts(digest,size,refcount,created_at,last_used,meta) VALUES(?,?,?,?,?,?)",
-                    (digest, len(data), refcount, now, now, json.dumps(meta or {}, sort_keys=True)),
-                )
-            else:
-                self._db.execute(
-                    "UPDATE artifacts SET last_used=?, refcount=refcount+? WHERE digest=?",
-                    (now, refcount, digest),
-                )
+            self._commit_blob(digest, lambda f: f.write(data))
+            self._index(digest, len(data), meta, refcount)
         self.enforce_budget()
         return digest
 
     def put_file(self, path: str | os.PathLike, meta: Optional[dict] = None, *, refcount: int = 0) -> str:
-        h = sha256_file(path)
-        size = os.path.getsize(path)
+        digest = sha256_file(path)
+
+        def copy(dst):
+            with open(path, "rb") as src:
+                for chunk in iter(lambda: src.read(1 << 20), b""):
+                    dst.write(chunk)
         with self._lock:
-            p = self._path(h)
-            if not p.exists():
-                p.parent.mkdir(parents=True, exist_ok=True)
-                tmp = p.with_name(f".tmp-{os.getpid()}-{threading.get_ident()}")
-                with open(path, "rb") as src, open(tmp, "wb") as dst:
-                    while True:
-                        b = src.read(1 << 20)
-                        if not b:
-                            break
-                        dst.write(b)
-                    dst.flush()
-                    os.fsync(dst.fileno())
-                os.replace(tmp, p)
-            now = time.time()
-            row = self._db.execute("SELECT 1 FROM artifacts WHERE digest=?", (h,)).fetchone()
-            if row is None:
-                self._db.execute(
-                    "INSERT INTO artifacts(digest,size,refcount,created_at,last_used,meta) VALUES(?,?,?,?,?,?)",
-                    (h, size, refcount, now, now, json.dumps(meta or {}, sort_keys=True)),
-                )
-            else:
-                self._db.execute(
-                    "UPDATE artifacts SET last_used=?, refcount=refcount+? WHERE digest=?",
-                    (now, refcount, h),
-                )
+            self._commit_blob(digest, copy)
+            self._index(digest, os.path.getsize(path), meta, refcount)
         self.enforce_budget()
-        return h
+        return digest
 
     def get(self, digest: str, *, verify: bool = False) -> bytes:
         with self._lock:

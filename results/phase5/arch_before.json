@@ -1,0 +1,60 @@
+{
+ "label": "before",
+ "lines_total": 5601,
+ "lines_nonblank": 4851,
+ "files": 31,
+ "modules": 23,
+ "mandatory_deps": [
+  "numpy>=1.24"
+ ],
+ "optional_deps": {
+  "model": [
+   "torch>=2.2",
+   "transformers>=4.40"
+  ],
+  "dev": [
+   "pytest>=8"
+  ]
+ },
+ "import_latency_s_median": 7.945770300000731,
+ "config_options": 21,
+ "grpo_loss_impls": [
+  "real_training.py:packed_grpo_loss_hf",
+  "grpo_hf.py:independent_grpo_loss",
+  "grpo_hf.py:packed_grpo_loss",
+  "tree_pack.py:packed_grpo_loss"
+ ],
+ "per_file": {
+  "cheaprl/__init__.py": 7,
+  "cheaprl/artifacts/__init__.py": 29,
+  "cheaprl/artifacts/cache.py": 341,
+  "cheaprl/artifacts/keys.py": 212,
+  "cheaprl/artifacts/store.py": 302,
+  "cheaprl/benchmarks/__init__.py": 1,
+  "cheaprl/benchmarks/agent_tasks.py": 313,
+  "cheaprl/benchmarks/real_training.py": 283,
+  "cheaprl/benchmarks/runner.py": 363,
+  "cheaprl/benchmarks/tasks.py": 265,
+  "cheaprl/environments/__init__.py": 18,
+  "cheaprl/environments/base.py": 366,
+  "cheaprl/inference/__init__.py": 1,
+  "cheaprl/inference/batching.py": 66,
+  "cheaprl/inference/kv.py": 248,
+  "cheaprl/inference/model.py": 209,
+  "cheaprl/inference/prompts.py": 222,
+  "cheaprl/inference/segkv.py": 183,
+  "cheaprl/scheduling/__init__.py": 13,
+  "cheaprl/scheduling/pipeline.py": 232,
+  "cheaprl/training/__init__.py": 1,
+  "cheaprl/training/agent_rl.py": 258,
+  "cheaprl/training/demo_rl.py": 132,
+  "cheaprl/training/grpo.py": 170,
+  "cheaprl/training/grpo_hf.py": 163,
+  "cheaprl/training/lora.py": 73,
+  "cheaprl/training/tiny_model.py": 116,
+  "cheaprl/training/tree_attention.py": 104,
+  "cheaprl/training/tree_pack.py": 274,
+  "cheaprl/trajectory/__init__.py": 21,
+  "cheaprl/trajectory/tree.py": 615
+ }
+}

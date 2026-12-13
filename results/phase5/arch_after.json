@@ -1,0 +1,45 @@
+{
+ "label": "after",
+ "lines_total": 2577,
+ "lines_nonblank": 2218,
+ "files": 20,
+ "modules": 14,
+ "mandatory_deps": [],
+ "optional_deps": {
+  "model": [
+   "torch>=2.2",
+   "transformers>=4.40"
+  ],
+  "dev": [
+   "pytest>=8"
+  ]
+ },
+ "import_latency_s_median": 3.046596500003943,
+ "config_options": 16,
+ "grpo_loss_impls": [
+  "grpo.py:independent_grpo_loss",
+  "grpo.py:packed_grpo_loss"
+ ],
+ "per_file": {
+  "cheaprl/__init__.py": 7,
+  "cheaprl/artifacts/__init__.py": 32,
+  "cheaprl/artifacts/archive.py": 110,
+  "cheaprl/artifacts/cache.py": 230,
+  "cheaprl/artifacts/keys.py": 254,
+  "cheaprl/artifacts/store.py": 298,
+  "cheaprl/benchmarks/__init__.py": 1,
+  "cheaprl/benchmarks/runner.py": 347,
+  "cheaprl/benchmarks/tasks.py": 265,
+  "cheaprl/environments/__init__.py": 5,
+  "cheaprl/environments/_bwrap_runner.py": 53,
+  "cheaprl/environments/base.py": 168,
+  "cheaprl/environments/sandbox.py": 120,
+  "cheaprl/inference/__init__.py": 1,
+  "cheaprl/inference/model.py": 45,
+  "cheaprl/inference/rollout.py": 110,
+  "cheaprl/training/__init__.py": 1,
+  "cheaprl/training/grpo.py": 191,
+  "cheaprl/training/lora.py": 73,
+  "cheaprl/training/trainer.py": 266
+ }
+}

@@ -1,0 +1,1 @@
+{"cfg": {"lr": 1e-05, "group_size": 4, "prompts_per_step": 1, "temperature": 1.0, "max_new": 128, "clip": 0.2, "clip_high": null, "kl_beta": 0.0, "kl_every": 1, "grad_clip": 1.0, "sample_std": false, "dynamic_sampling": false, "max_resample": 2, "logit_chunk_bytes": 268435456, "activation_checkpointing": false, "seed": 0}, "steps": 4, "load_s": 96.58, "train_wall_s": 109.09}

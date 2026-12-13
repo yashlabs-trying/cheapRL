@@ -1,58 +1,8 @@
 import os
-import time
-from pathlib import Path
 
 import pytest
 
-from cheaprl.environments import (
-    ContainerEnv,
-    FrozenEnvironment,
-    FsEnv,
-    IsolationError,
-    MemoryEnv,
-    backend_report,
-)
-
-
-def test_memory_branch_isolation_and_freeze():
-    root = MemoryEnv({"a": 1})
-    a = root.fork()
-    b = root.fork()
-    a.set("a", 2)
-    b.set("b", 3)
-    assert root.state() == {"a": 1}
-    assert a.state() == {"a": 2}
-    assert b.state() == {"a": 1, "b": 3}
-    with pytest.raises(FrozenEnvironment):
-        root.set("a", 9)
-
-
-def test_memory_delete_masks_parent():
-    root = MemoryEnv({"a": 1, "b": 2})
-    child = root.fork()
-    child.delete("a")
-    assert child.get("a", "gone") == "gone"
-    assert "a" not in child.state()
-    assert root.state() == {"a": 1, "b": 2}
-
-
-def test_memory_snapshot_restore_and_digest():
-    root = MemoryEnv({"x": [1, 2]})
-    snap = root.snapshot()
-    root.set("x", [3])
-    restored = MemoryEnv.restore(snap)
-    assert restored.state() == {"x": [1, 2]}
-    assert restored.digest() != root.digest()
-    assert MemoryEnv.restore(snap).digest() == MemoryEnv.restore(snap).digest()
-
-
-def test_memory_branch_latency():
-    root = MemoryEnv({f"k{i}": i for i in range(1000)})
-    t0 = time.perf_counter()
-    kids = [root.fork() for _ in range(1000)]
-    dt = (time.perf_counter() - t0) / 1000
-    assert all(k.state() == root.state() for k in kids)
-    assert dt < 0.001, f"mean fork latency {dt*1000:.3f} ms"
+from cheaprl.environments import FsEnv, IsolationError
 
 
 def test_fs_workspace_isolation_and_snapshot(tmp_path):
@@ -93,12 +43,3 @@ def test_fs_run_is_sandboxed_to_cwd(tmp_path):
     assert r.returncode == 0 and r.stdout.strip() == b"hi"
     r2 = ws.run([os.sys.executable, "-c", "import time;time.sleep(5)"], timeout=0.2)
     assert r2.returncode == 124
-
-
-def test_backend_report_is_honest():
-    rep = backend_report()
-    assert rep["memory"]["available"] is True
-    assert rep["filesystem"]["available"] is True
-    assert "reason" in rep["docker"]
-    for name in ("firecracker", "criu", "os4agent"):
-        assert name in rep and "reason" in rep[name]

@@ -1,0 +1,16 @@
+{
+ "n": 30,
+ "sha256": "957f11b4c1ac953d974ca5e0e3644a6a2308b1a6a27d932df34bd2d716f7b798",
+ "families": {
+  "codegen": 5,
+  "config": 5,
+  "deps": 5,
+  "ood": 5,
+  "repair": 5,
+  "sql": 5
+ },
+ "abstain": [
+  "b-ood-05"
+ ],
+ "protocol": "(predeclared, Phase 5): the blind set is evaluated exactly twice -- the base model, and the single final\nselected checkpoint -- greedy, max_new 384, raw decoding. It is never used for tuning or checkpoint selection."
+}

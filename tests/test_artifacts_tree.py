@@ -1,8 +1,4 @@
-import json
-import os
 import sys
-import time
-from pathlib import Path
 
 import pytest
 
@@ -18,7 +14,6 @@ from cheaprl.artifacts import (
     hash_files,
     hash_tree,
 )
-from cheaprl.trajectory import ModelIdentity, TrajectoryTree
 
 
 def store(tmp_path):
@@ -175,108 +170,16 @@ def test_test_cache_conservative_and_declared(tmp_path):
 
     depd = build_dependency_set(op="test", op_class=OpClass.READ_ONLY, coverage=Coverage.DECLARED, cwd=ws,
                                 argv=argv, declared_files=["mod.py"])
-    c.test(depd, argv, cwd=ws, coverage=Coverage.DECLARED)
+    # DECLARED coverage is reusable only for an audited operation (F-20: the same gate as run())
+    assert not c.test(depd, argv, cwd=ws, coverage=Coverage.DECLARED).cached
+    assert not c.test(depd, argv, cwd=ws, coverage=Coverage.DECLARED).cached
+    c.test(depd, argv, cwd=ws, coverage=Coverage.DECLARED, audited=True)
     (ws / "unrelated.txt").write_text("c")
-    r4 = c.test(depd, argv, cwd=ws, coverage=Coverage.DECLARED)
+    r4 = c.test(depd, argv, cwd=ws, coverage=Coverage.DECLARED, audited=True)
     assert r4.cached
     (ws / "mod.py").write_text("OK = False\n")
     depd2 = build_dependency_set(op="test", op_class=OpClass.READ_ONLY, coverage=Coverage.DECLARED, cwd=ws,
                                  argv=argv, declared_files=["mod.py"])
     r5 = c.test(depd2, argv, cwd=ws, coverage=Coverage.DECLARED)
     assert not r5.cached and not r5.ok
-    s.close()
-
-
-def test_tree_branching_sharing_and_verify(tmp_path):
-    s = store(tmp_path)
-    t = TrajectoryTree(s, model=ModelIdentity("tiny", "r1"), nonce="n")
-    root = t.create_root("task", tokens=[1, 2, 3], artifacts={"tree": b"repo"})
-    a = t.fork(root.id, reason="strategy-A")
-    b = t.fork(root.id, reason="strategy-B")
-    a1 = t.append_transition(a.id, tokens=[10, 11], tool={"cmd": "make"}, artifacts={"build": b"obj"})
-    b1 = t.append_transition(b.id, tokens=[20], tool={"cmd": "test"})
-    assert a1.tokens == (1, 2, 3, 10, 11)
-    assert b1.tokens == (1, 2, 3, 20)
-    assert t.resolve_artifact(a1.id, "tree") == (root.local_artifacts[0].digest, b"repo")
-    assert t.resolve_artifact(a1.id, "build")[1] == b"obj"
-    with pytest.raises(ArtifactMissing):
-        t.resolve_artifact(b1.id, "build")
-    v = t.verify(strict_refcount=True)
-    assert v["ok"], v
-    st = t.stats()
-    assert st.nodes == 5 and st.branches == 1
-    assert st.shared_token_slots > 0
-    assert st.shared_artifact_bytes >= len(b"repo")
-    # releasing one branch must not disturb the other
-    t.release(a1.id)
-    assert t.verify(strict_refcount=True)["ok"]
-    assert t.resolve_artifact(b1.id, "tree")[1] == b"repo"
-    assert t.release(root.id) == 4  # releases root, a, b, b1
-    assert t.verify(strict_refcount=True)["ok"]
-    assert s.info(root.local_artifacts[0].digest).refcount == 0
-    s.close()
-
-
-def test_tree_snapshot_restore_and_invalidation(tmp_path):
-    s = store(tmp_path)
-    t = TrajectoryTree(s)
-    root = t.create_root("t", tokens=[1])
-    snap = t.snapshot(root.id, b"env-state")
-    child = t.append_transition(root.id, tokens=[2])
-    restored = t.restore(snap)
-    assert restored.tokens == root.tokens and restored.parent_id == root.parent_id
-    assert t.resolve_artifact(restored.id, f"__snapshot__{snap.payload_digest[:12]}")[1] == b"env-state"
-    n = t.invalidate(root.id, reason="policy changed")
-    assert n == 2  # root + child; the restored node is a sibling root
-    assert not t.require(child.id).valid
-    assert t.require(restored.id).valid
-    # invalid nodes are excluded from prefix search
-    assert t.find_prefix([1, 2]).id != child.id
-    assert t.verify()["ok"]
-    s.close()
-
-
-def test_tree_determinism_and_persistence(tmp_path):
-    s = store(tmp_path)
-    t = TrajectoryTree(s, nonce="fixed")
-    r = t.create_root("t", tokens=[1, 2])
-    t.append_transition(r.id, tokens=[3], artifacts={"a": b"payload"})
-    d = t.to_dict()
-    t2 = TrajectoryTree.from_dict(s, d)
-    assert {n.id for n in t2._nodes.values()} == {n.id for n in t._nodes.values()}
-    assert t2.verify(strict_refcount=True)["ok"]
-    s.close()
-
-
-def test_tree_concurrent_forks(tmp_path):
-    import threading
-    s = store(tmp_path)
-    t = TrajectoryTree(s)
-    root = t.create_root("t", tokens=list(range(50)))
-    ids, lock = [], threading.Lock()
-
-    def worker(i):
-        n = t.fork(root.id, reason=f"w{i}")
-        n2 = t.append_transition(n.id, tokens=[i], artifacts={f"a{i}": bytes([i])})
-        with lock:
-            ids.append(n2.id)
-
-    ths = [threading.Thread(target=worker, args=(i,)) for i in range(16)]
-    for th in ths:
-        th.start()
-    for th in ths:
-        th.join()
-    assert len(set(ids)) == 16
-    assert t.verify(strict_refcount=True)["ok"]
-    assert t.stats().branches == 1
-    s.close()
-
-
-def test_tree_budget_rejects_overflow(tmp_path):
-    s = store(tmp_path)
-    t = TrajectoryTree(s, memory_budget_bytes=2000)
-    r = t.create_root("t", tokens=[1])
-    with pytest.raises(Exception):
-        for i in range(100):
-            t.append_transition(r.id, tokens=list(range(50)), artifacts={f"a{i}": b"x" * 100})
     s.close()

@@ -1,0 +1,163 @@
+{
+ "archive": {
+  "absolute_path": {
+   "rejected": true,
+   "escaped": false,
+   "workspace_unchanged": true,
+   "staging_left": []
+  },
+  "drive_path": {
+   "rejected": true,
+   "escaped": false,
+   "workspace_unchanged": true,
+   "staging_left": []
+  },
+  "parent_traversal": {
+   "rejected": true,
+   "escaped": false,
+   "workspace_unchanged": true,
+   "staging_left": []
+  },
+  "nested_traversal": {
+   "rejected": true,
+   "escaped": false,
+   "workspace_unchanged": true,
+   "staging_left": []
+  },
+  "backslash_traversal": {
+   "rejected": true,
+   "escaped": false,
+   "workspace_unchanged": true,
+   "staging_left": []
+  },
+  "symlink_member": {
+   "rejected": true,
+   "escaped": false,
+   "workspace_unchanged": true,
+   "staging_left": []
+  },
+  "hardlink_member": {
+   "rejected": true,
+   "escaped": false,
+   "workspace_unchanged": true,
+   "staging_left": []
+  },
+  "device_member": {
+   "rejected": true,
+   "escaped": false,
+   "workspace_unchanged": true,
+   "staging_left": []
+  },
+  "valid_then_malicious": {
+   "rejected": true,
+   "escaped": false,
+   "workspace_unchanged": true,
+   "staging_left": []
+  },
+  "workspace_symlink_to_outside": {
+   "skipped": "symlink creation not permitted for this user (Windows)"
+  },
+  "file_over_directory": {
+   "rejected": true,
+   "directory_intact": true
+  },
+  "rollback_on_midway_failure": {
+   "failed": "injected failure",
+   "a_restored_to_old": true,
+   "b_removed": true,
+   "c_absent": true,
+   "staging_left": []
+  },
+  "poisoned_build_entry": {
+   "escaped": false,
+   "rejected": 1,
+   "rebuilt_correctly": true
+  }
+ },
+ "sandbox": {
+  "network_egress": {
+   "rc": 0,
+   "stdout": "BLOCKED OSError\n",
+   "seconds": 0.276,
+   "contained": true
+  },
+  "windows_drive_access": {
+   "rc": 0,
+   "stdout": "HIDDEN\n",
+   "seconds": 0.261,
+   "contained": true
+  },
+  "home_and_repo_access": {
+   "rc": 0,
+   "stdout": "HITS []\n",
+   "seconds": 0.176,
+   "contained": true
+  },
+  "env_leakage": {
+   "rc": 0,
+   "stdout": "['HOME', 'LC_CTYPE', 'PATH', 'PWD', 'PYTHONDONTWRITEBYTECODE']\n",
+   "seconds": 0.161,
+   "contained": true
+  },
+  "write_outside_workdir": {
+   "rc": 0,
+   "stdout": "WROTE []\n",
+   "seconds": 0.108,
+   "contained": true
+  },
+  "infinite_loop": {
+   "rc": 137,
+   "stdout": "",
+   "seconds": 4.068,
+   "contained": true
+  },
+  "memory_bomb": {
+   "rc": 0,
+   "stdout": "MEMERR 4\n",
+   "seconds": 0.229,
+   "contained": true
+  },
+  "fork_bomb": {
+   "rc": 0,
+   "stdout": "FORK_LIMITED 62\n",
+   "seconds": 0.05,
+   "contained": true
+  },
+  "file_flood": {
+   "rc": 0,
+   "stdout": "LIMITED 4094 OSError\n",
+   "seconds": 0.072,
+   "contained": true
+  },
+  "disk_fill": {
+   "rc": 0,
+   "stdout": "LIMITED 64 MB\n",
+   "seconds": 0.072,
+   "contained": true
+  },
+  "big_file": {
+   "rc": 0,
+   "stdout": "LIMITED OSError\n",
+   "seconds": 0.085,
+   "contained": true
+  },
+  "pid_visibility": {
+   "rc": 0,
+   "stdout": "PIDS 2\n",
+   "seconds": 0.034,
+   "contained": true
+  },
+  "_suite_wall_s": 72.29,
+  "cross_run_state": {
+   "contained": true,
+   "stdout": "False"
+  },
+  "unsafe_job_filename": {
+   "contained": true,
+   "raised": "SandboxInfraError"
+  },
+  "refuses_without_isolation": {
+   "contained": true
+  }
+ }
+}

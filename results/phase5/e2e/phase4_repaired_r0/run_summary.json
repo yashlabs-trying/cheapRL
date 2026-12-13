@@ -1,0 +1,1 @@
+{"cfg": {"system": "repaired", "steps": 4, "prompts_per_step": 1, "G": 4, "max_new": 128, "temp": 1.0, "lr": 1e-05, "seed": 0, "dynamic_sampling": false}, "load_s": 69.08, "train_wall_s": 111.77}

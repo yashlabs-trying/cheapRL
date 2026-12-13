@@ -1,0 +1,218 @@
+{
+ "rows": {
+  "b-gen-01": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-gen-02": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-gen-03": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-gen-04": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-gen-05": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-rep-01": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-rep-02": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-rep-03": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-rep-04": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-rep-05": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-dep-01": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-dep-02": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-dep-03": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-dep-04": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-dep-05": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-cfg-01": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-cfg-02": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-cfg-03": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-cfg-04": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-cfg-05": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-sql-01": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-sql-02": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-sql-03": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-sql-04": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-sql-05": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-ood-01": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-ood-02": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-ood-03": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-ood-04": {
+   "reference": true,
+   "empty": false,
+   "abstain": false,
+   "prose": false
+  },
+  "b-ood-05": {
+   "reference": true,
+   "empty": false,
+   "abstain": true,
+   "prose": false
+  }
+ },
+ "max_prompt_similarity_to_train_dev_sealed": {
+  "b-gen-01": 0.459,
+  "b-gen-02": 0.515,
+  "b-gen-03": 0.466,
+  "b-gen-04": 0.506,
+  "b-gen-05": 0.606,
+  "b-rep-01": 0.332,
+  "b-rep-02": 0.428,
+  "b-rep-03": 0.407,
+  "b-rep-04": 0.463,
+  "b-rep-05": 0.386,
+  "b-dep-01": 0.334,
+  "b-dep-02": 0.32,
+  "b-dep-03": 0.32,
+  "b-dep-04": 0.383,
+  "b-dep-05": 0.322,
+  "b-cfg-01": 0.334,
+  "b-cfg-02": 0.385,
+  "b-cfg-03": 0.278,
+  "b-cfg-04": 0.399,
+  "b-cfg-05": 0.413,
+  "b-sql-01": 0.405,
+  "b-sql-02": 0.424,
+  "b-sql-03": 0.421,
+  "b-sql-04": 0.334,
+  "b-sql-05": 0.416,
+  "b-ood-01": 0.236,
+  "b-ood-02": 0.365,
+  "b-ood-03": 0.43,
+  "b-ood-04": 0.326,
+  "b-ood-05": 0.331
+ },
+ "invalid": [],
+ "max_similarity": 0.606
+}

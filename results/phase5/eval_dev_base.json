@@ -1,0 +1,207 @@
+{
+ "split": "dev",
+ "tag": "base",
+ "adapter": null,
+ "max_new": 384,
+ "decoding": "greedy, raw",
+ "pass@1": 0.3,
+ "n_tasks": 20,
+ "abstention_correct": {},
+ "by_family": {
+  "codegen": "1/2",
+  "config": "3/6",
+  "deps": "0/6",
+  "repair": "2/6"
+ },
+ "solved": [
+  "dev-009",
+  "dev-011",
+  "dev-014",
+  "dev-017",
+  "dev-018",
+  "dev-019"
+ ],
+ "seconds": 168.7,
+ "rows": [
+  {
+   "id": "dev-000",
+   "family": "codegen",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```python\ndef process_altair(pairs):\n    \"\"\"\n    This function takes a list of (key, value) pairs and returns a dict mapping each key to the list of its values in order.\n    \n    :param pairs: List of (key, value) pairs\n    :return: Dict mapping each key to the list of its values in order\n    \"\"\"\n    return {key: [value] for key, value in pairs}\n\n# Example usage:\npairs = [(\"apple\", 5), (\"banana\", 3), (\"cherry\", 7)]\nresult = process_altair(pairs)\nprint(result)  # Output: {'apple': [5], 'banana': [3], 'cherry': [7]}\n```"
+   ]
+  },
+  {
+   "id": "dev-001",
+   "family": "deps",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "CYCLE: halley, tycho"
+   ]
+  },
+  {
+   "id": "dev-002",
+   "family": "config",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```json\n{\"workers\": 62, \"queue\": 7, \"name\": \"brahe\"}\n```"
+   ]
+  },
+  {
+   "id": "dev-003",
+   "family": "deps",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "CYCLE: nova, brahe"
+   ]
+  },
+  {
+   "id": "dev-004",
+   "family": "repair",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```python\ndef fix_copern(xs):\n    total = 0\n    for i in range(1, len(xs)):\n        total += xs[i]\n    return total / len(xs)\n```"
+   ]
+  },
+  {
+   "id": "dev-005",
+   "family": "config",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```json\n{\"workers\": 81, \"queue\": 37, \"name\": \"atlas\"}\n```"
+   ]
+  },
+  {
+   "id": "dev-006",
+   "family": "deps",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "deneb, mira, hubble, pollux, sirius"
+   ]
+  },
+  {
+   "id": "dev-007",
+   "family": "deps",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra, lyra,"
+   ]
+  },
+  {
+   "id": "dev-008",
+   "family": "deps",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "brahme, galileo, hubble, kepler, pollux, tycho"
+   ]
+  },
+  {
+   "id": "dev-009",
+   "family": "config",
+   "correct": 1,
+   "n": 1,
+   "answers": [
+    "```json\n{\n  \"tycho\": {\n    \"host\": \"10.1.0.248\",\n    \"port\": 4290\n  },\n  \"sirius\": {\n    \"enabled\": false\n  },\n  \"region\": \"us\"\n}\n```"
+   ]
+  },
+  {
+   "id": "dev-010",
+   "family": "config",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```json\n{\"workers\": 77, \"queue\": 16, \"name\": \"vega\"}\n```"
+   ]
+  },
+  {
+   "id": "dev-011",
+   "family": "repair",
+   "correct": 1,
+   "n": 1,
+   "answers": [
+    "```python\ndef safe_altair(d, key, default=None):\n    return d.get(key, default)\n```"
+   ]
+  },
+  {
+   "id": "dev-012",
+   "family": "repair",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```python\ndef fix_deneb(n):\n    out = []\n    for i in range(n):\n        if i % 2 == 0:\n            out.append(i)\n    return out\n```"
+   ]
+  },
+  {
+   "id": "dev-013",
+   "family": "repair",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```python\ndef fix_lyra(n):\n    out = []\n    for i in range(n):\n        if i % 2 == 0:\n            out.append(i)\n    return out\n```"
+   ]
+  },
+  {
+   "id": "dev-014",
+   "family": "codegen",
+   "correct": 1,
+   "n": 1,
+   "answers": [
+    "```python\ndef transform_altair(words):\n    \"\"\"\n    This function takes a list of words and returns a new list containing only the words that are longer than 4 characters,\n    converts them to uppercase, and keeps them in their original order.\n    \"\"\"\n    # Filter words longer than 4 characters, convert to uppercase, and keep them in their original order\n    result = [word.upper() for word in words if len(word) > 4]\n    return result\n\n# Example usage:\nwords = [\"apple\", \"banana\", \"kiwi\", \"orange\", \"grape\"]\ntransformed_words = transform_altair(words)\nprint(transformed_words)\n```"
+   ]
+  },
+  {
+   "id": "dev-015",
+   "family": "repair",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```python\ndef calc_kepler(xs):\n    total = 0\n    for i in range(1, len(xs)):\n        total += xs[i]\n    return total / len(xs)\n```"
+   ]
+  },
+  {
+   "id": "dev-016",
+   "family": "deps",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "kepler, mira, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch, monarch,"
+   ]
+  },
+  {
+   "id": "dev-017",
+   "family": "config",
+   "correct": 1,
+   "n": 1,
+   "answers": [
+    "```json\n{\n  \"service\": \"deneb\",\n  \"port\": 8443,\n  \"verbose\": true,\n  \"tags\": [\"x\", \"y\"],\n  \"timeout\": 46\n}\n```"
+   ]
+  },
+  {
+   "id": "dev-018",
+   "family": "config",
+   "correct": 1,
+   "n": 1,
+   "answers": [
+    "```json\n{\n  \"service\": \"nova\",\n  \"port\": 443,\n  \"verbose\": false,\n  \"tags\": [\"x\", \"y\"],\n  \"timeout\": 57\n}\n```"
+   ]
+  },
+  {
+   "id": "dev-019",
+   "family": "repair",
+   "correct": 1,
+   "n": 1,
+   "answers": [
+    "```python\ndef fix_mira(d, key, default=None):\n    return d.get(key, default)\n```"
+   ]
+  }
+ ]
+}

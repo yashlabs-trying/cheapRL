@@ -1,0 +1,132 @@
+{
+ "greedy": {
+  "token_identical": true,
+  "compactions": 3,
+  "slots_off": 768,
+  "slots_on": 382
+ },
+ "timing": {
+  "n4_G4_S128_eos": {
+   "runs": {
+    "off": [
+     {
+      "seconds": 94.78599630000099,
+      "generated": 963,
+      "tok_per_s": 10.159728626495324,
+      "decode_slots": 2048,
+      "wasted": 1085,
+      "compactions": 0
+     },
+     {
+      "seconds": 113.1810802,
+      "generated": 815,
+      "tok_per_s": 7.200850164708006,
+      "decode_slots": 2048,
+      "wasted": 1233,
+      "compactions": 0
+     },
+     {
+      "seconds": 105.74841880000167,
+      "generated": 814,
+      "tok_per_s": 7.697514622317805,
+      "decode_slots": 2048,
+      "wasted": 1234,
+      "compactions": 0
+     }
+    ],
+    "on": [
+     {
+      "seconds": 76.22617350000291,
+      "generated": 921,
+      "tok_per_s": 12.082464037106163,
+      "decode_slots": 1043,
+      "wasted": 122,
+      "compactions": 3
+     },
+     {
+      "seconds": 69.16575930000181,
+      "generated": 884,
+      "tok_per_s": 12.780890558371661,
+      "decode_slots": 922,
+      "wasted": 38,
+      "compactions": 5
+     },
+     {
+      "seconds": 54.817395099998976,
+      "generated": 842,
+      "tok_per_s": 15.36008776892822,
+      "decode_slots": 892,
+      "wasted": 50,
+      "compactions": 6
+     }
+    ]
+   },
+   "median_tok_per_s": {
+    "off": 7.697514622317805,
+    "on": 12.780890558371661
+   },
+   "speedup": 1.660391851847265
+  },
+  "n8_G4_S128_eos": {
+   "runs": {
+    "off": [
+     {
+      "seconds": 181.75586770000155,
+      "generated": 1720,
+      "tok_per_s": 9.463243315142696,
+      "decode_slots": 4096,
+      "wasted": 2376,
+      "compactions": 0
+     },
+     {
+      "seconds": 147.52929070000027,
+      "generated": 1696,
+      "tok_per_s": 11.496022192967791,
+      "decode_slots": 4096,
+      "wasted": 2400,
+      "compactions": 0
+     },
+     {
+      "seconds": 147.44858419999946,
+      "generated": 1533,
+      "tok_per_s": 10.396844488656715,
+      "decode_slots": 4096,
+      "wasted": 2563,
+      "compactions": 0
+     }
+    ],
+    "on": [
+     {
+      "seconds": 107.4899712999977,
+      "generated": 1582,
+      "tok_per_s": 14.717652082953284,
+      "decode_slots": 1686,
+      "wasted": 104,
+      "compactions": 8
+     },
+     {
+      "seconds": 79.90008890000172,
+      "generated": 1576,
+      "tok_per_s": 19.724633873341862,
+      "decode_slots": 1686,
+      "wasted": 110,
+      "compactions": 8
+     },
+     {
+      "seconds": 86.38920049999797,
+      "generated": 1698,
+      "tok_per_s": 19.655234568353713,
+      "decode_slots": 1883,
+      "wasted": 185,
+      "compactions": 7
+     }
+    ]
+   },
+   "median_tok_per_s": {
+    "off": 10.396844488656715,
+    "on": 19.655234568353713
+   },
+   "speedup": 1.8905000060160748
+  }
+ }
+}

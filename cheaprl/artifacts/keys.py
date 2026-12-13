@@ -12,6 +12,13 @@ coverage explicit:
 
 `cacheable()` encodes the rule: uncertain coverage is a miss, mutation and
 external/nondeterministic operations are never reused.
+
+Tree coverage (Phase 5, F-21): only derived caches (`__pycache__`, `.pytest_cache`) and
+cheapRL's own store are skipped. Dependency directories (`.venv`, `venv`, `node_modules`,
+`site-packages`, `.git`) are no longer ignored: they are fingerprinted by metadata
+(path, size, mtime_ns, mode) instead of content, so installs, upgrades and edits
+invalidate the key without re-reading every installed file. An edit that preserves both
+size and mtime_ns inside such a directory is the remaining, documented blind spot.
 """
 
 from __future__ import annotations
@@ -19,6 +26,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import stat
 import subprocess
 from dataclasses import dataclass, field
@@ -41,7 +49,8 @@ class Coverage(str, Enum):
     NONE = "none"
 
 
-DEFAULT_IGNORE = (".git", "__pycache__", ".pytest_cache", ".cheaprl", "node_modules", ".venv")
+DEFAULT_IGNORE = ("__pycache__", ".pytest_cache", ".cheaprl")
+STAT_ONLY_DIRS = (".git", ".venv", "venv", "node_modules", "site-packages")
 
 
 def _sha(data: bytes) -> str:
@@ -56,19 +65,21 @@ def hash_file(path: str | os.PathLike) -> str:
     return h.hexdigest()
 
 
-def hash_tree(root: str | os.PathLike, ignore: Iterable[str] = DEFAULT_IGNORE) -> str:
+def hash_tree(root: str | os.PathLike, ignore: Iterable[str] = DEFAULT_IGNORE,
+              stat_only: Iterable[str] = STAT_ONLY_DIRS) -> str:
     """Hash of the complete visible file tree, independent of traversal order.
 
-    Includes relative path, entry kind, exec bit, size, and content. Symlinks are
-    hashed by their target rather than followed, so they cannot smuggle in
-    unhashed content.
+    Includes relative path, entry kind, exec bit, size, and content (metadata only below a
+    `stat_only` directory). Symlinks are hashed by their target rather than followed, so they
+    cannot smuggle in unhashed content.
     """
     root = Path(root)
-    ign = set(ignore)
-    entries: list[tuple[str, str, int, int, str]] = []
+    ign, so = set(ignore), set(stat_only)
+    entries: list[tuple] = []
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(d for d in dirnames if d not in ign)
         rel_dir = Path(dirpath).relative_to(root)
+        meta_only = bool(so.intersection(rel_dir.parts))
         for d in dirnames:
             p = Path(dirpath) / d
             if p.is_symlink():
@@ -79,6 +90,8 @@ def hash_tree(root: str | os.PathLike, ignore: Iterable[str] = DEFAULT_IGNORE) -
             st = os.lstat(p)
             if stat.S_ISLNK(st.st_mode):
                 entries.append((rel, "link", 0, 0, os.readlink(p)))
+            elif meta_only:
+                entries.append((rel, "stat", st.st_size, st.st_mode, str(st.st_mtime_ns)))
             elif stat.S_ISREG(st.st_mode):
                 entries.append((rel, "file", st.st_size, 1 if st.st_mode & stat.S_IXUSR else 0, hash_file(p)))
             else:
@@ -117,6 +130,33 @@ def tool_version(argv: list[str]) -> str:
         return f"unavailable:{type(e).__name__}"
 
 
+_EXE_MEMO: dict[tuple, str] = {}
+
+
+def executable_identity(argv0: str, env: Optional[Mapping[str, str]] = None,
+                        cwd: Optional[str | os.PathLike] = None) -> dict:
+    """Identity of the program that will actually run: resolved path, size and mtime_ns; for a
+    Python interpreter also its version, prefix and platform (probed once per identity), so an
+    in-place upgrade or a different interpreter behind the same name changes the key (F-03)."""
+    path = (os.environ if env is None else env).get("PATH")
+    cand = argv0
+    if cwd is not None and not os.path.isabs(cand) and (os.sep in cand or "/" in cand):
+        cand = os.path.join(str(cwd), cand)
+    found = cand if os.path.isfile(cand) else shutil.which(cand, path=path)
+    if not found:
+        return {"exe": argv0, "resolved": None}
+    real = os.path.realpath(found)
+    st = os.stat(real)
+    out = {"exe": real, "size": st.st_size, "mtime_ns": st.st_mtime_ns}
+    if Path(real).name.lower().startswith(("python", "pypy")):
+        ident = (real, st.st_size, st.st_mtime_ns)
+        if ident not in _EXE_MEMO:
+            _EXE_MEMO[ident] = tool_version([real, "-I", "-c", "import sys,platform;"
+                                             "print(sys.version.replace(chr(10),' '),sys.prefix,platform.machine())"])
+        out["version"] = _EXE_MEMO[ident]
+    return out
+
+
 @dataclass(frozen=True)
 class DependencySet:
     op: str
@@ -130,6 +170,7 @@ class DependencySet:
     tool_versions: Mapping[str, str] = field(default_factory=dict)
     policy: Mapping[str, str] = field(default_factory=dict)
     seed: Optional[int] = None
+    tree_ignore: tuple[str, ...] = field(default=DEFAULT_IGNORE, compare=False)  # how tree_hash was computed
 
     def canonical(self) -> dict:
         return {
@@ -209,4 +250,5 @@ def build_dependency_set(
         tool_versions=tools,
         policy=policy,
         seed=seed,
+        tree_ignore=tuple(ignore),
     )

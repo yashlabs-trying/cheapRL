@@ -5,3 +5,13 @@ __pycache__/
 .pytest_cache/
 *.pyc
 *.log
+# large / regenerable qualification artifacts (Phase 4-5)
+results/qualification/cache_bench_store/
+results/repair/interleaved_store/
+results/phase5/cache_bench_store/
+results/phase5/memory_grads/
+results/phase5/phase4_src/
+results/phase5/vllm_lora/adapter_v*/
+state.pt
+state.pt.tmp
+results/qualification/trace_*.json

@@ -1,0 +1,145 @@
+{
+ "rows": [
+  {
+   "id": "dev-000",
+   "family": "codegen",
+   "correct": 1,
+   "n": 8
+  },
+  {
+   "id": "dev-001",
+   "family": "deps",
+   "correct": 0,
+   "n": 8
+  },
+  {
+   "id": "dev-002",
+   "family": "config",
+   "correct": 0,
+   "n": 8
+  },
+  {
+   "id": "dev-003",
+   "family": "deps",
+   "correct": 0,
+   "n": 8
+  },
+  {
+   "id": "dev-004",
+   "family": "repair",
+   "correct": 4,
+   "n": 8
+  },
+  {
+   "id": "dev-005",
+   "family": "config",
+   "correct": 0,
+   "n": 8
+  },
+  {
+   "id": "dev-006",
+   "family": "deps",
+   "correct": 0,
+   "n": 8
+  },
+  {
+   "id": "dev-007",
+   "family": "deps",
+   "correct": 0,
+   "n": 8
+  },
+  {
+   "id": "dev-008",
+   "family": "deps",
+   "correct": 0,
+   "n": 8
+  },
+  {
+   "id": "dev-009",
+   "family": "config",
+   "correct": 2,
+   "n": 8
+  },
+  {
+   "id": "dev-010",
+   "family": "config",
+   "correct": 0,
+   "n": 8
+  },
+  {
+   "id": "dev-011",
+   "family": "repair",
+   "correct": 5,
+   "n": 8
+  },
+  {
+   "id": "dev-012",
+   "family": "repair",
+   "correct": 0,
+   "n": 8
+  },
+  {
+   "id": "dev-013",
+   "family": "repair",
+   "correct": 1,
+   "n": 8
+  },
+  {
+   "id": "dev-014",
+   "family": "codegen",
+   "correct": 1,
+   "n": 8
+  },
+  {
+   "id": "dev-015",
+   "family": "repair",
+   "correct": 4,
+   "n": 8
+  },
+  {
+   "id": "dev-016",
+   "family": "deps",
+   "correct": 0,
+   "n": 8
+  },
+  {
+   "id": "dev-017",
+   "family": "config",
+   "correct": 4,
+   "n": 8
+  },
+  {
+   "id": "dev-018",
+   "family": "config",
+   "correct": 7,
+   "n": 8
+  },
+  {
+   "id": "dev-019",
+   "family": "repair",
+   "correct": 7,
+   "n": 8
+  }
+ ],
+ "summary": {
+  "tasks": 20,
+  "n": 8,
+  "max_new": 256,
+  "temperature": 1.0,
+  "pass@1": 0.225,
+  "pass@2": 0.32321428571428573,
+  "pass@4": 0.4121428571428572,
+  "pass@8": 0.5,
+  "useful_group_prob_G4": 0.35642857142857143,
+  "useful_group_prob_G8": 0.5,
+  "tasks_never_solved": 10,
+  "tasks_always_solved": 0,
+  "by_family": {
+   "codegen": "2/16",
+   "config": "13/48",
+   "deps": "0/48",
+   "repair": "21/48"
+  },
+  "seconds_this_session": 308.1
+ }
+}

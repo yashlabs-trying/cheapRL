@@ -1,4 +1,5 @@
-from .cache import CacheStats, ReuseCache, ReuseRefused, RunResult
+from .archive import ArchiveRejected, pack, safe_restore
+from .cache import CacheStats, ReuseCache, ReuseRefused, RunResult, is_transient
 from .keys import (
     Coverage,
     DependencySet,
@@ -6,6 +7,7 @@ from .keys import (
     build_dependency_set,
     cacheable,
     env_fingerprint,
+    executable_identity,
     hash_file,
     hash_files,
     hash_tree,
@@ -22,6 +24,7 @@ from .store import (
 )
 
 __all__ = [
+    "ArchiveRejected", "executable_identity", "is_transient", "pack", "safe_restore",
     "ArtifactCorrupt", "ArtifactError", "ArtifactInfo", "ArtifactMissing", "ArtifactStore",
     "CacheStats", "Coverage", "DependencySet", "OpClass", "ReuseCache", "ReuseRefused",
     "RunResult", "build_dependency_set", "cacheable", "env_fingerprint", "hash_file",

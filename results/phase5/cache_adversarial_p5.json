@@ -1,0 +1,588 @@
+{
+ "unchanged_rerun": {
+  "cheaprl": {
+   "first": [
+    0,
+    "v1\r\n"
+   ],
+   "second_cached": true,
+   "second": [
+    0,
+    "v1\r\n"
+   ],
+   "truth": [
+    0,
+    "v1\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  },
+  "independent": {
+   "first": [
+    0,
+    "v1\r\n"
+   ],
+   "second_cached": true,
+   "second": [
+    0,
+    "v1\r\n"
+   ],
+   "truth": [
+    0,
+    "v1\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  }
+ },
+ "modified_input_file": {
+  "cheaprl": {
+   "first": [
+    0,
+    "v1\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "v2\r\n"
+   ],
+   "truth": [
+    0,
+    "v2\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  },
+  "independent": {
+   "first": [
+    0,
+    "v1\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "v2\r\n"
+   ],
+   "truth": [
+    0,
+    "v2\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  }
+ },
+ "modified_args": {
+  "cheaprl": {
+   "first": [
+    0,
+    "['1']\r\n"
+   ],
+   "second_cached": true,
+   "second": [
+    0,
+    "['1']\r\n"
+   ],
+   "truth": [
+    0,
+    "['1']\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  },
+  "independent": {
+   "first": [
+    0,
+    "['1']\r\n"
+   ],
+   "second_cached": true,
+   "second": [
+    0,
+    "['1']\r\n"
+   ],
+   "truth": [
+    0,
+    "['1']\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  }
+ },
+ "dependency_outside_tree": {
+  "cheaprl": {
+   "first": [
+    0,
+    "1\r\n"
+   ],
+   "second_cached": true,
+   "second": [
+    0,
+    "1\r\n"
+   ],
+   "truth": [
+    0,
+    "2\r\n"
+   ],
+   "FALSE_HIT": true,
+   "false_miss": false
+  },
+  "independent": {
+   "first": [
+    0,
+    "1\r\n"
+   ],
+   "second_cached": true,
+   "second": [
+    0,
+    "1\r\n"
+   ],
+   "truth": [
+    0,
+    "2\r\n"
+   ],
+   "FALSE_HIT": true,
+   "false_miss": false
+  }
+ },
+ "dependency_in_ignored_dir": {
+  "cheaprl": {
+   "first": [
+    0,
+    "1\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "2\r\n"
+   ],
+   "truth": [
+    0,
+    "2\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  },
+  "independent": {
+   "first": [
+    0,
+    "1\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "2\r\n"
+   ],
+   "truth": [
+    0,
+    "2\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  }
+ },
+ "undeclared_env_var": {
+  "cheaprl": {
+   "first": [
+    0,
+    "a\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "b\r\n"
+   ],
+   "truth": [
+    0,
+    "b\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  },
+  "independent": {
+   "first": [
+    0,
+    "a\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "b\r\n"
+   ],
+   "truth": [
+    0,
+    "b\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  }
+ },
+ "interpreter_change_via_PATH": {
+  "cheaprl": {
+   "first": [
+    0,
+    "C:\\Users\\yashs\\AppData\\Local\\Programs\\Python\\Python313\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "C:\\Users\\yashs\\AppData\\Local\\Programs\\Python\\Python313\r\n"
+   ],
+   "truth": [
+    0,
+    "C:\\Users\\yashs\\AppData\\Local\\Programs\\Python\\Python313\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  },
+  "independent": {
+   "first": [
+    0,
+    "C:\\Users\\yashs\\AppData\\Local\\Programs\\Python\\Python313\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "C:\\Users\\yashs\\AppData\\Local\\Programs\\Python\\Python313\r\n"
+   ],
+   "truth": [
+    0,
+    "C:\\Users\\yashs\\AppData\\Local\\Programs\\Python\\Python313\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  }
+ },
+ "verifier_inside_tree_changed": {
+  "cheaprl": {
+   "first": [
+    0,
+    "v1\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "v2\r\n"
+   ],
+   "truth": [
+    0,
+    "v2\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  },
+  "independent": {
+   "first": [
+    0,
+    "v1\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "v2\r\n"
+   ],
+   "truth": [
+    0,
+    "v2\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  }
+ },
+ "nondeterministic_cmd_declared_readonly": {
+  "cheaprl": {
+   "first": [
+    0,
+    "1797078970229054700\r\n"
+   ],
+   "second_cached": true,
+   "second": [
+    0,
+    "1797078970229054700\r\n"
+   ],
+   "truth": [
+    0,
+    "1797078970574449600\r\n"
+   ],
+   "FALSE_HIT": true,
+   "false_miss": false
+  },
+  "independent": {
+   "first": [
+    0,
+    "1797078970919415300\r\n"
+   ],
+   "second_cached": true,
+   "second": [
+    0,
+    "1797078970919415300\r\n"
+   ],
+   "truth": [
+    0,
+    "1797078971201619200\r\n"
+   ],
+   "FALSE_HIT": true,
+   "false_miss": false
+  }
+ },
+ "nondeterministic_cmd_declared_nondet": {
+  "cheaprl": {
+   "first": [
+    0,
+    "1797078971529974100\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "1797078971784451800\r\n"
+   ],
+   "truth": [
+    0,
+    "1797078972064136600\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  },
+  "independent": {
+   "first": [
+    0,
+    "1797078972367326400\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "1797078972640327600\r\n"
+   ],
+   "truth": [
+    0,
+    "1797078972920521000\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  }
+ },
+ "side_effect_skipped_on_hit": {
+  "cheaprl": {
+   "second_cached": false,
+   "side_effect_reproduced": true
+  }
+ },
+ "timeout_result_cached": {
+  "first_rc": 124,
+  "second_rc": 0,
+  "second_cached": false,
+  "transient_timeout_reused": false
+ },
+ "corruption": {
+  "bitflip_all_blobs": {
+   "blobs": 3,
+   "second_cached": false,
+   "stdout_ok": true,
+   "integrity_rejections": 1
+  },
+  "truncated_blobs": {
+   "second_cached": false,
+   "stdout_ok": true
+  }
+ },
+ "concurrency_threads": {
+  "runs": 48,
+  "errors": [],
+  "n_errors": 0,
+  "wrong_results": 0,
+  "hits": 37,
+  "misses": 11
+ },
+ "key_canonicalization": {
+  "argv_split_vs_joined_distinct": true,
+  "env_separator_injection_distinct": true
+ },
+ "tar_path_traversal": {
+  "wrote_outside_workspace": false
+ },
+ "venv_new_package": {
+  "cheaprl": {
+   "first": [
+    0,
+    "none\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "has 1\r\n"
+   ],
+   "truth": [
+    0,
+    "has 1\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  },
+  "independent": {
+   "first": [
+    0,
+    "none\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "has 1\r\n"
+   ],
+   "truth": [
+    0,
+    "has 1\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  }
+ },
+ "node_modules_edit": {
+  "cheaprl": {
+   "first": [
+    0,
+    "a\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "b\r\n"
+   ],
+   "truth": [
+    0,
+    "b\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  },
+  "independent": {
+   "first": [
+    0,
+    "a\r\n"
+   ],
+   "second_cached": false,
+   "second": [
+    0,
+    "b\r\n"
+   ],
+   "truth": [
+    0,
+    "b\r\n"
+   ],
+   "FALSE_HIT": false,
+   "false_miss": false
+  }
+ },
+ "memoryerror_not_cached": {
+  "first_rc": 1,
+  "second_cached": false,
+  "second_stdout": "fine",
+  "transient_not_stored": 1
+ },
+ "stale_dependency_set": {
+  "second_cached": false,
+  "stdout": "v2",
+  "FALSE_HIT": false
+ },
+ "declared_unaudited_via_test": {
+  "second_cached": false,
+  "refused": 2,
+  "bypass": false
+ },
+ "concurrency_processes": {
+  "rcs": [
+   0,
+   1,
+   0,
+   0
+  ],
+  "outs": [
+   "BAD 0 HITS 4",
+   "",
+   "BAD 0 HITS 4",
+   "BAD 0 HITS 4"
+  ],
+  "errors": [
+   "re', durable=False); c=ReuseCache(s); bad=0\n  File \"C:\\Users\\yashs\\OneDrive\\Desktop\\cheapURL\\cheapRL-repair\\cheaprl\\artifacts\\store.py\", line 101, in __init__\n    self._db.execute(\"PRAGMA journal_mode=WAL\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: database is locked\n"
+  ]
+ },
+ "expiry": {
+  "ttl_supported": false,
+  "note": "no TTL in either design; entries live until key change or eviction"
+ },
+ "summary": {
+  "false_hits": {
+   "cheaprl": [
+    "dependency_outside_tree",
+    "nondeterministic_cmd_declared_readonly"
+   ],
+   "independent": [
+    "dependency_outside_tree",
+    "nondeterministic_cmd_declared_readonly"
+   ]
+  }
+ },
+ "concurrency_processes_after_store_fix": {
+  "trials": [
+   {
+    "rcs": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": 0,
+    "errors": []
+   },
+   {
+    "rcs": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": 0,
+    "errors": []
+   },
+   {
+    "rcs": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": 0,
+    "errors": []
+   },
+   {
+    "rcs": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": 0,
+    "errors": []
+   },
+   {
+    "rcs": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": 0,
+    "errors": []
+   }
+  ],
+  "processes_per_trial": 6,
+  "runs_per_process": 5
+ }
+}

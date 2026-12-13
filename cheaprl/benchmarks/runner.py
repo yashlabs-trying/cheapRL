@@ -8,7 +8,6 @@ between branches.
 Comparison modes:
   independent : fresh workspace + fresh subprocess for every branch, no reuse
   cache       : workspace snapshots + content-addressed build/test reuse
-  full        : cache + trajectory tree + artifact store accounting
 
 The benchmark measures *engine overhead and reuse* on real programs. It does
 not claim that an LLM agent solved the tasks; the implementations are recorded
@@ -38,7 +37,6 @@ from ..artifacts import (
     hash_tree,
 )
 from ..environments import FsEnv
-from ..trajectory import ModelIdentity, TrajectoryTree
 from .tasks import TaskSpec, build_tasks
 
 CHECK_HEADER = r'''
@@ -172,7 +170,6 @@ class BenchEngine:
         self.repaired = repaired
         self.store = ArtifactStore(self.root / "artifacts", budget_bytes=2 << 30, durable=not repaired)
         self.cache = ReuseCache(self.store)
-        self.tree = TrajectoryTree(self.store, model=ModelIdentity("benchmark"), nonce="bench")
         self._workspace_seq = 0
         self.run_nonce = uuid.uuid4().hex[:8]
         (self.root / "ws").mkdir(parents=True, exist_ok=True)
@@ -206,24 +203,19 @@ class BenchEngine:
         return run_check(ws.root)
 
     def run_task(self, spec: TaskSpec, mode: str) -> TaskResult:
-        if mode not in ("independent", "cache", "full", "env", "tests"):
+        if mode not in ("independent", "cache", "env", "tests"):
             raise ValueError(mode)
-        use_env = mode in ("cache", "full", "env")
-        use_cache = mode in ("cache", "full", "tests")
+        use_env = mode in ("cache", "env")
+        use_cache = mode in ("cache", "tests")
         res = TaskResult(task=spec.id, category=spec.category, param=spec.param, mode=mode)
         t0 = time.perf_counter()
         root_ws = self._new_workspace(f"{spec.id}-root")
         materialize(spec, spec.slow, root_ws.root)
-        root_digest = root_ws.digest()
         snap_t0 = time.perf_counter()
         snap = root_ws.snapshot() if use_env else b""
         res.snapshot_bytes = len(snap)
-        node = None
         if use_env:
             snap_art = self.store.put(snap, meta={"kind": "workspace_snapshot", "task": spec.id})
-            if mode == "full":
-                node = self.tree.create_root(spec.id, tokens=[], fs_state={"tree": root_digest},
-                                             artifacts={"snapshot": snap_art})
             root_ws = FsEnv.restore(self.store.get(snap_art), self.root / "ws" / f"{self.run_nonce}-{spec.id}-restored")
 
         plan = branch_plan(spec)
@@ -254,7 +246,6 @@ class BenchEngine:
                                      "error": (root_payload.get("error") or "")[:300]})
             ws.write("impl.py", bp.source)
             ws.write("check.py", check_script(spec))
-            branch_digest = ws.digest()
             if not use_cache:
                 payload = run_check(ws.root)
                 res.subprocesses += 1
@@ -272,13 +263,6 @@ class BenchEngine:
                 payload = self._run_cached(ws, op=f"check:{spec.id}")
                 if not payload.get("cached"):
                     res.subprocesses += 1
-                if mode == "full" and node is not None:
-                    self.tree.append_transition(
-                        node.id, tokens=[i], tool={"branch": bp.name},
-                        fs_state={"tree": branch_digest},
-                        artifacts={f"result-{i}": json.dumps(payload).encode()},
-                        reward=1.0 if payload.get("ok") else 0.0,
-                    )
             wall = time.perf_counter() - bt
             got_ok = bool(payload.get("ok"))
             res.branches.append({
@@ -307,7 +291,7 @@ class BenchEngine:
         self.store.close()
 
 
-def run_suite(tasks: Optional[list[TaskSpec]] = None, modes: tuple[str, ...] = ("independent", "cache", "full"),
+def run_suite(tasks: Optional[list[TaskSpec]] = None, modes: tuple[str, ...] = ("independent", "cache"),
               limit: Optional[int] = None, results_dir: str | os.PathLike = "results",
               root_dir: Optional[str | os.PathLike] = None, tag: str = "engine_benchmark") -> dict:
     tasks = tasks or build_tasks()

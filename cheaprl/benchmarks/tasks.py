@@ -19,7 +19,7 @@ recorded action outcomes. This is stated again in the reports.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Callable, Optional
+
 
 
 @dataclass(frozen=True)

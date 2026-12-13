@@ -1,0 +1,98 @@
+{
+ "engine_init_s": 68.98572649200014,
+ "base_warm_s": 6.353507340999386,
+ "vllm": "0.35.0",
+ "rows": [
+  {
+   "version": 0,
+   "token_identical": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "max_abs_logprob_diff": 1.2278556823730469e-05,
+   "mean_abs_logprob_diff": 1.2965292051496243e-06,
+   "stale_adapter_token_identical": null,
+   "export_s": 0.015503299997362774,
+   "sync_overhead_s": -1.8772880140004418,
+   "first_request_s": 11.365074454999558,
+   "warm_request_s": 13.242362469,
+   "adapter_bytes": 4350360
+  },
+  {
+   "version": 1,
+   "token_identical": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "max_abs_logprob_diff": 1.537799835205078e-05,
+   "mean_abs_logprob_diff": 1.675178454716333e-06,
+   "stale_adapter_token_identical": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "export_s": 0.04555420000542654,
+   "sync_overhead_s": -0.8044593159993383,
+   "first_request_s": 9.249933031000182,
+   "warm_request_s": 10.05439234699952,
+   "adapter_bytes": 4350360
+  },
+  {
+   "version": 2,
+   "token_identical": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "max_abs_logprob_diff": 9.894371032714844e-06,
+   "mean_abs_logprob_diff": 1.6609693390349563e-06,
+   "stale_adapter_token_identical": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "export_s": 0.04898900000262074,
+   "sync_overhead_s": 8.302611289000197,
+   "first_request_s": 19.343876828000248,
+   "warm_request_s": 11.041265539000051,
+   "adapter_bytes": 4350360
+  }
+ ],
+ "version_discrimination_logprob": [
+  {
+   "version": 0,
+   "vs_hf_v0_max": 1.2278556823730469e-05,
+   "vs_hf_v0_mean": 1.2965292051496243e-06,
+   "vs_hf_v1_max": 0.25799739360809326,
+   "vs_hf_v1_mean": 0.009588910393274221,
+   "vs_hf_v2_max": 0.229028582572937,
+   "vs_hf_v2_mean": 0.01273858448120496
+  },
+  {
+   "version": 1,
+   "vs_hf_v0_max": 0.2579984664916992,
+   "vs_hf_v0_mean": 0.00958891242750404,
+   "vs_hf_v1_max": 1.537799835205078e-05,
+   "vs_hf_v1_mean": 1.675178454716333e-06,
+   "vs_hf_v2_max": 0.09266316890716553,
+   "vs_hf_v2_mean": 0.008808272743201067
+  },
+  {
+   "version": 2,
+   "vs_hf_v0_max": 0.22901493310928345,
+   "vs_hf_v0_mean": 0.012738534832548824,
+   "vs_hf_v1_max": 0.09266066551208496,
+   "vs_hf_v1_mean": 0.008808056606852376,
+   "vs_hf_v2_max": 9.894371032714844e-06,
+   "vs_hf_v2_mean": 1.6609693390349563e-06
+  }
+ ],
+ "note": "greedy tokens are identical between adjacent policy versions (the per-version adapter change is small), so token-level stale checks cannot detect staleness; the log-prob table shows vLLM matches the CURRENT version's HF log-probs and not the previous version's."
+}

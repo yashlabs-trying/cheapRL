@@ -1,0 +1,24 @@
+{
+ "python": "3.13.15",
+ "torch": "2.14.0+cpu",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "cuda_available": false,
+ "dtype_smoke_cpu": {
+  "torch.float32": {
+   "loss_finite": true,
+   "grad_finite": true,
+   "grad_norm": 0.4742794632911682
+  },
+  "torch.bfloat16": {
+   "loss_finite": true,
+   "grad_finite": true,
+   "grad_norm": 0.47390973567962646
+  },
+  "torch.float16": {
+   "loss_finite": true,
+   "grad_finite": true,
+   "grad_norm": 0.47429606318473816
+  }
+ },
+ "status": "NOT RUN: no CUDA device on this machine; no GPU claim is made"
+}

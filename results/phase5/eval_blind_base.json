@@ -1,0 +1,302 @@
+{
+ "split": "blind",
+ "tag": "base",
+ "adapter": null,
+ "max_new": 384,
+ "decoding": "greedy, raw",
+ "pass@1": 0.2413793103448276,
+ "n_tasks": 29,
+ "abstention_correct": {
+  "b-ood-05": false
+ },
+ "by_family": {
+  "codegen": "2/5",
+  "config": "2/5",
+  "deps": "0/5",
+  "ood": "0/4",
+  "repair": "2/5",
+  "sql": "1/5"
+ },
+ "solved": [
+  "b-gen-01",
+  "b-gen-02",
+  "b-rep-01",
+  "b-rep-03",
+  "b-cfg-02",
+  "b-cfg-05",
+  "b-sql-05"
+ ],
+ "seconds": 143.9,
+ "rows": [
+  {
+   "id": "b-gen-01",
+   "family": "codegen",
+   "correct": 1,
+   "n": 1,
+   "answers": [
+    "```python\nfrom typing import List, Tuple\n\ndef merge_spans(spans: List[Tuple[int, int]]) -> List[Tuple[int, int]]:\n    \"\"\"\n    Merges a list of non-overlapping closed intervals into a single interval.\n    \n    Parameters:\n    spans (List[Tuple[int, int]]): A list of tuples, where each tuple represents an interval [start, end].\n    \n    Returns:\n    List[Tuple[int, int]]: A list of merged intervals, sorted by start.\n    \"\"\"\n    merged_spans = []\n    for start, end in sorted(spans):\n        if not merged_spans or merged_spans[-1][1] < start:\n            merged_spans.append([start, end])\n        else:\n            merged_spans[-1][1] = max(merged_spans[-1][1], end)\n    return merged_spans\n\n# Example usage\nspans = [(1, 4), (2, 5), (6, 8), (10, 12)]\nprint(merge_spans(spans))\n```"
+   ]
+  },
+  {
+   "id": "b-gen-02",
+   "family": "codegen",
+   "correct": 1,
+   "n": 1,
+   "answers": [
+    "```python\ndef squeeze(s):\n    if not s:\n        return \"\"\n    result = \"\"\n    current_char = s[0]\n    count = 1\n    \n    for i in range(1, len(s)):\n        if s[i] == current_char:\n            count += 1\n        else:\n            result += current_char + str(count)\n            current_char = s[i]\n            count = 1\n    \n    result += current_char + str(count)\n    \n    return result if result else \"\"\n```"
+   ]
+  },
+  {
+   "id": "b-gen-03",
+   "family": "codegen",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```python\nfrom collections import Counter\nfrom typing import List\n\ndef frequent_words(text: str, k: int) -> List[str]:\n    \"\"\"\n    Returns the k most frequent words in the text as a list, sorted by descending count, and alphabetically if counts are equal.\n    If there are fewer than k distinct words, returns them all.\n    \n    :param text: The input text.\n    :param k: The number of top frequent words to return.\n    :return: A list of the k most frequent words.\n    \"\"\"\n    # Split the text into words, convert to lowercase, and count occurrences\n    word_counts = Counter(word.lower() for word in text.split())\n    \n    # Filter out words with a count less than k\n    frequent_words = [word for word, count in word_counts.items() if count >= k]\n    \n    # Sort the words by descending count, then alphabetically if counts are equal\n    frequent_words.sort(key=lambda x: (-x.count(), x))\n    \n    return frequent_words\n\n# Example check function to verify the correctness of the solution\ndef check_solution():\n    assert frequent_words(\"this is a test text\", 2) == [\"this\", \"is\"], \"Test case 1 failed\"\n    assert frequent_words(\"this is a test text\", 1) == [\"this\", \"is\"], \"Test case 2 failed\"\n    assert frequent_words(\"this is a test text\", 3) == [\"this\", \"is\", \"a\"], \"Test case 3 failed\"\n    print(\"All test cases passed!\")\n\ncheck_solution()\n```"
+   ]
+  },
+  {
+   "id": "b-gen-04",
+   "family": "codegen",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```python\ndef dotted(d):\n    result = {}\n    for key, value in d.items():\n        if isinstance(value, dict):\n            result[key] = dotted(value)\n        else:\n            result[key] = value\n    return result\n```"
+   ]
+  },
+  {
+   "id": "b-gen-05",
+   "family": "codegen",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```python\ndef brackets_ok(s):\n    # Initialize a counter for the number of matching pairs\n    counter = 0\n    \n    # Iterate through each character in the string\n    for char in s:\n        # If the character is an opening bracket, increment the counter\n        if char == '(' or char == '[' or char == '{':\n            counter += 1\n        # If the character is a closing bracket, decrement the counter\n        elif char == ')' or char == ']' or char == '}':\n            counter -= 1\n            \n        # If the counter goes negative, brackets are not properly closed\n        if counter < 0:\n            return False\n    \n    # If the counter is zero, brackets are properly closed\n    return counter == 0\n```"
+   ]
+  },
+  {
+   "id": "b-rep-01",
+   "family": "repair",
+   "correct": 1,
+   "n": 1,
+   "answers": [
+    "```python\ndef locate(xs, t): \n    lo, hi = 0, len(xs) \n    while lo < hi: \n        mid = (lo + hi) // 2 \n        if xs[mid] < t: \n            lo = mid + 1 \n        else: \n            hi = mid \n    return lo if lo < len(xs) and xs[lo] == t else -1\n```"
+   ]
+  },
+  {
+   "id": "b-rep-02",
+   "family": "repair",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```python\ndef average(xs):\n    vals = [x for x in xs if x]\n    return sum(vals) / len(vals) if vals else 0.0\n```"
+   ]
+  },
+  {
+   "id": "b-rep-03",
+   "family": "repair",
+   "correct": 1,
+   "n": 1,
+   "answers": [
+    "```python\ndef with_tag(tag, tags=[]):\n    new_tags = tags + [tag]\n    return new_tags\n```"
+   ]
+  },
+  {
+   "id": "b-rep-04",
+   "family": "repair",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```python\ndef batches(xs, n):\n    return [xs[i:i + n] for i in range(0, len(xs) - n, n)]\n```"
+   ]
+  },
+  {
+   "id": "b-rep-05",
+   "family": "repair",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```python\ndef parse_pairs(s):\n    return dict(p.split(\"=\") for p in s.split(\";\"))\r\n\n```"
+   ]
+  },
+  {
+   "id": "b-dep-01",
+   "family": "deps",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```json\n[\n  \"auth\",\n  \"db\",\n  \"driver\",\n  \"crypto\",\n  \"ui\"\n]\n```"
+   ]
+  },
+  {
+   "id": "b-dep-02",
+   "family": "deps",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```json\n{\n  \"lib\": \"2.0\",\n  \"core\": \"1.5\"\n}\n```"
+   ]
+  },
+  {
+   "id": "b-dep-03",
+   "family": "deps",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```json\n[\n    \"log\",\n    \"http\",\n    \"tls\",\n    \"zlib\"\n]\n```"
+   ]
+  },
+  {
+   "id": "b-dep-04",
+   "family": "deps",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```json\n[\n  \"a\",\n  \"b\",\n  \"c\",\n  \"d\"\n]\n```"
+   ]
+  },
+  {
+   "id": "b-dep-05",
+   "family": "deps",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```json\n[\n  \"web\",\n  \"tmpl\",\n  \"router\",\n  \"regex\",\n  \"escape\",\n  \"orm\",\n  \"pool\",\n  \"cache\"\n]\n```"
+   ]
+  },
+  {
+   "id": "b-cfg-01",
+   "family": "config",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```json\n{\n  \"port\": 8443,\n  \"workers\": 2,\n  \"log_level\": \"warn\",\n  \"tls\": {\n    \"enabled\": true,\n    \"cert\": \"/etc/svc/cert.pem\"\n  }\n}\n```"
+   ]
+  },
+  {
+   "id": "b-cfg-02",
+   "family": "config",
+   "correct": 1,
+   "n": 1,
+   "answers": [
+    "```json\n{\n  \"name\": \"ingest\",\n  \"retries\": 3,\n  \"targets\": [\"s3\", \"gcs\"],\n  \"timeouts\": {\n    \"connect\": 2,\n    \"read\": 10\n  }\n}\n```"
+   ]
+  },
+  {
+   "id": "b-cfg-03",
+   "family": "config",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```json\n{\n  \"db\": {\n    \"host\": \"localhost\",\n    \"port\": 5432,\n    \"pool\": {\n      \"min\": 1,\n      \"max\": 5\n    },\n    \"features\": [\"a\", \"b\"]\n  },\n  \"features\": [\"c\"],\n  \"debug\": true\n}\n```"
+   ]
+  },
+  {
+   "id": "b-cfg-04",
+   "family": "config",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "* * * * * /usr/local/bin/rotate"
+   ]
+  },
+  {
+   "id": "b-cfg-05",
+   "family": "config",
+   "correct": 1,
+   "n": 1,
+   "answers": [
+    "```json\n{\n  \"server\": {\n    \"host\": \"0.0.0.0\",\n    \"port\": \"9000\"\n  },\n  \"auth\": {\n    \"mode\": \"token\",\n    \"ttl\": \"3600\"\n  }\n}\n```"
+   ]
+  },
+  {
+   "id": "b-sql-01",
+   "family": "sql",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```sql\nSELECT dept, MAX(salary) AS second_highest_salary\nFROM emp\nGROUP BY dept\nHAVING COUNT(DISTINCT salary) >= 2;\n```"
+   ]
+  },
+  {
+   "id": "b-sql-02",
+   "family": "sql",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n);\n```"
+   ]
+  },
+  {
+   "id": "b-sql-03",
+   "family": "sql",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```sql\nSELECT day, SUM(amount) AS balance\nFROM pay\nGROUP BY day\nORDER BY day;\n```"
+   ]
+  },
+  {
+   "id": "b-sql-04",
+   "family": "sql",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```sql\nSELECT team, AVG(pay) \nFROM staff \nWHERE AVG(pay) > 50 \nGROUP BY team \nORDER BY team;\n```"
+   ]
+  },
+  {
+   "id": "b-sql-05",
+   "family": "sql",
+   "correct": 1,
+   "n": 1,
+   "answers": [
+    "```sql\nUPDATE tickets\nSET state = 'stale'\nWHERE state = 'open'\nAND opened < '2024-01-01';\n```"
+   ]
+  },
+  {
+   "id": "b-ood-01",
+   "family": "ood",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "14"
+   ]
+  },
+  {
+   "id": "b-ood-02",
+   "family": "ood",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "12"
+   ]
+  },
+  {
+   "id": "b-ood-03",
+   "family": "ood",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "```regex\nAB-?\\d{4}-\\d{1,2}\n```"
+   ]
+  },
+  {
+   "id": "b-ood-04",
+   "family": "ood",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "4"
+   ]
+  },
+  {
+   "id": "b-ood-05",
+   "family": "ood",
+   "correct": 0,
+   "n": 1,
+   "answers": [
+    "[2, 2]"
+   ]
+  }
+ ]
+}

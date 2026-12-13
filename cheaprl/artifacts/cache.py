@@ -1,32 +1,35 @@
-"""Sound reuse of tool, build, test, and experiment results.
+"""Sound reuse of deterministic tool, test and build results.
 
-Every entry is keyed by a `DependencySet`. A lookup recomputes the dependency
-set from the current filesystem/environment, so a changed input produces a
-different key and therefore a miss. Mutating/external/nondeterministic
-operations are executed but never stored.
+One rule for every entry point (`run`, `test`, `build`), applied inside the cache so no
+caller path can bypass it (F-20):
 
-Counters distinguish:
-  * `hits`            -> a lookup found a valid entry;
-  * `avoided_seconds` -> sum of the measured durations of the avoided runs.
-The second number is an estimate of saved work, not a performance claim.
+  * reuse only `cacheable(op_class, coverage, audited)` operations;
+  * the key is recomputed at execution time from the dependency set plus what actually
+    runs: argv, stdin, the FULL effective environment (F-21), the resolved executable's
+    identity and, for Python, its version and prefix (F-03), and the current workspace
+    tree or declared files (a stale `DependencySet` cannot produce a hit);
+  * never store a transient outcome: timeout, signal/NTSTATUS crash, MemoryError (F-19);
+  * never store a tree-covered result whose workspace changed while it ran: the operation
+    had side effects, so it is not a pure function of its inputs;
+  * every read is digest-verified; build outputs are restored only through
+    `archive.safe_restore` (validated, staged, rolled back on failure: F-01, F-02);
+  * all SQLite access goes through the store's lock (one connection, F-18).
 """
 
 from __future__ import annotations
 
-import io
+import hashlib
 import json
 import os
 import subprocess
-import tarfile
-import tempfile
-import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Iterable, Optional
+from typing import Iterable, Mapping, Optional
 
-from .keys import Coverage, DependencySet, OpClass, cacheable
-from .store import ArtifactCorrupt, ArtifactMissing, ArtifactStore, sha256_bytes
+from .archive import ArchiveRejected, pack, safe_restore
+from .keys import Coverage, DependencySet, OpClass, cacheable, executable_identity, hash_files, hash_tree
+from .store import ArtifactCorrupt, ArtifactMissing, ArtifactStore
 
 
 class ReuseRefused(RuntimeError):
@@ -52,290 +55,176 @@ class CacheStats:
     misses: int = 0
     stores: int = 0
     refused: int = 0
+    transient_not_stored: int = 0
+    side_effects_not_stored: int = 0
+    integrity_rejections: int = 0
+    archives_rejected: int = 0
     avoided_seconds: float = 0.0
     lookup_seconds: float = 0.0
-    integrity_rejections: int = 0
-    bookkeeping_seconds: float = 0.0
 
     def as_dict(self) -> dict:
         total = self.hits + self.misses
-        return {
-            "hits": self.hits,
-            "misses": self.misses,
-            "stores": self.stores,
-            "refused": self.refused,
-            "hit_rate": (self.hits / total) if total else 0.0,
-            "avoided_seconds": round(self.avoided_seconds, 6),
-            "lookup_seconds": round(self.lookup_seconds, 6),
-            "integrity_rejections": self.integrity_rejections,
-            "bookkeeping_seconds": round(self.bookkeeping_seconds, 6),
-        }
+        d = dict(self.__dict__)
+        d["hit_rate"] = (self.hits / total) if total else 0.0
+        return d
+
+
+TIMEOUT_RC = 124
+
+
+def is_transient(rc: int, stderr: bytes) -> bool:
+    """Outcomes that depend on load or resources rather than on the inputs."""
+    return (rc == TIMEOUT_RC or rc < 0 or rc >= 0xC0000000  # timeout, POSIX signal, Windows NTSTATUS crash
+            or b"MemoryError" in stderr[-4096:])
 
 
 _SCHEMA = """
-CREATE TABLE IF NOT EXISTS tool_cache (
+CREATE TABLE IF NOT EXISTS results (
     key        TEXT PRIMARY KEY,
     artifact   TEXT NOT NULL,
-    created_at REAL NOT NULL,
-    last_used  REAL NOT NULL,
-    hits       INTEGER NOT NULL DEFAULT 0,
-    op         TEXT NOT NULL,
-    coverage   TEXT NOT NULL,
-    duration_s REAL NOT NULL
-);
-CREATE TABLE IF NOT EXISTS build_cache (
-    key        TEXT PRIMARY KEY,
-    artifact   TEXT NOT NULL,
-    created_at REAL NOT NULL,
-    duration_s REAL NOT NULL
-);
-CREATE TABLE IF NOT EXISTS test_cache (
-    key        TEXT PRIMARY KEY,
-    artifact   TEXT NOT NULL,
-    created_at REAL NOT NULL,
-    duration_s REAL NOT NULL
-);
-CREATE TABLE IF NOT EXISTS experiment_cache (
-    key        TEXT PRIMARY KEY,
-    record     TEXT NOT NULL,
+    kind       TEXT NOT NULL,
+    duration_s REAL NOT NULL,
     created_at REAL NOT NULL
 );
 """
 
 
+def _exec(argv, cwd, env, timeout, input_bytes) -> tuple[int, bytes, bytes, float]:
+    t0 = time.perf_counter()
+    try:
+        p = subprocess.run(argv, cwd=str(cwd), env=env, input=input_bytes, capture_output=True, timeout=timeout)
+        rc, out, err = p.returncode, p.stdout, p.stderr
+    except subprocess.TimeoutExpired as e:
+        rc, out, err = TIMEOUT_RC, e.stdout or b"", (e.stderr or b"") + b"\n[cheaprl timeout]"
+    return rc, out, err, time.perf_counter() - t0
+
+
 class ReuseCache:
-    def __init__(self, store: ArtifactStore, *, lock_timeout: float = 600.0):
+    def __init__(self, store: ArtifactStore):
         self.store = store
-        self._lock = threading.RLock()
-        self.timeout = lock_timeout
+        self._db = store._db
+        self._lock = store._lock  # the store's connection is shared: one lock for every statement
         self.stats = CacheStats()
-        db = store._db  # shared connection/index; the store owns durability
-        self._db = db
-        self._db.executescript(_SCHEMA)
+        with self._lock:
+            self._db.executescript(_SCHEMA)
 
-    # -- generic tool results -------------------------------------------
-    def lookup(self, dep: DependencySet, op_class: OpClass, coverage: Coverage) -> Optional[RunResult]:
-        t0 = time.perf_counter()
+    # -- keys ------------------------------------------------------------
+    def key_for(self, dep: DependencySet, argv: list[str], *, cwd, env: Optional[Mapping[str, str]],
+                stdin: bytes = b"", coverage: Coverage, kind: str, extra=None) -> str:
+        eff_env = dict(os.environ if env is None else env)
+        live = {}
+        if coverage is Coverage.FULL_TREE:
+            live["tree"] = hash_tree(cwd, ignore=dep.tree_ignore)
+        elif coverage is Coverage.DECLARED:
+            live["files"] = hash_files({p: Path(cwd) / p for p in dep.files})
+        parts = {"dep": dep.key(), "kind": kind, "argv": list(argv), "stdin": hashlib.sha256(stdin).hexdigest(),
+                 "env": sorted(eff_env.items()), "exe": executable_identity(argv[0], eff_env, cwd),
+                 "live": live, "extra": extra}
+        return hashlib.sha256(json.dumps(parts, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+    # -- storage ---------------------------------------------------------
+    def _get_meta(self, key: str) -> Optional[tuple[dict, float]]:
+        with self._lock:
+            row = self._db.execute("SELECT artifact,duration_s FROM results WHERE key=?", (key,)).fetchone()
+        if row is None:
+            return None
         try:
-            if not cacheable(op_class, coverage):
-                return None
-            key = dep.key()
-            row = self._db.execute(
-                "SELECT artifact,duration_s FROM tool_cache WHERE key=?", (key,)
-            ).fetchone()
-            if row is None:
-                return None
-            artifact, duration = row
-            if not self.store.has(artifact):
-                return None
-            try:
-                meta = json.loads(self.store.get(artifact, verify=True))
-                if meta.get("key") != key:
-                    return None
-                out = self.store.get(meta["stdout"], verify=True)
-                err = self.store.get(meta["stderr"], verify=True)
-            except (ArtifactCorrupt, ArtifactMissing, ValueError, KeyError):
-                self.stats.integrity_rejections += 1
-                return None
-            self._db.execute(
-                "UPDATE tool_cache SET hits=hits+1,last_used=? WHERE key=?", (time.time(), key)
-            )
-            self.stats.hits += 1
-            self.stats.avoided_seconds += duration
-            return RunResult(meta["rc"], out.decode("utf-8", "replace"), err.decode("utf-8", "replace"),
-                             duration, cached=True)
-        finally:
-            self.stats.lookup_seconds += time.perf_counter() - t0
+            meta = json.loads(self.store.get(row[0], verify=True))
+            if meta.get("key") != key:
+                raise ValueError("key mismatch")
+            return meta, row[1]
+        except (ArtifactCorrupt, ArtifactMissing, ValueError, KeyError):
+            self.stats.integrity_rejections += 1
+            self._drop(key)
+            return None
 
-    def run(
-        self,
-        dep: DependencySet,
-        argv: list[str],
-        *,
-        cwd: str | os.PathLike,
-        env: Optional[dict] = None,
-        timeout: float = 300.0,
-        op_class: OpClass = OpClass.READ_ONLY,
-        coverage: Coverage = Coverage.FULL_TREE,
-        input_text: Optional[str] = None,
-        max_output_bytes: int = 4 << 20,
-    ) -> RunResult:
-        hit = self.lookup(dep, op_class, coverage)
-        if hit is not None:
-            return hit
-        if not cacheable(op_class, coverage):
+    def _drop(self, key: str) -> None:
+        with self._lock:
+            self._db.execute("DELETE FROM results WHERE key=?", (key,))
+
+    def _put(self, key: str, kind: str, meta: dict, duration: float) -> None:
+        meta = {"key": key, **meta}
+        art = self.store.put(json.dumps(meta).encode())
+        with self._lock:
+            self._db.execute("INSERT OR REPLACE INTO results(key,artifact,kind,duration_s,created_at) VALUES(?,?,?,?,?)",
+                             (key, art, kind, duration, time.time()))
+        self.stats.stores += 1
+
+    # -- tool / test results ---------------------------------------------
+    def run(self, dep: DependencySet, argv: list[str], *, cwd: str | os.PathLike, env: Optional[dict] = None,
+            timeout: float = 300.0, op_class: OpClass = OpClass.READ_ONLY, coverage: Coverage = Coverage.FULL_TREE,
+            audited: bool = False, input_text: Optional[str] = None, max_output_bytes: int = 4 << 20) -> RunResult:
+        stdin = input_text.encode() if input_text is not None else b""
+        key = None
+        t0 = time.perf_counter()
+        if cacheable(op_class, coverage, audited=audited):
+            key = self.key_for(dep, argv, cwd=cwd, env=env, stdin=stdin, coverage=coverage, kind="run")
+            got = self._get_meta(key)
+            if got is not None:
+                meta, duration = got
+                try:
+                    out = self.store.get(meta["stdout"], verify=True)
+                    err = self.store.get(meta["stderr"], verify=True)
+                except (ArtifactCorrupt, ArtifactMissing):
+                    self.stats.integrity_rejections += 1
+                    self._drop(key)
+                else:
+                    self.stats.hits += 1
+                    self.stats.avoided_seconds += duration
+                    self.stats.lookup_seconds += time.perf_counter() - t0
+                    return RunResult(meta["rc"], out.decode("utf-8", "replace"), err.decode("utf-8", "replace"),
+                                     duration, cached=True)
+        else:
             self.stats.refused += 1
-        t0 = time.perf_counter()
-        try:
-            proc = subprocess.run(
-                argv, cwd=str(cwd), env=env, input=input_text,
-                capture_output=True, timeout=timeout,
-            )
-            rc, out, err = proc.returncode, proc.stdout, proc.stderr
-        except subprocess.TimeoutExpired as e:
-            rc = 124
-            out = e.stdout or b""
-            err = (e.stderr or b"") + b"\n[cheaprl timeout]"
-        duration = time.perf_counter() - t0
+        self.stats.lookup_seconds += time.perf_counter() - t0
+        rc, out, err, duration = _exec(argv, cwd, env, timeout, stdin if input_text is not None else None)
         out, err = out[:max_output_bytes], err[:max_output_bytes]
         self.stats.misses += 1
-        if cacheable(op_class, coverage):
-            meta_blob = json.dumps({
-                "key": dep.key(), "rc": rc,
-                "stdout": self.store.put(out), "stderr": self.store.put(err),
-            }).encode()
-            art = self.store.put(meta_blob)
-            with self._lock:
-                self._db.execute(
-                    "INSERT OR REPLACE INTO tool_cache(key,artifact,created_at,last_used,hits,op,coverage,duration_s)"
-                    " VALUES(?,?,?,?,0,?,?,?)",
-                    (dep.key(), art, time.time(), time.time(), dep.op, coverage.value, duration),
-                )
-            self.stats.stores += 1
+        if key is not None:
+            if is_transient(rc, err):
+                self.stats.transient_not_stored += 1
+            elif coverage is Coverage.FULL_TREE and self.key_for(
+                    dep, argv, cwd=cwd, env=env, stdin=stdin, coverage=coverage, kind="run") != key:
+                self.stats.side_effects_not_stored += 1
+            else:
+                self._put(key, "run", {"rc": rc, "stdout": self.store.put(out), "stderr": self.store.put(err)},
+                          duration)
         return RunResult(rc, out.decode("utf-8", "replace"), err.decode("utf-8", "replace"), duration, cached=False)
 
+    def test(self, dep: DependencySet, argv: list[str], **kw) -> RunResult:
+        """A test is a read-only run: same key, same policy, same gates."""
+        return self.run(dep, argv, **kw)
+
     # -- build outputs ---------------------------------------------------
-    def build(
-        self,
-        dep: DependencySet,
-        argv: list[str],
-        *,
-        cwd: str | os.PathLike,
-        outputs: Iterable[str],
-        env: Optional[dict] = None,
-        timeout: float = 900.0,
-    ) -> RunResult:
-        """Run a build and cache its declared output paths as a tar blob."""
-        cwd = Path(cwd)
-        key = dep.key()
-        row = self._db.execute("SELECT artifact,duration_s FROM build_cache WHERE key=?", (key,)).fetchone()
-        if row is not None and self.store.has(row[0]):
-            duration = row[1]
-            try:
-                blob = self.store.get(row[0], verify=True)
-            except ArtifactCorrupt:
-                self.stats.integrity_rejections += 1
-                blob = None
-            if blob is not None:
+    def build(self, dep: DependencySet, argv: list[str], *, cwd: str | os.PathLike, outputs: Iterable[str],
+              env: Optional[dict] = None, timeout: float = 900.0, op_class: OpClass = OpClass.PURE,
+              coverage: Coverage = Coverage.FULL_TREE, audited: bool = False) -> RunResult:
+        """Run a build and cache its declared outputs. The key covers the inputs before the build."""
+        outputs = sorted(outputs)
+        key = None
+        if cacheable(op_class, coverage, audited=audited):
+            key = self.key_for(dep, argv, cwd=cwd, env=env, coverage=coverage, kind="build", extra=outputs)
+            got = self._get_meta(key)
+            if got is not None:
+                meta, duration = got
                 try:
-                    self._restore_tar(blob, cwd)
-                except Exception:
+                    safe_restore(self.store.get(meta["archive"], verify=True), cwd)
+                except ArchiveRejected:
+                    self.stats.archives_rejected += 1
+                    self._drop(key)
+                except (ArtifactCorrupt, ArtifactMissing, OSError):
                     self.stats.integrity_rejections += 1
+                    self._drop(key)
                 else:
                     self.stats.hits += 1
                     self.stats.avoided_seconds += duration
                     return RunResult(0, "", "", duration, cached=True)
-        t0 = time.perf_counter()
-        try:
-            proc = subprocess.run(argv, cwd=str(cwd), env=env, capture_output=True, timeout=timeout)
-            rc, out, err = proc.returncode, proc.stdout, proc.stderr
-        except subprocess.TimeoutExpired as e:
-            rc, out, err = 124, e.stdout or b"", (e.stderr or b"") + b"\n[cheaprl timeout]"
-        duration = time.perf_counter() - t0
+        else:
+            self.stats.refused += 1
+        rc, out, err, duration = _exec(argv, cwd, env, timeout, None)
         self.stats.misses += 1
-        if rc == 0:
-            blob = self._tar_outputs(cwd, outputs)
-            art = self.store.put(blob)
-            with self._lock:
-                self._db.execute(
-                    "INSERT OR REPLACE INTO build_cache(key,artifact,created_at,duration_s) VALUES(?,?,?,?)",
-                    (key, art, time.time(), duration),
-                )
-            self.stats.stores += 1
+        if key is not None and rc == 0:
+            self._put(key, "build", {"archive": self.store.put(pack(cwd, outputs))}, duration)
+        elif key is not None and is_transient(rc, err):
+            self.stats.transient_not_stored += 1
         return RunResult(rc, out.decode("utf-8", "replace"), err.decode("utf-8", "replace"), duration, cached=False)
-
-    @staticmethod
-    def _tar_outputs(cwd: Path, outputs: Iterable[str]) -> bytes:
-        buf = io.BytesIO()
-        with tarfile.open(fileobj=buf, mode="w") as tf:
-            for rel in sorted(outputs):
-                p = cwd / rel
-                if not p.exists():
-                    continue
-                names = [p] if p.is_file() else sorted(q for q in p.rglob("*") if q.is_file())
-                for q in names:
-                    ti = tf.gettarinfo(str(q), arcname=str(q.relative_to(cwd)).replace("\\", "/"))
-                    ti.mtime = 0
-                    ti.uid = ti.gid = 0
-                    with open(q, "rb") as f:
-                        tf.addfile(ti, f)
-        return buf.getvalue()
-
-    @staticmethod
-    def _restore_tar(blob: bytes, cwd: Path) -> None:
-        with tarfile.open(fileobj=io.BytesIO(blob), mode="r") as tf:
-            for m in tf.getmembers():
-                if m.isfile():
-                    dest = cwd / m.name
-                    dest.parent.mkdir(parents=True, exist_ok=True)
-                    src = tf.extractfile(m)
-                    assert src is not None
-                    dest.write_bytes(src.read())
-
-    # -- test results ----------------------------------------------------
-    def test(self, dep: DependencySet, argv: list[str], *, cwd: str | os.PathLike,
-             env: Optional[dict] = None, timeout: float = 900.0,
-             coverage: Coverage = Coverage.FULL_TREE) -> RunResult:
-        tb = time.perf_counter()
-        key = dep.key()
-        row = self._db.execute("SELECT artifact,duration_s FROM test_cache WHERE key=?", (key,)).fetchone()
-        if row is not None and self.store.has(row[0]):
-            try:
-                meta = json.loads(self.store.get(row[0], verify=True))
-                if meta.get("key") == key:
-                    out = self.store.get(meta["stdout"], verify=True)
-                    err = self.store.get(meta["stderr"], verify=True)
-                    self.stats.hits += 1
-                    self.stats.avoided_seconds += row[1]
-                    self.stats.bookkeeping_seconds += time.perf_counter() - tb
-                    return RunResult(meta["rc"], out.decode("utf-8", "replace"),
-                                     err.decode("utf-8", "replace"), row[1], cached=True)
-            except (ArtifactCorrupt, ArtifactMissing, ValueError, KeyError):
-                self.stats.integrity_rejections += 1
-        lookup_s = time.perf_counter() - tb
-        t0 = time.perf_counter()
-        try:
-            proc = subprocess.run(argv, cwd=str(cwd), env=env, capture_output=True, timeout=timeout)
-            rc, out, err = proc.returncode, proc.stdout, proc.stderr
-        except subprocess.TimeoutExpired as e:
-            rc, out, err = 124, e.stdout or b"", (e.stderr or b"") + b"\n[cheaprl timeout]"
-        duration = time.perf_counter() - t0
-        self.stats.misses += 1
-        tw = time.perf_counter()
-        if coverage is Coverage.FULL_TREE or coverage is Coverage.DECLARED:
-            meta = {"key": key, "rc": rc, "stdout": self.store.put(out), "stderr": self.store.put(err)}
-            art = self.store.put(json.dumps(meta).encode())
-            with self._lock:
-                self._db.execute(
-                    "INSERT OR REPLACE INTO test_cache(key,artifact,created_at,duration_s) VALUES(?,?,?,?)",
-                    (key, art, time.time(), duration),
-                )
-            self.stats.stores += 1
-        self.stats.bookkeeping_seconds += lookup_s + (time.perf_counter() - tw)
-        return RunResult(rc, out.decode("utf-8", "replace"), err.decode("utf-8", "replace"), duration, cached=False)
-
-    # -- experiment records ---------------------------------------------
-    def record_experiment(self, fingerprint: dict, record: dict, *, source: str = "measured") -> bool:
-        """Deduplicate an experiment measurement. Returns True if newly recorded."""
-        if source not in ("measured", "simulated"):
-            raise ValueError("source must be 'measured' or 'simulated'")
-        key = sha256_bytes(json.dumps({"fingerprint": fingerprint, "source": source},
-                                      sort_keys=True, separators=(",", ":")).encode())
-        row = self._db.execute("SELECT 1 FROM experiment_cache WHERE key=?", (key,)).fetchone()
-        if row is not None:
-            self.stats.hits += 1
-            return False
-        payload = {"fingerprint": fingerprint, "record": record, "source": source, "at": time.time()}
-        with self._lock:
-            self._db.execute(
-                "INSERT INTO experiment_cache(key,record,created_at) VALUES(?,?,?)",
-                (key, json.dumps(payload), time.time()),
-            )
-        self.stats.stores += 1
-        return True
-
-    def get_experiment(self, fingerprint: dict, *, source: str = "measured") -> Optional[dict]:
-        key = sha256_bytes(json.dumps({"fingerprint": fingerprint, "source": source},
-                                      sort_keys=True, separators=(",", ":")).encode())
-        row = self._db.execute("SELECT record FROM experiment_cache WHERE key=?", (key,)).fetchone()
-        return json.loads(row[0]) if row else None
