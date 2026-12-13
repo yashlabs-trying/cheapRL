@@ -1,0 +1,39 @@
+{
+ "tag": "smoke_coder_A_v3_k4",
+ "split": "train",
+ "model": "coder05",
+ "adapter": null,
+ "backend": "local",
+ "k": 4,
+ "temperature": 0.8,
+ "max_new": 384,
+ "tasks": 8,
+ "pass@1": 0.03125,
+ "pass@2": 0.0625,
+ "pass@4": 0.125,
+ "solved_tasks": 1,
+ "invalid_rate": 0.21875,
+ "truncated_rate": 0.15625,
+ "mean_gen_tokens": 188.5,
+ "gen_tokens_per_success": 6032.0,
+ "wall_s_per_success": 660.5507647749982,
+ "wall_s_total": 660.5507647749982,
+ "cpu_s_total": 1949.046875,
+ "cost_usd_total": 0.0,
+ "peak_rss_mb_this_process": 2814,
+ "by_category": {
+  "A": "0.25/8"
+ },
+ "by_level": {
+  "1": "0.25/2",
+  "2": "0.00/5",
+  "3": "0.00/1"
+ },
+ "by_template": {
+  "A1_offbyone": "0.00/1",
+  "A2_exceptions": "0.25/1",
+  "A3_import_rename": "0.00/3",
+  "A4_transform": "0.00/2",
+  "A5_signature": "0.00/1"
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "tag": "v1s055_dev",
+ "samples": 30,
+ "failed": 28,
+ "primary": {
+  "F5": 10,
+  "F1": 9,
+  "F4": 5,
+  "F9": 3,
+  "F6": 1
+ },
+ "by_category": {
+  "A": {
+   "F1": 5
+  },
+  "B": {
+   "F9": 3
+  },
+  "C": {
+   "F4": 5
+  },
+  "D": {
+   "F5": 5
+  },
+  "E": {
+   "F5": 5
+  },
+  "F": {
+   "F1": 4,
+   "F6": 1
+  }
+ },
+ "examples": {
+  "F1": [
+   {
+    "id": "dev-A6_edge_cases-00",
+    "detail": "FAIL: python failed: Traceback (most recent call last):",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the bug in `records.py`, we need to ensure that the function `avg` correctly handles an empty list by returning 0.0. Here's the updated `records.py` file:\n\n```python\ndef clamp(x, lo, hi):\n    return max(lo, min(hi, x))\n\n\ndef avg(xs):\n    if not xs:\n        return 0.0\n    return sum(xs) / len(xs)\n\n\ndef is_even(n):\n    return n % 2 == 0\n\n$ cat test_records.py\nfrom records import avg\n\n\ndef run"
+   },
+   {
+    "id": "dev-A6_edge_cases-01",
+    "detail": "FAIL: head_word wrong on hidden case(s) [0, 1]",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the bug in `utils.py`, we need to ensure that the `head_word` function correctly splits the input string by whitespace and returns the first word. Here's the corrected version of `utils.py`:\n\n```python\ndef head_word(text):\n    # Split the text by whitespace and return the first element\n    return text.split()[0]\n```\n\nThis change ensures that the function correctly identifies the first white"
+   },
+   {
+    "id": "dev-A6_edge_cases-02",
+    "detail": "FAIL: slug wrong on hidden case(s) [0, 1]",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the bug in `helpers.py`, we need to ensure that the total is not zero before performing the division. Here's the corrected version of `normalize`:\n\n```python\ndef normalize(xs):\n    total = sum(xs)\n    if total == 0:\n        return [0.0] * len(xs)\n    return [x / total for x in xs]\n```\n\nThis change checks if the total is zero and returns a list of zeros if it is, otherwise it performs the di"
+   }
+  ],
+  "F9": [
+   {
+    "id": "dev-B6_revert-00",
+    "detail": "FAIL: history must be preserved with exactly one new commit on top",
+    "exec": "../agent.sh: line 1: tweak: command not found\n[exit code 127]\n",
+    "text_head": "FILE harbor_notes\n```\ntweak lyra defaults\n```\n\nFILE lyra\n```\nlyra defaults\n```\n\nFILE umbra\n```\nlyra defaults\n```\n\n```\ngit add harbor_notes lyra umbra\n```\n\n```\ngit commit -m \"tweak lyra defaults\"\n```\n\n```\ngit push origin main\n```\n\n```\ngit checkout main\n```\n\n```\ngit branch -d main\n```\n\n```\ngit checkout main\n```\n\n```\ngit branch -d main\n```\n\n```\ngit checkout main\n```\n\n```\ngit branch -d main\n```\n\n```\ng"
+   },
+   {
+    "id": "dev-B6_revert-03",
+    "detail": "FAIL: bad change still present",
+    "exec": "Already on 'main'\n[main 254a0e2] Revert \"add lumen notes\"\n Date: Sun Dec 13 12:41:04 2026 +0000\n 1 file changed, 1 deletion(-)\n delete mode 100644 lumen_notes.md\n[exit code 0]\n",
+    "text_head": "FILE path/to/file\n```\ngit checkout main\ngit revert d4cb5d0\n```\n\n```bash\ngit add cobalt.txt\ngit commit -m \"tweak cobalt defaults\"\n```\n\n```bash\ngit checkout main\ngit revert b57d069\n```\n\n```bash\ngit add cobalt.txt\ngit commit -m \"tweak cobalt defaults\"\n```\n\n```bash\ngit checkout main\ngit revert f56fb80\n```\n\n```bash\ngit add cobalt.txt\ngit commit -m \"tweak cobalt defaults\"\n```\n\n```bash\ngit checkout main\n"
+   },
+   {
+    "id": "dev-B6_revert-04",
+    "detail": "FAIL: history must be preserved with exactly one new commit on top",
+    "exec": "Already on 'main'\nOn branch main\nnothing to commit, working tree clean\n[exit code 1]\n",
+    "text_head": "FILE path/to/file\n```\ngit checkout main\ngit add gamma.txt\ngit commit -m \"tweak gamma defaults\"\n```\n\n```bash\ngit branch\n```\n\n```bash\ngit checkout main\ngit add gamma.txt\ngit commit -m \"tweak gamma defaults\"\n```\n\n```bash\ngit branch\n```\n\n```bash\ngit checkout main\ngit add gamma.txt\ngit commit -m \"tweak gamma defaults\"\n```\n\n```bash\ngit branch\n```\n\n```bash\ngit checkout main\ngit add gamma.txt\ngit commit -"
+   }
+  ],
+  "F4": [
+   {
+    "id": "dev-C6_fix_view-00",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "To fix the view `dept_summary`, we need to calculate the average salary for each department and round it to two decimal places. Here's the updated SQL command:\n\n```sql\nCREATE VIEW dept_summary AS SELECT dept, COUNT(*) AS headcount, SUM(salary) AS avg_salary\nFROM staff\nGROUP BY dept\nHAVING AVG(salary) >= 50000;\n```\n\nThis command groups the staff by department, calculates the average salary for each"
+   },
+   {
+    "id": "dev-C6_fix_view-01",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "To fix the view `dept_summary`, we need to calculate the average salary for each department and round it to two decimal places. Here's the updated SQL command:\n\n```sql\nCREATE VIEW dept_summary AS SELECT dept, COUNT(*) AS headcount, SUM(salary) AS avg_salary\nFROM staff\nGROUP BY dept\nHAVING AVG(salary) >= 50000;\n```\n\nThis command groups the staff by department, calculates the average salary for each"
+   },
+   {
+    "id": "dev-C6_fix_view-02",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "To fix the view `dept_summary`, we need to calculate the average salary for each department and round it to two decimal places. Here's the updated SQL command:\n\n```sql\nCREATE VIEW dept_summary AS SELECT dept, COUNT(*) AS headcount, SUM(salary) AS avg_salary\nFROM staff\nGROUP BY dept\nHAVING AVG(salary) >= 50000;\n```\n\nThis command groups the staff by department, calculates the average salary for each"
+   }
+  ],
+  "F5": [
+   {
+    "id": "dev-D6_yaml_fix-00",
+    "detail": "FAIL: python failed: ~~~^^",
+    "exec": "../agent.sh: line 5: host:: command not found\n../agent.sh: line 6: port:: command not found\n../agent.sh: line 7: user:: command not found\n../agent.sh: line 8: name:: command not found\n[exit code 127]\n",
+    "text_head": "```\napp:\n  name: stats\n  workers: 8\ndatabase:\n  host: localhost\n    port: 5462\n  user: hana\n  name: orders\n```"
+   },
+   {
+    "id": "dev-D6_yaml_fix-01",
+    "detail": "FAIL: python failed: ~~~^^",
+    "exec": "../agent.sh: line 5: host:: command not found\n../agent.sh: line 6: port:: command not found\n../agent.sh: line 7: user:: command not found\n../agent.sh: line 8: name:: command not found\n[exit code 127]\n",
+    "text_head": "```\napp:\n  name: logic\n  workers: 6\ndatabase:\n  host: localhost\n    port: 5486\n  user: pia\n  name: users\n```"
+   },
+   {
+    "id": "dev-D6_yaml_fix-02",
+    "detail": "FAIL: python failed: ~~~^^",
+    "exec": "../agent.sh: line 5: host:: command not found\n../agent.sh: line 6: port:: command not found\n../agent.sh: line 7: user:: command not found\n../agent.sh: line 8: name:: command not found\n[exit code 127]\n",
+    "text_head": "```\napp:\n  name: stats\n  workers: 3\ndatabase:\n  host: localhost\n    port: 5447\n  user: ivan\n  name: orders\n```"
+   }
+  ],
+  "F6": [
+   {
+    "id": "dev-F6_export_csv_commit-04",
+    "detail": "FAIL: missing file exports/top_scores.csv",
+    "exec": "../agent.sh: line 1: syntax error near unexpected token `('\n../agent.sh: line 1: `CREATE TABLE scores (id INTEGER PRIMARY KEY, name TEXT, score INTEGER);'\n[exit code 2]\n",
+    "text_head": "FILE app.db\n```\nCREATE TABLE scores (id INTEGER PRIMARY KEY, name TEXT, score INTEGER);\n```\n\n```bash\n# Export scores to exports/top_scores.csv\nsqlite3 app.db \"SELECT name, score FROM scores WHERE score >= 45 ORDER BY score DESC, name\"\n```\n\n```bash\n# Commit the CSV with the message \"export top scores\"\ngit add exports/top_scores.csv\ngit commit -m \"export top scores\"\n```\n\n```bash\n# Remove app.db\nrm a"
+   }
+  ]
+ }
+}

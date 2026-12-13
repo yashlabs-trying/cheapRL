@@ -1,0 +1,291 @@
+{
+ "tag": "base_coder_signal_k4",
+ "tasks": 30,
+ "G": 4,
+ "mean_p": 0.025,
+ "tasks_any_success": 3,
+ "tasks_all_success": 0,
+ "difficulty_window_tasks": 3,
+ "expected_useful_group_rate": 0.06796875,
+ "invalid_rate": 0.23333333333333334,
+ "truncation_rate": 0.2,
+ "by_category": {
+  "A": {
+   "n": 5,
+   "mean_p": 0.15,
+   "any": 3,
+   "useful": 0.408,
+   "invalid": 0.15
+  },
+  "B": {
+   "n": 5,
+   "mean_p": 0.0,
+   "any": 0,
+   "useful": 0.0,
+   "invalid": 0.35
+  },
+  "C": {
+   "n": 5,
+   "mean_p": 0.0,
+   "any": 0,
+   "useful": 0.0,
+   "invalid": 0.3
+  },
+  "D": {
+   "n": 5,
+   "mean_p": 0.0,
+   "any": 0,
+   "useful": 0.0,
+   "invalid": 0.2
+  },
+  "E": {
+   "n": 5,
+   "mean_p": 0.0,
+   "any": 0,
+   "useful": 0.0,
+   "invalid": 0.25
+  },
+  "F": {
+   "n": 5,
+   "mean_p": 0.0,
+   "any": 0,
+   "useful": 0.0,
+   "invalid": 0.15
+  }
+ },
+ "by_level": {
+  "1": {
+   "n": 10,
+   "mean_p": 0.025,
+   "any": 1,
+   "useful": 0.068,
+   "invalid": 0.275
+  },
+  "2": {
+   "n": 13,
+   "mean_p": 0.038,
+   "any": 2,
+   "useful": 0.105,
+   "invalid": 0.231
+  },
+  "3": {
+   "n": 7,
+   "mean_p": 0.0,
+   "any": 0,
+   "useful": 0.0,
+   "invalid": 0.179
+  }
+ }
+}
+{
+"A1_offbyone": {
+"n": 1,
+"mean_p": 0.25,
+"any": 1,
+"useful": 0.68,
+"invalid": 0.0
+},
+"A2_exceptions": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.25
+},
+"A3_import_rename": {
+"n": 1,
+"mean_p": 0.25,
+"any": 1,
+"useful": 0.68,
+"invalid": 0.0
+},
+"A4_transform": {
+"n": 1,
+"mean_p": 0.25,
+"any": 1,
+"useful": 0.68,
+"invalid": 0.0
+},
+"A5_signature": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.5
+},
+"B1_branch_at": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.25
+},
+"B2_partial_commit": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.5
+},
+"B3_move_commit": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.5
+},
+"B4_cherry_pick": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.25
+},
+"B5_merge_conflict": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.25
+},
+"C1_fix_query": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.25
+},
+"C2_update": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.25
+},
+"C3_unique": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.25
+},
+"C4_split_column": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.5
+},
+"C5_foreign_key": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.25
+},
+"D1_json_syntax": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.0
+},
+"D2_toml_setting": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.5
+},
+"D3_version_sync": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.25
+},
+"D4_move_logs": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.0
+},
+"D5_yaml_override": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.25
+},
+"E1_import_path": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.0
+},
+"E2_vendor_path": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.75
+},
+"E3_constraints": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.5
+},
+"E4_entry_script": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.0
+},
+"E5_circular_import": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.0
+},
+"F1_fix_commit": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.25
+},
+"F2_migration_commit": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.0
+},
+"F3_config_report": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.5
+},
+"F4_code_and_fixture": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.0
+},
+"F5_backport_tag": {
+"n": 1,
+"mean_p": 0.0,
+"any": 0,
+"useful": 0.0,
+"invalid": 0.0
+}
+}

@@ -1,0 +1,14 @@
+{
+ "split": "dev",
+ "tag": "v1s040_dev",
+ "model": "coder05",
+ "adapter": "results/phase6/train/v1/adapter_step040.pt",
+ "backend": "local",
+ "k": 1,
+ "temperature": 0.0,
+ "max_new": 384,
+ "limit": 0,
+ "ids": "",
+ "batch": 8,
+ "seed": 0
+}

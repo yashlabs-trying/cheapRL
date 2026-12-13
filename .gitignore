@@ -19,3 +19,4 @@ results/qualification/trace_*.json
 results/phase6/train/*/ckpt.pt
 results/phase6/train/*/ckpt.pt.tmp
 results/phase6/train/*/adapter_step*.pt
+!results/phase6/train/v1/adapter_step055.pt

@@ -1,0 +1,41 @@
+{
+ "tag": "v1s040_dev",
+ "split": "dev",
+ "model": "coder05",
+ "adapter": "results/phase6/train/v1/adapter_step040.pt",
+ "backend": "local",
+ "k": 1,
+ "temperature": 0.0,
+ "max_new": 384,
+ "tasks": 30,
+ "pass@1": 0.06666666666666667,
+ "solved_tasks": 2,
+ "invalid_rate": 0.16666666666666666,
+ "truncated_rate": 0.16666666666666666,
+ "mean_gen_tokens": 181.1,
+ "gen_tokens_per_success": 2716.5,
+ "wall_s_per_success": 265.80421659375014,
+ "wall_s_total": 531.6084331875003,
+ "cpu_s_total": 1998.6875,
+ "cost_usd_total": 0.0,
+ "peak_rss_mb_this_process": 2992,
+ "by_category": {
+  "A": "0.00/5",
+  "B": "2.00/5",
+  "C": "0.00/5",
+  "D": "0.00/5",
+  "E": "0.00/5",
+  "F": "0.00/5"
+ },
+ "by_level": {
+  "2": "2.00/30"
+ },
+ "by_template": {
+  "A6_edge_cases": "0.00/5",
+  "B6_revert": "2.00/5",
+  "C6_fix_view": "0.00/5",
+  "D6_yaml_fix": "0.00/5",
+  "E6_dotenv": "0.00/5",
+  "F6_export_csv_commit": "0.00/5"
+ }
+}

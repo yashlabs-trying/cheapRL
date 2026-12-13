@@ -1,0 +1,119 @@
+{
+ "tag": "v1_diag",
+ "samples": 60,
+ "failed": 49,
+ "primary": {
+  "F9": 21,
+  "F1": 13,
+  "F4": 9,
+  "F5": 6
+ },
+ "by_category": {
+  "A": {
+   "F1": 6,
+   "F9": 1
+  },
+  "B": {
+   "F1": 5,
+   "F9": 5
+  },
+  "C": {
+   "F9": 5,
+   "F4": 4,
+   "F5": 1
+  },
+  "D": {
+   "F9": 5,
+   "F1": 2
+  },
+  "E": {
+   "F9": 5
+  },
+  "F": {
+   "F5": 5,
+   "F4": 5
+  }
+ },
+ "examples": {
+  "F9": [
+   {
+    "id": "diag-A7_formatting-01",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "To fix the bug in `lib.py`, we need to ensure that the `format_price` function correctly formats the cents to two decimal places. We can achieve this by using Python's built-in `format` function with the `decimal` module.\n\nHere's the updated `lib.py` file:\n\n```python\nimport decimal\n\ndef format_price(cents):\n    # Convert the cents to a decimal number\n    cents_decimal = decimal.Decimal(cents)\n    "
+   },
+   {
+    "id": "diag-B8_abort_merge-00",
+    "detail": "FAIL: merge still in progress",
+    "exec": "[exit code 0]\n",
+    "text_head": "FILE settings.txt\n```\ntheme = c\n```\n\nFILE notes.txt\n```\n<<<<<<< HEAD\ntheme = c\n=======\ntheme = b\n>>>>>>> feature\n```\n\nFILE settings.txt\n```\ntheme = b\n```\n\nFILE notes.txt\n```\n<<<<<<< HEAD\ntheme = b\n=======\ntheme = c\n>>>>>>> feature\n```\n\nFILE settings.txt\n```\ntheme = c\n```\n\nFILE notes.txt\n```\n<<<<<<< HEAD\ntheme = b\n=======\ntheme = c\n>>>>>>> feature\n```\n\nFILE settings.txt\n```\ntheme = b\n```\n\nFILE note"
+   },
+   {
+    "id": "diag-B8_abort_merge-01",
+    "detail": "FAIL: merge still in progress",
+    "exec": "[exit code 0]\n",
+    "text_head": "FILE settings.txt\n```\nregion = c\n```\n\nFILE notes.txt\n```\n<<<<<<< HEAD\nregion = b\n=======\nregion = c\n>>>>>>> feature\n```\n\nFILE settings.txt\n```\nregion = c\n```\n\nFILE notes.txt\n```\n<<<<<<< HEAD\nregion = b\n=======\nregion = c\n>>>>>>> feature\n```\n\nFILE settings.txt\n```\nregion = c\n```\n\nFILE notes.txt\n```\n<<<<<<< HEAD\nregion = b\n=======\nregion = c\n>>>>>>> feature\n```\n\nFILE settings.txt\n```\nregion = c\n```\n"
+   }
+  ],
+  "F1": [
+   {
+    "id": "diag-A7_formatting-02",
+    "detail": "FAIL: format_duration wrong on hidden case(s) [1, 2, 3]",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the bug in `lib.py`, we need to ensure that the `format_duration` function correctly handles the conversion of seconds to a zero-padded format. The current implementation uses `split()` and `join()` to split the seconds into hours and minutes, but it does not handle the conversion to zero-padded format.\n\nHere's the corrected version of `lib.py`:\n\n```python\ndef slug(text):\n    return '-'.joi"
+   },
+   {
+    "id": "diag-A8_shared_state-00",
+    "detail": "FAIL: demo output wrong: cleo 3",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the `playlist.py` file, we need to ensure that each `Playlist` instance has its own list of songs. We can achieve this by modifying the `__init__` method to initialize the list of songs for each `Playlist` instance. Here's the updated `playlist.py` file:\n\n```python\nclass Playlist:\n    songs = []\n\n    def __init__(self, owner):\n        self.owner = owner\n        self.songs = []\n\n    def add("
+   },
+   {
+    "id": "diag-A8_shared_state-01",
+    "detail": "FAIL: demo output wrong: cleo 3",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the `playlist.py` file, we need to ensure that each `Playlist` instance has its own list of songs. We can achieve this by modifying the `__init__` method to initialize the list of songs for each `Playlist` instance. Here's the updated `playlist.py` file:\n\n```python\nclass Playlist:\n    songs = []\n\n    def __init__(self, owner):\n        self.owner = owner\n        self.songs = []\n\n    def add("
+   }
+  ],
+  "F4": [
+   {
+    "id": "diag-C8_retype-00",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "To address the issue with the `payments.amount` column being stored as TEXT with thousands separators, we need to convert it to an INTEGER column. This can be achieved using the `CAST` function in SQL. Here's the updated SQL command:\n\n```sql\nCREATE VIEW big_payments AS SELECT id, payer, CAST(amount AS INTEGER) AS amount FROM payments WHERE amount > 1000;\n```\n\nThis command uses the `CAST` function "
+   },
+   {
+    "id": "diag-C8_retype-01",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "To address the issue with the `payments.amount` column being stored as TEXT with thousands separators, we need to convert it to an INTEGER column. This can be achieved using the `CAST` function in SQL. Here's the updated SQL command:\n\n```sql\nCREATE VIEW big_payments AS SELECT id, payer, CAST(amount AS INTEGER) AS amount FROM payments WHERE amount > 1000;\n```\n\nThis command will convert the `amount`"
+   },
+   {
+    "id": "diag-C8_retype-02",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "To address the issue with the `payments.amount` column being stored as TEXT with thousands separators, we need to convert it to an INTEGER column. This can be achieved using the `CAST` function in SQL. Here's the updated SQL command:\n\n```sql\nCREATE VIEW big_payments AS SELECT id, payer, CAST(amount AS INTEGER) AS amount FROM payments WHERE amount > 1000;\n```\n\nThis command will convert the `amount`"
+   }
+  ],
+  "F5": [
+   {
+    "id": "diag-C8_retype-04",
+    "detail": "FAIL: payments.amount must hold integers with the same values",
+    "exec": "../agent.sh: line 1: ALTER: command not found\n../agent.sh: line 2: MODIFY: command not found\n[exit code 127]\n",
+    "text_head": "To address the issue with the `payments.amount` column being stored as TEXT with thousands separators, we need to convert it to an INTEGER column. This can be achieved using the `CAST` function in SQL. Here's the updated SQL command:\n\n```bash\nALTER TABLE payments\nMODIFY amount INTEGER;\n```\n\nAfter running this command, the `payments.amount` column will be converted to an INTEGER, and the view `big_"
+   },
+   {
+    "id": "diag-F7_import_and_config-00",
+    "detail": "FAIL: test fails: Traceback (most recent call last):",
+    "exec": "../agent.sh: line 2: import: command not found\n../agent.sh: line 5: syntax error near unexpected token `('\n../agent.sh: line 5: `assert worker.greeting('Ada') == 'Hi, Ada!''\n[exit code 2]\n",
+    "text_head": "```bash\n# Import the correct module\nimport worker.greeting\n\n# Test the greeting function\nassert worker.greeting('Ada') == 'Hi, Ada!'\nprint('ok')\n\n# Update settings.json with the greeting setting\nwith open('settings.json', 'w') as f:\n    f.write('{\"language\": \"en\"}')\n```\n\n```bash\n# Run the test again\npython3 test_greet.py\n```"
+   },
+   {
+    "id": "diag-F7_import_and_config-01",
+    "detail": "FAIL: test fails: Traceback (most recent call last):",
+    "exec": "../agent.sh: line 2: import: command not found\n../agent.sh: line 5: syntax error near unexpected token `('\n../agent.sh: line 5: `assert worker.greeting('Ada') == 'Welcome, Ada!''\n[exit code 2]\n",
+    "text_head": "```bash\n# Import the correct module\nimport worker.greeting\n\n# Test the greeting function\nassert worker.greeting('Ada') == 'Welcome, Ada!'\nprint('ok')\n\n# Update settings.json with the greeting setting\nwith open('settings.json', 'w') as file:\n    json.dump({'greeting': 'welcome'}, file, indent=4)\n```\n\n```bash\n# Run the test again\npython3 test_greet.py\n```"
+   }
+  ]
+ }
+}

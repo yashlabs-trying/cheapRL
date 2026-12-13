@@ -1,0 +1,14 @@
+{
+ "split": "train",
+ "tag": "smoke_coder_A_v3_k4",
+ "model": "coder05",
+ "adapter": null,
+ "backend": "local",
+ "k": 4,
+ "temperature": 0.8,
+ "max_new": 384,
+ "limit": 0,
+ "ids": "train-A3_import_rename-04,train-A5_signature-08,train-A3_import_rename-06,train-A1_offbyone-02,train-A2_exceptions-06,train-A4_transform-02,train-A4_transform-01,train-A3_import_rename-05",
+ "batch": 16,
+ "seed": 0
+}

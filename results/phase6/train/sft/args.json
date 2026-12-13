@@ -1,0 +1,14 @@
+{
+ "cmd": "train",
+ "tag": "sft",
+ "model": "coder05",
+ "epochs": 2,
+ "lr": 0.0001,
+ "batch": 4,
+ "rank": 8,
+ "warmup": 16,
+ "seed": 0,
+ "limit": 0,
+ "init_adapter": null,
+ "min_free_mb": 1200
+}

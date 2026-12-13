@@ -1,0 +1,22 @@
+{
+ "tag": "v1",
+ "steps": 60,
+ "model": "coder05",
+ "init_adapter": null,
+ "pool": "train",
+ "prompts_per_step": 4,
+ "G": 4,
+ "lr": 2e-05,
+ "max_new": 320,
+ "temperature": 1.0,
+ "rank": 8,
+ "dynamic": false,
+ "max_resample": 2,
+ "clip_high": null,
+ "kl_beta": 0.0,
+ "save_every": 1,
+ "snap_every": 20,
+ "seed": 0,
+ "min_free_mb": 1200,
+ "max_hours": 5.5
+}

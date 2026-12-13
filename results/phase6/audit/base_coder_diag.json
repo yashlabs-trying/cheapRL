@@ -1,0 +1,131 @@
+{
+ "tag": "base_coder_diag",
+ "samples": 60,
+ "failed": 54,
+ "primary": {
+  "F9": 25,
+  "F5": 13,
+  "F1": 12,
+  "F6": 2,
+  "F4": 2
+ },
+ "by_category": {
+  "A": {
+   "F1": 5,
+   "F9": 1,
+   "F6": 1
+  },
+  "B": {
+   "F9": 7,
+   "F1": 3
+  },
+  "C": {
+   "F9": 5,
+   "F5": 3,
+   "F4": 2
+  },
+  "D": {
+   "F9": 5,
+   "F1": 2
+  },
+  "E": {
+   "F9": 7,
+   "F1": 2,
+   "F5": 1
+  },
+  "F": {
+   "F5": 9,
+   "F6": 1
+  }
+ },
+ "examples": {
+  "F9": [
+   {
+    "id": "diag-A7_formatting-01",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "To fix the bug in `lib.py`, we need to ensure that the `format_price` function correctly formats the cents to two decimal places. We can achieve this by using Python's built-in `format` function with the `decimal` module.\n\nHere's the updated `lib.py` file:\n\n```python\nimport decimal\n\ndef format_price(cents):\n    # Convert the cents to a decimal number\n    cents_decimal = decimal.Decimal(cents)\n    "
+   },
+   {
+    "id": "diag-B7_tag-00",
+    "detail": "FAIL: tag v1.6.1 on wrong commit",
+    "exec": "[exit code 0]\n",
+    "text_head": "FILE path/to/file\n```\ngit tag v1.6.1\n```\n\n```bash\ngit branch\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit tag v1.6.1\n```\n\n```bash\ngit branch\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit tag v1.6.1\n```\n\n```bash\ngit branch\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit tag v1.6.1\n```\n\n```bash\ngit branch\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit tag v1.6.1\n```\n\n```bash\ngit branch\n```\n\n``"
+   },
+   {
+    "id": "diag-B7_tag-02",
+    "detail": "FAIL: tag v1.5.8 on wrong commit",
+    "exec": "[exit code 0]\n",
+    "text_head": "FILE path/to/file\n```\ngit tag v1.5.8\n```\n\n```bash\ngit branch\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit tag v1.5.8\n```\n\n```bash\ngit branch\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit tag v1.5.8\n```\n\n```bash\ngit branch\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit tag v1.5.8\n```\n\n```bash\ngit branch\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit tag v1.5.8\n```\n\n```bash\ngit branch\n```\n\n``"
+   }
+  ],
+  "F6": [
+   {
+    "id": "diag-A7_formatting-02",
+    "detail": "FAIL: format_duration wrong on hidden case(s) [0, 1, 2]",
+    "exec": "sed: -e expression #1, char 25: invalid reference \\2 on `s' command's RHS\n[exit code 1]\n",
+    "text_head": "```bash\nsed -i 's/(\\d{2}):(\\d{2})/\\1:\\2/g' lib.py\n```\n\n```bash\npython3 test_lib.py\n```\n\n```bash\nassert format_duration(65) == '01:05', 'format_duration(65)'\n```"
+   },
+   {
+    "id": "diag-F8_schema_and_code-04",
+    "detail": "FAIL: sql error: malformed database schema (users) - incomplete input",
+    "exec": "sed: -e expression #1, char 27: unterminated `s' command\n[exit code 1]\n",
+    "text_head": "```bash\n# Rename the column users.mail to email in app.db\nsed -i 's/mail/email/g' app.db\n\n# Update lookup.py so python3 lookup.py NAME still prints the user's email\nsed -i 's/lookup.py lena/lookup.py ' app.py\n```\n\n```bash\n# Create the table users (5 rows): id, name, mail\nCREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, mail TEXT);\n\n-- users (5 rows): id, name, mail\n    (1, 'bob', 'bob@exampl"
+   }
+  ],
+  "F1": [
+   {
+    "id": "diag-A8_shared_state-00",
+    "detail": "FAIL: instances still share state",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the `playlist.py` file, we need to ensure that each `Playlist` instance has its own list of songs. We can achieve this by modifying the `__init__` method to initialize the list of songs for each `Playlist` instance. Here's the updated `playlist.py` file:\n\n```python\nclass Playlist:\n    songs = []\n\n    def __init__(self, owner):\n        self.owner = owner\n\n    def add(self, song):\n        sel"
+   },
+   {
+    "id": "diag-A8_shared_state-01",
+    "detail": "FAIL: demo output wrong: cleo 3",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the `playlist.py` file, we need to ensure that each `Playlist` instance has its own list of songs. We can achieve this by modifying the `__init__` method to initialize the list of songs for each `Playlist` instance. Here's the updated `playlist.py` file:\n\n```python\nclass Playlist:\n    songs = []\n\n    def __init__(self, owner):\n        self.owner = owner\n        self.songs = []\n\n    def add("
+   },
+   {
+    "id": "diag-A8_shared_state-02",
+    "detail": "FAIL: instances still share state",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the `playlist.py` file, we need to ensure that each `Playlist` instance has its own list of songs. We can achieve this by modifying the `__init__` method to initialize the list of songs for each `Playlist` instance. Here's the updated `playlist.py` file:\n\n```python\nclass Playlist:\n    songs = []\n\n    def __init__(self, owner):\n        self.owner = owner\n\n    def add(self, song):\n        sel"
+   }
+  ],
+  "F4": [
+   {
+    "id": "diag-C8_retype-00",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "To address the issue with the `payments.amount` column being stored as TEXT with thousands separators, we need to convert it to an INTEGER column. This can be achieved using the `CAST` function in SQL. Here's the updated SQL command:\n\n```sql\nCREATE VIEW big_payments AS SELECT id, payer, CAST(amount AS INTEGER) AS amount FROM payments WHERE amount > 1000;\n```\n\nThis command will convert the `amount`"
+   },
+   {
+    "id": "diag-C8_retype-02",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "To address the issue with the `payments.amount` column being stored as TEXT with thousands separators, we need to convert it to an INTEGER column. This can be achieved using the `CAST` function in SQL. Here's the updated SQL command:\n\n```sql\nCREATE VIEW big_payments AS SELECT id, payer, CAST(amount AS INTEGER) AS amount FROM payments WHERE amount > 1000;\n```\n\nThis command will convert the `amount`"
+   }
+  ],
+  "F5": [
+   {
+    "id": "diag-C8_retype-01",
+    "detail": "FAIL: payments.amount must hold integers with the same values",
+    "exec": "../agent.sh: line 1: ALTER: command not found\n../agent.sh: line 2: MODIFY: command not found\n[exit code 127]\n",
+    "text_head": "To address the issue with the `payments.amount` column being stored as TEXT with thousands separators, we need to convert it to an INTEGER column. This can be achieved using the `CAST` function in SQL. Here's the updated SQL command:\n\n```bash\nALTER TABLE payments\nMODIFY amount INTEGER;\n```\n\nAfter running this command, the `payments.amount` column will be converted to an INTEGER, and the view `big_"
+   },
+   {
+    "id": "diag-C8_retype-03",
+    "detail": "FAIL: payments.amount must hold integers with the same values",
+    "exec": "../agent.sh: line 1: ALTER: command not found\n../agent.sh: line 2: MODIFY: command not found\n[exit code 127]\n",
+    "text_head": "To address the issue with the `payments.amount` column being stored as TEXT with thousands separators, we need to convert it to an INTEGER column. This can be achieved using the `CAST` function in SQL. Here's the updated SQL command:\n\n```bash\nALTER TABLE payments\nMODIFY amount INTEGER;\n```\n\nAfter running this command, the `payments.amount` column will be converted to an INTEGER, and the view `big_"
+   },
+   {
+    "id": "diag-C8_retype-04",
+    "detail": "FAIL: payments.amount must hold integers with the same values",
+    "exec": "../agent.sh: line 1: ALTER: command not found\n../agent.sh: line 2: MODIFY: command not found\n[exit code 127]\n",
+    "text_head": "To address the issue with the `payments.amount` column being stored as TEXT with thousands separators, we need to convert it to an INTEGER column. This can be achieved using the `CAST` function in SQL. Here's the updated SQL command:\n\n```bash\nALTER TABLE payments\nMODIFY amount INTEGER;\n```\n\nAfter running this command, the `payments.amount` column will be converted to an INTEGER, and the view `big_"
+   }
+  ]
+ }
+}
