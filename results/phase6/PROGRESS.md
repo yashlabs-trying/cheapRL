@@ -1,0 +1,27 @@
+# Phase 6 progress log
+
+Branch `phase6/specialized-intelligence` (from `5865432`). Primary model Qwen2.5-Coder-0.5B-Instruct @ `ea3f2471`.
+
+## Benchmark
+- Templates A–F (60 templates; 10 per category) in `scripts/phase6/tasks_*.py`; builder `bench.py`; harness `env.py`.
+- Admission: reference must pass; empty / fabricated_success / copy_prompt / destroy controls must fail.
+- Bugs found while building (all in the generator, fixed before freezing): JSON args embedded as Python literals
+  (A9), nested quoting in verifier messages (B2, D1/D3/D7), no-op updates admitting empty controls (C2 → `Reject`
+  redraw), bin/ working directory (E4), untracked `__pycache__` breaking clean-tree checks (F1/F10 → `status()`
+  ignores bytecode caches, verifier child Python uses `-B`). A host-side `compile()` of every verifier now runs at
+  generation time.
+- Full rebuild of all 450 tasks under the final harness: see `results/phase6/tasks/build.log`.
+
+## Harness v1 (frozen before any baseline number is reported)
+- First prompt (single ```bash block) gave 0/8 greedy: Coder-0.5B answered with `python3 test_x.py` only (it
+  treats the block as "how to run", not "what to change"). Harness v1 accepts whole-file blocks: a fenced block
+  whose preceding line names a file path is written as that file (aider "whole" convention); the first shell block
+  runs afterwards. Identical parser for every model (Qwen, DeepSeek). Smoke test (8 train tasks, k=4, T=0.8):
+  pass@4 0.125 — sparse but non-zero signal.
+- Smoke-test runs used train tasks only; no dev/diag/blind task was seen during harness design.
+
+## Frozen manifests (2026-12-13)
+- train d35ea3e2d481102df1d4a4f94651803e3cef5b03497ba0c58472de7d8252d6a2
+- dev 1a3050350df31e07d245adea505fb4d0b8ee567979ab7e12fa7cafca44bdfe5c
+- diag 6650480124b10b79b7832130004eede42b0f4a0d8c0eafdee50ca2a39d4ca2b2
+- **blind (SEALED)** 1a6fc26eaec33b11efe54399cc5532ffbb4df563f1aa5ff71406fd976911bd28

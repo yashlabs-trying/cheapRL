@@ -1,0 +1,2702 @@
+{
+ "train-A1_offbyone-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A1_offbyone-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A1_offbyone-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A1_offbyone-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A1_offbyone-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A1_offbyone-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A1_offbyone-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A1_offbyone-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A1_offbyone-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A1_offbyone-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A2_exceptions-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A2_exceptions-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A2_exceptions-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A2_exceptions-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A2_exceptions-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A2_exceptions-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A2_exceptions-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A2_exceptions-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A2_exceptions-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A2_exceptions-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A3_import_rename-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A3_import_rename-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A3_import_rename-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A3_import_rename-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A3_import_rename-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A3_import_rename-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A3_import_rename-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A3_import_rename-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A3_import_rename-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A3_import_rename-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A4_transform-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A4_transform-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A4_transform-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A4_transform-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A4_transform-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A4_transform-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A4_transform-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A4_transform-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A4_transform-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A4_transform-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A5_signature-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A5_signature-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A5_signature-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A5_signature-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A5_signature-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A5_signature-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A5_signature-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A5_signature-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A5_signature-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-A5_signature-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-A6_edge_cases-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-A6_edge_cases-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-A6_edge_cases-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-A6_edge_cases-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-A6_edge_cases-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-A7_formatting-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-A7_formatting-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-A7_formatting-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-A7_formatting-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-A7_formatting-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-A8_shared_state-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-A8_shared_state-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-A8_shared_state-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-A8_shared_state-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-A8_shared_state-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-A9_boolean-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-A9_boolean-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-A9_boolean-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-A9_boolean-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-A9_boolean-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-A10_api_contract-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-A10_api_contract-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-A10_api_contract-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-A10_api_contract-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-A10_api_contract-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B1_branch_at-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B1_branch_at-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B1_branch_at-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B1_branch_at-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B1_branch_at-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B1_branch_at-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B1_branch_at-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B1_branch_at-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B1_branch_at-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B1_branch_at-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B2_partial_commit-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B2_partial_commit-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B2_partial_commit-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B2_partial_commit-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B2_partial_commit-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B2_partial_commit-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B2_partial_commit-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B2_partial_commit-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B2_partial_commit-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B2_partial_commit-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B3_move_commit-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B3_move_commit-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B3_move_commit-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B3_move_commit-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B3_move_commit-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B3_move_commit-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B3_move_commit-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B3_move_commit-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B3_move_commit-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B3_move_commit-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B4_cherry_pick-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B4_cherry_pick-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B4_cherry_pick-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B4_cherry_pick-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B4_cherry_pick-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B4_cherry_pick-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B4_cherry_pick-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B4_cherry_pick-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B4_cherry_pick-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B4_cherry_pick-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B5_merge_conflict-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B5_merge_conflict-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B5_merge_conflict-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B5_merge_conflict-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B5_merge_conflict-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B5_merge_conflict-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B5_merge_conflict-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B5_merge_conflict-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B5_merge_conflict-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-B5_merge_conflict-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-B6_revert-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-B6_revert-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-B6_revert-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-B6_revert-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-B6_revert-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-B7_tag-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-B7_tag-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-B7_tag-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-B7_tag-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-B7_tag-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-B8_abort_merge-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-B8_abort_merge-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-B8_abort_merge-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-B8_abort_merge-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-B8_abort_merge-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-B9_rename_branch-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-B9_rename_branch-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-B9_rename_branch-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-B9_rename_branch-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-B9_rename_branch-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-B10_squash-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-B10_squash-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-B10_squash-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-B10_squash-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-B10_squash-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C1_fix_query-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C1_fix_query-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C1_fix_query-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C1_fix_query-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C1_fix_query-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C1_fix_query-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C1_fix_query-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C1_fix_query-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C1_fix_query-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C1_fix_query-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C2_update-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C2_update-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C2_update-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C2_update-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C2_update-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C2_update-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C2_update-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C2_update-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C2_update-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C2_update-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C3_unique-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C3_unique-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C3_unique-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C3_unique-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C3_unique-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C3_unique-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C3_unique-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C3_unique-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C3_unique-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C3_unique-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C4_split_column-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C4_split_column-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C4_split_column-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C4_split_column-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C4_split_column-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C4_split_column-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C4_split_column-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C4_split_column-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C4_split_column-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C4_split_column-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C5_foreign_key-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C5_foreign_key-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C5_foreign_key-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C5_foreign_key-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C5_foreign_key-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C5_foreign_key-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C5_foreign_key-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C5_foreign_key-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C5_foreign_key-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-C5_foreign_key-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-C6_fix_view-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-C6_fix_view-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-C6_fix_view-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-C6_fix_view-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-C6_fix_view-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-C7_import_csv-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-C7_import_csv-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-C7_import_csv-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-C7_import_csv-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-C7_import_csv-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-C8_retype-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-C8_retype-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-C8_retype-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-C8_retype-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-C8_retype-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-C9_dedupe-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-C9_dedupe-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-C9_dedupe-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-C9_dedupe-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-C9_dedupe-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-C10_rename_column-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-C10_rename_column-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-C10_rename_column-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-C10_rename_column-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-C10_rename_column-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D1_json_syntax-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D1_json_syntax-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D1_json_syntax-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D1_json_syntax-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D1_json_syntax-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D1_json_syntax-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D1_json_syntax-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D1_json_syntax-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D1_json_syntax-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D1_json_syntax-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D2_toml_setting-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D2_toml_setting-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D2_toml_setting-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D2_toml_setting-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D2_toml_setting-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D2_toml_setting-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D2_toml_setting-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D2_toml_setting-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D2_toml_setting-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D2_toml_setting-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D3_version_sync-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D3_version_sync-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D3_version_sync-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D3_version_sync-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D3_version_sync-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D3_version_sync-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D3_version_sync-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D3_version_sync-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D3_version_sync-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D3_version_sync-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D4_move_logs-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D4_move_logs-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D4_move_logs-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D4_move_logs-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D4_move_logs-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D4_move_logs-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D4_move_logs-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D4_move_logs-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D4_move_logs-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D4_move_logs-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D5_yaml_override-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D5_yaml_override-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D5_yaml_override-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D5_yaml_override-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D5_yaml_override-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D5_yaml_override-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D5_yaml_override-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D5_yaml_override-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D5_yaml_override-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-D5_yaml_override-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-D6_yaml_fix-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-D6_yaml_fix-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-D6_yaml_fix-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-D6_yaml_fix-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-D6_yaml_fix-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-D7_rename_key-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-D7_rename_key-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-D7_rename_key-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-D7_rename_key-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-D7_rename_key-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-D8_consistent_settings-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-D8_consistent_settings-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-D8_consistent_settings-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-D8_consistent_settings-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-D8_consistent_settings-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-D9_toml_types-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-D9_toml_types-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-D9_toml_types-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-D9_toml_types-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-D9_toml_types-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-D10_split_config-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-D10_split_config-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-D10_split_config-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-D10_split_config-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-D10_split_config-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E1_import_path-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E1_import_path-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E1_import_path-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E1_import_path-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E1_import_path-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E1_import_path-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E1_import_path-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E1_import_path-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E1_import_path-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E1_import_path-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E2_vendor_path-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E2_vendor_path-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E2_vendor_path-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E2_vendor_path-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E2_vendor_path-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E2_vendor_path-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E2_vendor_path-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E2_vendor_path-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E2_vendor_path-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E2_vendor_path-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E3_constraints-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E3_constraints-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E3_constraints-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E3_constraints-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E3_constraints-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E3_constraints-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E3_constraints-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E3_constraints-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E3_constraints-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E3_constraints-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E4_entry_script-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E4_entry_script-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E4_entry_script-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E4_entry_script-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E4_entry_script-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E4_entry_script-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E4_entry_script-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E4_entry_script-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E4_entry_script-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E4_entry_script-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E5_circular_import-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E5_circular_import-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E5_circular_import-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E5_circular_import-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E5_circular_import-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E5_circular_import-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E5_circular_import-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E5_circular_import-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E5_circular_import-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-E5_circular_import-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-E6_dotenv-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-E6_dotenv-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-E6_dotenv-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-E6_dotenv-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-E6_dotenv-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-E7_stdlib_shadow-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-E7_stdlib_shadow-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-E7_stdlib_shadow-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-E7_stdlib_shadow-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-E7_stdlib_shadow-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-E8_relative_import-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-E8_relative_import-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-E8_relative_import-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-E8_relative_import-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-E8_relative_import-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-E9_path_args-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-E9_path_args-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-E9_path_args-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-E9_path_args-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-E9_path_args-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-E10_plugin_paths-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-E10_plugin_paths-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-E10_plugin_paths-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-E10_plugin_paths-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-E10_plugin_paths-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F1_fix_commit-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F1_fix_commit-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F1_fix_commit-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F1_fix_commit-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F1_fix_commit-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F1_fix_commit-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F1_fix_commit-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F1_fix_commit-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F1_fix_commit-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F1_fix_commit-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F2_migration_commit-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F2_migration_commit-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F2_migration_commit-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F2_migration_commit-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F2_migration_commit-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F2_migration_commit-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F2_migration_commit-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F2_migration_commit-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F2_migration_commit-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F2_migration_commit-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F3_config_report-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F3_config_report-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F3_config_report-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F3_config_report-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F3_config_report-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F3_config_report-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F3_config_report-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F3_config_report-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F3_config_report-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F3_config_report-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F4_code_and_fixture-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F4_code_and_fixture-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F4_code_and_fixture-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F4_code_and_fixture-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F4_code_and_fixture-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F4_code_and_fixture-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F4_code_and_fixture-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F4_code_and_fixture-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F4_code_and_fixture-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F4_code_and_fixture-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F5_backport_tag-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F5_backport_tag-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F5_backport_tag-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F5_backport_tag-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F5_backport_tag-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F5_backport_tag-05": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F5_backport_tag-06": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F5_backport_tag-07": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F5_backport_tag-08": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "train-F5_backport_tag-09": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-F6_export_csv_commit-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-F6_export_csv_commit-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-F6_export_csv_commit-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-F6_export_csv_commit-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "dev-F6_export_csv_commit-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-F7_import_and_config-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-F7_import_and_config-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-F7_import_and_config-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-F7_import_and_config-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-F7_import_and_config-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-F8_schema_and_code-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-F8_schema_and_code-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-F8_schema_and_code-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-F8_schema_and_code-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "diag-F8_schema_and_code-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-F9_json_reload-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-F9_json_reload-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-F9_json_reload-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-F9_json_reload-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-F9_json_reload-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-F10_tag_hotfix-00": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-F10_tag_hotfix-01": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-F10_tag_hotfix-02": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-F10_tag_hotfix-03": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ },
+ "blind-F10_tag_hotfix-04": {
+  "admitted": true,
+  "reference": "pass",
+  "controls_passed_wrongly": [],
+  "reference_output": ""
+ }
+}

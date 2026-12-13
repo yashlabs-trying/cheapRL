@@ -1,0 +1,157 @@
+{
+ "sizes": {
+  "train": 300,
+  "dev": 30,
+  "diag": 60,
+  "blind": 60
+ },
+ "by_category": {
+  "train": {
+   "A": 50,
+   "B": 50,
+   "C": 50,
+   "D": 50,
+   "E": 50,
+   "F": 50
+  },
+  "dev": {
+   "A": 5,
+   "B": 5,
+   "C": 5,
+   "D": 5,
+   "E": 5,
+   "F": 5
+  },
+  "diag": {
+   "A": 10,
+   "B": 10,
+   "C": 10,
+   "D": 10,
+   "E": 10,
+   "F": 10
+  },
+  "blind": {
+   "A": 10,
+   "B": 10,
+   "C": 10,
+   "D": 10,
+   "E": 10,
+   "F": 10
+  }
+ },
+ "by_level": {
+  "train": {
+   "1": 100,
+   "2": 130,
+   "3": 70
+  },
+  "dev": {
+   "2": 30
+  },
+  "diag": {
+   "1": 25,
+   "2": 5,
+   "3": 30
+  },
+  "blind": {
+   "1": 25,
+   "2": 5,
+   "3": 30
+  }
+ },
+ "template_overlap": {
+  "dev&train": [],
+  "dev&diag": [],
+  "diag&train": [],
+  "blind&train": [],
+  "blind&dev": [],
+  "blind&diag": []
+ },
+ "exact_duplicates": 0,
+ "near_duplicates_vs_train": {
+  "dev": {
+   "max": 0.522,
+   "mean": 0.233,
+   "top3": [
+    [
+     0.522,
+     "dev-A6_edge_cases-03",
+     "train-A1_offbyone-01"
+    ],
+    [
+     0.468,
+     "dev-A6_edge_cases-04",
+     "train-A1_offbyone-06"
+    ],
+    [
+     0.464,
+     "dev-A6_edge_cases-00",
+     "train-A1_offbyone-02"
+    ]
+   ]
+  },
+  "diag": {
+   "max": 0.535,
+   "mean": 0.224,
+   "top3": [
+    [
+     0.535,
+     "diag-A7_formatting-00",
+     "train-A1_offbyone-07"
+    ],
+    [
+     0.531,
+     "diag-A7_formatting-01",
+     "train-A1_offbyone-06"
+    ],
+    [
+     0.528,
+     "diag-A7_formatting-04",
+     "train-A1_offbyone-04"
+    ]
+   ]
+  },
+  "blind": {
+   "max": 0.545,
+   "mean": 0.215,
+   "top3": [
+    [
+     0.545,
+     "blind-A9_boolean-02",
+     "train-A1_offbyone-07"
+    ],
+    [
+     0.534,
+     "blind-A9_boolean-04",
+     "train-A1_offbyone-06"
+    ],
+    [
+     0.53,
+     "blind-A9_boolean-03",
+     "train-A1_offbyone-01"
+    ]
+   ]
+  },
+  "train_same_template_reference": {
+   "mean": 0.77
+  }
+ },
+ "admission": {
+  "tasks": 450,
+  "admitted": 450,
+  "controls_passed_wrongly": 0
+ },
+ "regeneration_digest_mismatches": [],
+ "rebuild_sample": {
+  "n": 48,
+  "observation_mismatches": [],
+  "admitted_again": 48
+ },
+ "stored_state_reference_pass": 48.0,
+ "prompt_chars": {
+  "min": 288,
+  "median": 734,
+  "max": 2036
+ },
+ "truncated_observations": 0
+}

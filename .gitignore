@@ -15,3 +15,7 @@ results/phase5/vllm_lora/adapter_v*/
 state.pt
 state.pt.tmp
 results/qualification/trace_*.json
+# Phase 6: resumable training state and periodic snapshots (regenerable; selected adapters are kept explicitly)
+results/phase6/train/*/ckpt.pt
+results/phase6/train/*/ckpt.pt.tmp
+results/phase6/train/*/adapter_step*.pt

@@ -39,11 +39,11 @@ def one(job):
         argv = ["unshare", "-Urm", "sh", "-c", MOUNT, "sh", str(int(L["work_mb"]) << 20), str(int(L["inodes"])), w, *bwrap]
         t0 = time.time()
         try:
-            r = subprocess.run(argv, capture_output=True, timeout=t + 5)
+            r = subprocess.run(argv, input=job.get("stdin", "").encode(), capture_output=True, timeout=t + 5)
             rc, out, err = r.returncode, r.stdout, r.stderr
         except subprocess.TimeoutExpired as e:
             rc, out, err = 124, e.stdout or b"", (e.stderr or b"") + b"\n[sandbox wall timeout]"
-        return {"rc": rc, "stdout": out.decode("utf-8", "replace")[-8000:],
+        return {"rc": rc, "stdout": out.decode("utf-8", "replace")[-int(L.get("out_limit", 8000)):],
                 "stderr": err.decode("utf-8", "replace")[-4000:], "seconds": round(time.time() - t0, 3)}
     finally:
         shutil.rmtree(d, ignore_errors=True)

@@ -54,6 +54,7 @@ class SandboxLimits:
     nofile: int = 64
     work_mb: int = 64
     inodes: int = 4096
+    out_limit: int = 8000  # bytes of stdout returned (tail)
 
 
 class Sandbox:
@@ -96,9 +97,9 @@ class Sandbox:
             time.sleep(1.5 * (attempt + 1))
         raise SandboxInfraError(err)
 
-    def _job(self, files: dict[str, str], argv: list[str], timeout_s: int | None) -> dict:
+    def _job(self, files: dict[str, str], argv: list[str], timeout_s: int | None, stdin: str = "") -> dict:
         lim = self.limits if timeout_s is None else SandboxLimits(**{**asdict(self.limits), "timeout_s": timeout_s})
-        return {"files": files, "argv": argv, "limits": asdict(lim)}
+        return {"files": files, "argv": argv, "limits": asdict(lim), "stdin": stdin}
 
     def verify(self) -> None:
         if self._verified:
@@ -114,7 +115,8 @@ class Sandbox:
         """Run argv in a fresh sandbox seeded with `files`. Returns {rc, stdout, stderr, seconds}."""
         return self.run_many([(files, argv)], timeout_s=timeout_s)[0]
 
-    def run_many(self, jobs: list[tuple[dict[str, str], list[str]]], *, timeout_s: int | None = None) -> list[dict]:
-        """Independent jobs in ONE host round trip; each still gets its own fresh sandbox."""
+    def run_many(self, jobs: list[tuple], *, timeout_s: int | None = None) -> list[dict]:
+        """Independent jobs in ONE host round trip; each still gets its own fresh sandbox. A job is (files, argv) or
+        (files, argv, stdin): stdin never touches the sandbox filesystem (e.g. a verifier the program must not read)."""
         self.verify()
-        return self._batch([self._job(f, a, timeout_s) for f, a in jobs]) if jobs else []
+        return self._batch([self._job(j[0], j[1], timeout_s, *j[2:]) for j in jobs]) if jobs else []
