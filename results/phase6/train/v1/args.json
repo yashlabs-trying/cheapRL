@@ -1,6 +1,6 @@
 {
  "tag": "v1",
- "steps": 60,
+ "steps": 80,
  "model": "coder05",
  "init_adapter": null,
  "pool": "train",
@@ -18,5 +18,5 @@
  "snap_every": 20,
  "seed": 0,
  "min_free_mb": 1200,
- "max_hours": 5.5
+ "max_hours": 2.5
 }
