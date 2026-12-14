@@ -1,0 +1,49 @@
+{
+ "tag": "blind_base",
+ "split": "blind",
+ "model": "coder05",
+ "adapter": null,
+ "backend": "local",
+ "k": 1,
+ "temperature": 0.0,
+ "max_new": 384,
+ "tasks": 60,
+ "pass@1": 0.03333333333333333,
+ "solved_tasks": 2,
+ "invalid_rate": 0.016666666666666666,
+ "truncated_rate": 0.3333333333333333,
+ "mean_gen_tokens": 216.75,
+ "gen_tokens_per_success": 6502.5,
+ "wall_s_per_success": 868.3108845187501,
+ "wall_s_total": 1736.6217690375001,
+ "cpu_s_total": 5231.484375,
+ "cost_usd_total": 0.0,
+ "peak_rss_mb_this_process": 2829,
+ "by_category": {
+  "A": "2.00/10",
+  "B": "0.00/10",
+  "C": "0.00/10",
+  "D": "0.00/10",
+  "E": "0.00/10",
+  "F": "0.00/10"
+ },
+ "by_level": {
+  "1": "2.00/25",
+  "2": "0.00/5",
+  "3": "0.00/30"
+ },
+ "by_template": {
+  "A10_api_contract": "0.00/5",
+  "A9_boolean": "2.00/5",
+  "B10_squash": "0.00/5",
+  "B9_rename_branch": "0.00/5",
+  "C10_rename_column": "0.00/5",
+  "C9_dedupe": "0.00/5",
+  "D10_split_config": "0.00/5",
+  "D9_toml_types": "0.00/5",
+  "E10_plugin_paths": "0.00/5",
+  "E9_path_args": "0.00/5",
+  "F10_tag_hotfix": "0.00/5",
+  "F9_json_reload": "0.00/5"
+ }
+}

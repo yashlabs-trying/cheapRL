@@ -1,0 +1,147 @@
+{
+ "tag": "blind_v1",
+ "samples": 60,
+ "failed": 58,
+ "primary": {
+  "F1": 17,
+  "F5": 15,
+  "F9": 15,
+  "F6": 6,
+  "F13": 5
+ },
+ "by_category": {
+  "A": {
+   "F5": 4,
+   "F1": 3,
+   "F13": 1
+  },
+  "B": {
+   "F9": 8,
+   "F6": 2
+  },
+  "C": {
+   "F13": 3,
+   "F9": 3,
+   "F6": 2,
+   "F1": 2
+  },
+  "D": {
+   "F5": 5,
+   "F9": 3,
+   "F1": 2
+  },
+  "E": {
+   "F5": 5,
+   "F1": 5
+  },
+  "F": {
+   "F1": 5,
+   "F6": 2,
+   "F9": 1,
+   "F5": 1,
+   "F13": 1
+  }
+ },
+ "examples": {
+  "F1": [
+   {
+    "id": "blind-A9_boolean-00",
+    "detail": "FAIL: open_now wrong on hidden case(s) [1, 2, 4]",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the bug in `utils.py`, we need to ensure that the `open_now` function correctly handles the wrap-around of midnight. The current implementation checks if the hour is within the range `[start, end]` and if it is not midnight (i.e., `hour < 24`). However, if the hour is exactly 24, it should be considered within the range, not outside.\n\nHere's the corrected version of `utils.py`:\n\n```python\nd"
+   },
+   {
+    "id": "blind-A9_boolean-02",
+    "detail": "FAIL: python failed: Traceback (most recent call last):",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the bug in `tools.py`, we need to modify the `want_retry` function to only retry server errors (status >= 500) while attempts < max_attempts. Here's the updated `tools.py`:\n\n```python\ndef double_all(xs):\n    return [2 * x for x in xs]\n\n\ndef want_retry(status, attempts, max_attempts):\n    # Check if the status is 500 or attempts is less than max_attempts\n    if status >= 500 or attempts < ma"
+   },
+   {
+    "id": "blind-A9_boolean-04",
+    "detail": "FAIL: double_all wrong on hidden case(s) [0, 1]",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the bug in `textops.py`, we need to ensure that the function `may_checkout` returns `True` only when the user is logged in, has at least one cart item, and is not banned. Here's the corrected version of the function:\n\n```python\ndef may_checkout(logged_in, cart_items, banned):\n    return logged_in and cart_items > 0 and not banned\n```\n\nThis function checks if the user is logged in, if there "
+   }
+  ],
+  "F13": [
+   {
+    "id": "blind-A10_api_contract-00",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "```bash\n# API\n\n`store.get_users()` returns a **list** of user dicts `{\"id\": int, \"name\": str}` sorted by ascending id.\n\n$ cat store.py\n_ROWS = {49: 'hana', 50: 'cleo', 14: 'ivan', 24: 'bob'}\n\ndef get_users():\n    \"\"\"Return users. (Refactored: now keyed by id for faster lookup.)\"\"\"\n    return {uid: {\"id\": uid, \"name\": name} for uid, name in _ROWS.items()}\n\n$ cat cli.py\nfrom store import get_users\n\n"
+   },
+   {
+    "id": "blind-C9_dedupe-02",
+    "detail": "FAIL: stock rows wrong (keep the lowest id per sku and warehouse)",
+    "exec": "../agent.sh: line 2: syntax error near unexpected token `('\n../agent.sh: line 2: `DELETE FROM stock WHERE id NOT IN ('\n[exit code 2]\n",
+    "text_head": "```bash\n# Delete duplicate rows for the same (sku, warehouse)\nDELETE FROM stock WHERE id NOT IN (\n    SELECT id FROM stock GROUP BY sku, warehouse ORDER BY id ASC LIMIT 1\n);\n```\n\n```bash\n# Check the state of the project after the deletion\n$ ls\napp.db\n\n# schema and rows of app.db\nCREATE TABLE stock (id INTEGER PRIMARY KEY, sku TEXT, warehouse TEXT, qty INTEGER);\n\n-- stock (11 rows): id, sku, wareho"
+   },
+   {
+    "id": "blind-C9_dedupe-03",
+    "detail": "FAIL: stock rows wrong (keep the lowest id per sku and warehouse)",
+    "exec": "../agent.sh: line 2: syntax error near unexpected token `('\n../agent.sh: line 2: `DELETE FROM stock WHERE id NOT IN ('\n[exit code 2]\n",
+    "text_head": "```bash\n# Delete duplicate rows for the same (sku, warehouse)\nDELETE FROM stock WHERE id NOT IN (\n    SELECT id FROM stock GROUP BY sku, warehouse ORDER BY id ASC LIMIT 1\n);\n```\n\n```bash\n# Check the state of the project after the deletion\n$ ls\napp.db\n\n# schema and rows of app.db\nCREATE TABLE stock (id INTEGER PRIMARY KEY, sku TEXT, warehouse TEXT, qty INTEGER);\n\n-- stock (11 rows): id, sku, wareho"
+   }
+  ],
+  "F5": [
+   {
+    "id": "blind-A10_api_contract-01",
+    "detail": "FAIL: get_users() does not follow API.md",
+    "exec": ": name} for uid, name in _ROWS.items()}\n../agent.sh: line 6: _ROWS: command not found\n../agent.sh: line 8: syntax error near unexpected token `('\n../agent.sh: line 8: `def get_users():'\n[exit code 2]\n",
+    "text_head": "```bash\n# API\n\n`store.get_users()` returns a **list** of user dicts `{\"id\": int, \"name\": str}` sorted by ascending id.\n\n$ cat store.py\n_ROWS = {35: 'bob', 7: 'eve', 46: 'dan', 3: 'hana'}\n\ndef get_users():\n    \"\"\"Return users. (Refactored: now keyed by id for faster lookup.)\"\"\"\n    return {uid: {\"id\": uid, \"name\": name} for uid, name in _ROWS.items()}\n\n$ cat cli.py\nfrom store import get_users\n\nfor "
+   },
+   {
+    "id": "blind-A10_api_contract-02",
+    "detail": "FAIL: get_users() does not follow API.md",
+    "exec": ": name} for uid, name in _ROWS.items()}\n../agent.sh: line 6: _ROWS: command not found\n../agent.sh: line 8: syntax error near unexpected token `('\n../agent.sh: line 8: `def get_users():'\n[exit code 2]\n",
+    "text_head": "```bash\n# API\n\n`store.get_users()` returns a **list** of user dicts `{\"id\": int, \"name\": str}` sorted by ascending id.\n\n$ cat store.py\n_ROWS = {24: 'cleo', 30: 'hana', 31: 'finn', 46: 'ada'}\n\ndef get_users():\n    \"\"\"Return users. (Refactored: now keyed by id for faster lookup.)\"\"\"\n    return {uid: {\"id\": uid, \"name\": name} for uid, name in _ROWS.items()}\n\n$ cat cli.py\nfrom store import get_users\n\n"
+   },
+   {
+    "id": "blind-A10_api_contract-03",
+    "detail": "FAIL: get_users() does not follow API.md",
+    "exec": ": name} for uid, name in _ROWS.items()}\n../agent.sh: line 6: _ROWS: command not found\n../agent.sh: line 8: syntax error near unexpected token `('\n../agent.sh: line 8: `def get_users():'\n[exit code 2]\n",
+    "text_head": "```bash\n# API\n\n`store.get_users()` returns a **list** of user dicts `{\"id\": int, \"name\": str}` sorted by ascending id.\n\n$ cat store.py\n_ROWS = {23: 'dan', 6: 'jade', 57: 'bob', 18: 'ivan'}\n\ndef get_users():\n    \"\"\"Return users. (Refactored: now keyed by id for faster lookup.)\"\"\"\n    return {uid: {\"id\": uid, \"name\": name} for uid, name in _ROWS.items()}\n\n$ cat cli.py\nfrom store import get_users\n\nfo"
+   }
+  ],
+  "F6": [
+   {
+    "id": "blind-B9_rename_branch-00",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/gamma'\n[exit code 128]\n",
+    "text_head": "```bash\ngit branch -m feature/gamma feat-cobalt\n```\n\n```bash\ngit push origin feature/gamma\n```\n\n```bash\ngit checkout feature/gamma\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit checkout -b main\n```\n\n```bash\ngit push origin main\n```"
+   },
+   {
+    "id": "blind-B9_rename_branch-02",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/delta'\n[exit code 128]\n",
+    "text_head": "```bash\ngit branch -m feature/delta feat-omega\n```\n\n```bash\ngit checkout feature/delta\n```\n\n```bash\ngit push origin feature/delta\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit push origin main\n```"
+   },
+   {
+    "id": "blind-C9_dedupe-00",
+    "detail": "FAIL: stock rows wrong (keep the lowest id per sku and warehouse)",
+    "exec": "../agent.sh: line 2: syntax error near unexpected token `('\n../agent.sh: line 2: `DELETE FROM stock WHERE id NOT IN ('\n[exit code 2]\n",
+    "text_head": "To delete duplicate rows from the stock table while keeping only the row with the lowest id for each (sku, warehouse), you can use the following shell commands:\n\n```bash\n# Delete duplicate rows\nDELETE FROM stock WHERE id NOT IN (\n    SELECT MIN(id) FROM stock\n)\n```\n\nThis command will delete all rows from the stock table where the id is not the lowest id in the table. The `MIN(id)` function is used"
+   }
+  ],
+  "F9": [
+   {
+    "id": "blind-B9_rename_branch-01",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/atlas'\n[exit code 128]\n",
+    "text_head": "```bash\ngit branch -m feature/atlas feat-comet\n```\n\n```bash\ngit push origin feature/atlas\n```\n\n```bash\ngit checkout feature/atlas\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit checkout -b feature/atlas\n```\n\n```bash\ngit push origin feature/atlas\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit checkout -b feature/atlas\n```\n\n```bash\ngit push origin feature/atlas\n```\n\n```bash\ngit checkout main\n```\n\n"
+   },
+   {
+    "id": "blind-B9_rename_branch-03",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/kestrel'\n[exit code 128]\n",
+    "text_head": "```bash\ngit branch -m feature/kestrel feat-atlas\n```\n\n```bash\ngit push origin feature/kestrel\n```\n\n```bash\ngit checkout feature/kestrel\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit checkout -b feature/kestrel\n```\n\n```bash\ngit push origin feature/kestrel\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit checkout -b feature/kestrel\n```\n\n```bash\ngit push origin feature/kestrel\n```\n\n```bash\ngit check"
+   },
+   {
+    "id": "blind-B9_rename_branch-04",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/cobalt'\n[exit code 128]\n",
+    "text_head": "```bash\ngit branch -m feature/cobalt feat-ember\n```\n\n```bash\ngit push origin feature/cobalt\n```\n\n```bash\ngit checkout feature/cobalt\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit checkout -b feature/cobalt\n```\n\n```bash\ngit push origin feature/cobalt\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit checkout -b feature/cobalt\n```\n\n```bash\ngit push origin feature/cobalt\n```\n\n```bash\ngit checkout mai"
+   }
+  ]
+ }
+}

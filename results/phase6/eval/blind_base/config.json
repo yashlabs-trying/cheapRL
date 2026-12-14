@@ -1,0 +1,14 @@
+{
+ "split": "blind",
+ "tag": "blind_base",
+ "model": "coder05",
+ "adapter": null,
+ "backend": "local",
+ "k": 1,
+ "temperature": 0.0,
+ "max_new": 384,
+ "limit": 0,
+ "ids": "",
+ "batch": 8,
+ "seed": 0
+}

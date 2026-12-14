@@ -1,0 +1,14 @@
+{
+ "split": "blind",
+ "tag": "blind_v2ord",
+ "model": "coder05",
+ "adapter": "results/phase6/train/v2ord/adapter_step025.pt",
+ "backend": "local",
+ "k": 1,
+ "temperature": 0.0,
+ "max_new": 384,
+ "limit": 0,
+ "ids": "",
+ "batch": 8,
+ "seed": 0
+}

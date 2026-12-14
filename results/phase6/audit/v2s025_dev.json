@@ -1,0 +1,81 @@
+{
+ "tag": "v2s025_dev",
+ "samples": 30,
+ "failed": 28,
+ "primary": {
+  "F1": 18,
+  "F6": 9,
+  "F5": 1
+ },
+ "by_category": {
+  "A": {
+   "F1": 3
+  },
+  "B": {
+   "F6": 4,
+   "F5": 1
+  },
+  "C": {
+   "F1": 5
+  },
+  "D": {
+   "F1": 5
+  },
+  "E": {
+   "F1": 5
+  },
+  "F": {
+   "F6": 5
+  }
+ },
+ "examples": {
+  "F1": [
+   {
+    "id": "dev-A6_edge_cases-00",
+    "detail": "FAIL: is_even wrong on hidden case(s) [0, 1, 2]",
+    "exec": "[exit code 0]\n",
+    "text_head": "```bash\nmkdir -p \"$(dirname 'records.py')\"\ncat > 'records.py' <<'EOF_CONTENT'\ndef clamp(x, lo, hi):\n    return max(lo, min(hi, x))\n\n\ndef avg(xs):\n    if not xs:\n        return 0.0\n    return sum(xs) / len(xs)\nEOF_CONTENT\n```"
+   },
+   {
+    "id": "dev-A6_edge_cases-01",
+    "detail": "FAIL: head_word wrong on hidden case(s) [1]",
+    "exec": "[exit code 0]\n",
+    "text_head": "```bash\nmkdir -p \"$(dirname 'utils.py')\"\ncat > 'utils.py' <<'EOF_CONTENT'\ndef clamp(x, lo, hi):\n    return max(lo, min(hi, x))\n\n\ndef double_all(xs):\n    return [2 * x for x in xs]\n\n\ndef head_word(text):\n    return text.split()[0] if text else ''\nEOF_CONTENT\n```"
+   },
+   {
+    "id": "dev-A6_edge_cases-02",
+    "detail": "FAIL: normalize wrong on hidden case(s) [0, 1, 2]",
+    "exec": "[exit code 0]\n",
+    "text_head": "```bash\nmkdir -p \"$(dirname 'helpers.py')\"\ncat > 'helpers.py' <<'EOF_CONTENT'\ndef normalize(xs):\n    total = sum(xs)\n    return [x / total if total != 0 else [0.0] * len(xs)]\n\n\ndef slug(text):\n    return '-'.join(text.lower().split())\n\n\ndef is_even(n):\n    return n % 2 == 0\nEOF_CONTENT\n```"
+   }
+  ],
+  "F5": [
+   {
+    "id": "dev-B6_revert-00",
+    "detail": "FAIL: history must be preserved with exactly one new commit on top",
+    "exec": "nch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tharbor_notes.md\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n[exit code 1]\n",
+    "text_head": "```bash\ngit reset HEAD~1\ngit add harbor notes\ngit commit -q -m 'tweak lyra defaults'\n```"
+   }
+  ],
+  "F6": [
+   {
+    "id": "dev-B6_revert-01",
+    "detail": "FAIL: history must be preserved with exactly one new commit on top",
+    "exec": "ot a valid branch name\nhint: See 'git help check-ref-format'\nhint: Disable this message with \"git config set advice.refSyntax false\"\nOn branch main\nnothing to commit, working tree clean\n[exit code 1]\n",
+    "text_head": "```bash\ngit switch -c 'tweak iris defaults'\ngit commit -q -m 'tweak iris defaults'\n```"
+   },
+   {
+    "id": "dev-B6_revert-02",
+    "detail": "FAIL: history must be preserved with exactly one new commit on top",
+    "exec": "what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   orion.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n[exit code 1]\n",
+    "text_head": "```bash\ngit switch -c 'tweak-orion-defaults'\ncat > 'orion.txt' <<'EOF_CONTENT'\n# This is a default for orion\norion defaults\nEOF_CONTENT\ngit commit -q\n```"
+   },
+   {
+    "id": "dev-B6_revert-03",
+    "detail": "FAIL: history must be preserved with exactly one new commit on top",
+    "exec": "anch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tlumen_notes.md\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n[exit code 1]\n",
+    "text_head": "```bash\ngit reset HEAD~1\ngit add cobalt.txt\ngit commit -q -m 'tweak cobalt defaults'\n```"
+   }
+  ]
+ }
+}

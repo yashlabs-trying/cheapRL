@@ -1,0 +1,139 @@
+{
+ "tag": "blind_v1cont",
+ "samples": 60,
+ "failed": 58,
+ "primary": {
+  "F1": 16,
+  "F9": 16,
+  "F5": 14,
+  "F6": 10,
+  "F13": 2
+ },
+ "by_category": {
+  "A": {
+   "F5": 4,
+   "F1": 3,
+   "F13": 1
+  },
+  "B": {
+   "F9": 6,
+   "F6": 4
+  },
+  "C": {
+   "F6": 5,
+   "F9": 4,
+   "F1": 1
+  },
+  "D": {
+   "F5": 5,
+   "F9": 3,
+   "F1": 2
+  },
+  "E": {
+   "F5": 5,
+   "F1": 5
+  },
+  "F": {
+   "F1": 5,
+   "F9": 3,
+   "F6": 1,
+   "F13": 1
+  }
+ },
+ "examples": {
+  "F1": [
+   {
+    "id": "blind-A9_boolean-00",
+    "detail": "FAIL: open_now wrong on hidden case(s) [1, 2, 4]",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the bug in `utils.py`, we need to ensure that the `open_now` function correctly handles the wrap-around of midnight. The current implementation checks if the hour is within the range `[start, end]` and if it is not midnight (i.e., `hour < 24`). However, if the hour is exactly 24, it should be considered within the range, not outside.\n\nHere's the corrected version of `utils.py`:\n\n```python\nd"
+   },
+   {
+    "id": "blind-A9_boolean-02",
+    "detail": "FAIL: python failed: Traceback (most recent call last):",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the bug in `tools.py`, we need to modify the `want_retry` function to only retry server errors (status >= 500) while attempts < max_attempts. Here's the updated `tools.py`:\n\n```python\ndef double_all(xs):\n    return [2 * x for x in xs]\n\n\ndef want_retry(status, attempts, max_attempts):\n    # Check if the status is 500 or attempts is less than max_attempts\n    if status >= 500 or attempts < ma"
+   },
+   {
+    "id": "blind-A9_boolean-04",
+    "detail": "FAIL: double_all wrong on hidden case(s) [0, 1]",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the bug in `textops.py`, we need to ensure that the function `may_checkout` returns `True` only when the user is logged in, has at least one cart item, and is not banned. Here's the corrected version of the function:\n\n```python\ndef may_checkout(logged_in, cart_items, banned):\n    return logged_in and cart_items > 0 and not banned\n```\n\nThis function checks if the user is logged in, if there "
+   }
+  ],
+  "F13": [
+   {
+    "id": "blind-A10_api_contract-00",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "```bash\n# API\n\n`store.get_users()` returns a **list** of user dicts `{\"id\": int, \"name\": str}` sorted by ascending id.\n\n$ cat store.py\n_ROWS = {49: 'hana', 50: 'cleo', 14: 'ivan', 24: 'bob'}\n\ndef get_users():\n    \"\"\"Return users. (Refactored: now keyed by id for faster lookup.)\"\"\"\n    return {uid: {\"id\": uid, \"name\": name} for uid, name in _ROWS.items()}\n\n$ cat cli.py\nfrom store import get_users\n\n"
+   },
+   {
+    "id": "blind-F9_json_reload-03",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "```bash\n$ find . -type f | sort\n./app.db\n./inventory.json\n./load.py\n$ cat inventory.json\n[\n  {\n    \"sku\": \"S100\",\n    \"name\": \"comet\",\n    \"qty\": 27\n  },\n  {\n    \"sku\": \"S101\",\n    \"name\": \"gamma\",\n    \"qty\": 34\n  },\n  {\n    \"sku\": \"S102\",\n    \"name\": \"raven\",\n    \"qty\": 5\n  },\n  {\n    \"sku\": \"S103\",\n    \"name\": \"vega\",\n    \"qty\": 8\n  },\n  {\n    \"sku\": \"S104\",\n    \"name\": \"omega\",\n    \"qty\": 38\n  "
+   }
+  ],
+  "F5": [
+   {
+    "id": "blind-A10_api_contract-01",
+    "detail": "FAIL: get_users() does not follow API.md",
+    "exec": ": name} for uid, name in _ROWS.items()}\n../agent.sh: line 6: _ROWS: command not found\n../agent.sh: line 8: syntax error near unexpected token `('\n../agent.sh: line 8: `def get_users():'\n[exit code 2]\n",
+    "text_head": "```bash\n# API\n\n`store.get_users()` returns a **list** of user dicts `{\"id\": int, \"name\": str}` sorted by ascending id.\n\n$ cat store.py\n_ROWS = {35: 'bob', 7: 'eve', 46: 'dan', 3: 'hana'}\n\ndef get_users():\n    \"\"\"Return users. (Refactored: now keyed by id for faster lookup.)\"\"\"\n    return {uid: {\"id\": uid, \"name\": name} for uid, name in _ROWS.items()}\n\n$ cat cli.py\nfrom store import get_users\n\nfor "
+   },
+   {
+    "id": "blind-A10_api_contract-02",
+    "detail": "FAIL: get_users() does not follow API.md",
+    "exec": ": name} for uid, name in _ROWS.items()}\n../agent.sh: line 6: _ROWS: command not found\n../agent.sh: line 8: syntax error near unexpected token `('\n../agent.sh: line 8: `def get_users():'\n[exit code 2]\n",
+    "text_head": "```bash\n# API\n\n`store.get_users()` returns a **list** of user dicts `{\"id\": int, \"name\": str}` sorted by ascending id.\n\n$ cat store.py\n_ROWS = {24: 'cleo', 30: 'hana', 31: 'finn', 46: 'ada'}\n\ndef get_users():\n    \"\"\"Return users. (Refactored: now keyed by id for faster lookup.)\"\"\"\n    return {uid: {\"id\": uid, \"name\": name} for uid, name in _ROWS.items()}\n\n$ cat cli.py\nfrom store import get_users\n\n"
+   },
+   {
+    "id": "blind-A10_api_contract-03",
+    "detail": "FAIL: get_users() does not follow API.md",
+    "exec": ": name} for uid, name in _ROWS.items()}\n../agent.sh: line 6: _ROWS: command not found\n../agent.sh: line 8: syntax error near unexpected token `('\n../agent.sh: line 8: `def get_users():'\n[exit code 2]\n",
+    "text_head": "```bash\n# API\n\n`store.get_users()` returns a **list** of user dicts `{\"id\": int, \"name\": str}` sorted by ascending id.\n\n$ cat store.py\n_ROWS = {23: 'dan', 6: 'jade', 57: 'bob', 18: 'ivan'}\n\ndef get_users():\n    \"\"\"Return users. (Refactored: now keyed by id for faster lookup.)\"\"\"\n    return {uid: {\"id\": uid, \"name\": name} for uid, name in _ROWS.items()}\n\n$ cat cli.py\nfrom store import get_users\n\nfo"
+   }
+  ],
+  "F6": [
+   {
+    "id": "blind-B9_rename_branch-00",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/gamma'\n[exit code 128]\n",
+    "text_head": "To rename the branch `feat-cobalt` to `feature/gamma`, you can use the following commands:\n\n```bash\ngit branch -m feature/gamma feat-cobalt\n```\n\nThis command will rename the branch to `feature/gamma` while keeping its commits intact."
+   },
+   {
+    "id": "blind-B9_rename_branch-02",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/delta'\n[exit code 128]\n",
+    "text_head": "```bash\ngit branch -m feature/delta feat-omega\n```\n\n```bash\ngit checkout feature/delta\n```\n\n```bash\ngit push origin feature/delta\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit push origin main\n```"
+   },
+   {
+    "id": "blind-B9_rename_branch-03",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/kestrel'\n[exit code 128]\n",
+    "text_head": "To rename the branch `feat-atlas` to `feature/kestrel`, you can use the following commands:\n\n```bash\ngit branch -m feature/kestrel feat-atlas\n```\n\nThis command will rename the branch to `feature/kestrel` and update the branch reference in the `.git/config` file to reflect the new name."
+   }
+  ],
+  "F9": [
+   {
+    "id": "blind-B9_rename_branch-01",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/atlas'\n[exit code 128]\n",
+    "text_head": "```bash\ngit branch -m feature/atlas feat-comet\n```\n\n```bash\ngit push origin feature/atlas\n```\n\n```bash\ngit checkout feature/atlas\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit checkout -b feature/atlas\n```\n\n```bash\ngit push origin feature/atlas\n```\n\n```bash\ngit checkout main\n```\n\n```bash\ngit checkout -b feature/atlas\n```\n\n```bash\ngit push origin feature/atlas\n```\n\n```bash\ngit checkout main\n```\n\n"
+   },
+   {
+    "id": "blind-B10_squash-00",
+    "detail": "FAIL: feature must be one commit on top of main",
+    "exec": "xec` that fails\n    --[no-]reapply-cherry-picks\n                          apply all changes, even those already present upstream\n\nOn branch feature\nnothing to commit, working tree clean\n[exit code 1]\n",
+    "text_head": "```bash\n# Squash all commits on branch feature into a single commit with the message \"add beta module\"\ngit checkout feature\ngit rebase --onto main --continue\ngit commit -m \"add beta module\"\n```\n\n```bash\n# Move files from feature to main\ngit checkout main\ngit mv feature/* .\ngit rm -rf feature\n```\n\n```bash\n# Run checks\ngit add .\ngit commit -m \"add checks\"\n```\n\n```bash\n# Move files from main to featu"
+   },
+   {
+    "id": "blind-B10_squash-01",
+    "detail": "FAIL: feature must be one commit on top of main",
+    "exec": "On branch feature\nnothing to commit, working tree clean\n[exit code 1]\n",
+    "text_head": "```bash\n# Add all commits on feature branch to the staging area\ngit add .\n\n# Commit the changes with the message \"add kestrel module\"\ngit commit -m \"add kestrel module\"\n```\n\n```bash\n# Push the changes to the remote repository\ngit push origin feature\n```\n\n```bash\n# Remove the staging area\ngit reset --hard\n```\n\n```bash\n# Remove the temporary files\nrm -rf temp\n```\n\n```bash\n# Remove the temporary dire"
+   }
+  ]
+ }
+}

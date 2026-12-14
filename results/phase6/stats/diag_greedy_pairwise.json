@@ -1,0 +1,35 @@
+[
+ {
+  "a": "base_coder_diag",
+  "b": "v1_diag",
+  "n": 60,
+  "pass_a": 6,
+  "pass_b": 11,
+  "rate_a": 0.1,
+  "rate_b": 0.18333333333333332,
+  "wilson_a": [
+   0.04664219945723587,
+   0.20149694492511044
+  ],
+  "wilson_b": [
+   0.1055768903713613,
+   0.29919993226466285
+  ],
+  "only_a": 0,
+  "only_b": 5,
+  "mcnemar_p": 0.0625,
+  "diff_b_minus_a": 0.08333333333333333,
+  "bootstrap95": [
+   0.03333333333333333,
+   0.13333333333333333
+  ],
+  "template_cluster_bootstrap95": [
+   0.0,
+   0.25
+  ],
+  "wins_by_template": [
+   "E7_stdlib_shadow"
+  ],
+  "losses_by_template": []
+ }
+]

@@ -1,0 +1,72 @@
+{
+ "tag": "blind_v2ord",
+ "samples": 60,
+ "failed": 49,
+ "primary": {
+  "F1": 35,
+  "F6": 14
+ },
+ "by_category": {
+  "A": {
+   "F1": 6
+  },
+  "B": {
+   "F6": 10
+  },
+  "C": {
+   "F1": 5
+  },
+  "D": {
+   "F1": 10
+  },
+  "E": {
+   "F1": 10
+  },
+  "F": {
+   "F6": 4,
+   "F1": 4
+  }
+ },
+ "examples": {
+  "F1": [
+   {
+    "id": "blind-A9_boolean-00",
+    "detail": "FAIL: open_now wrong on hidden case(s) [1, 2, 4]",
+    "exec": "[exit code 0]\n",
+    "text_head": "```bash\nmkdir -p \"$(dirname 'utils.py')\"\ncat > 'utils.py' <<'EOF_CONTENT'\ndef is_even(n):\n    return n % 2 == 0\n\n\ndef open_now(hour, start, end):\n    if hour < start or hour > end:\n        return False\n    return True\nEOF_CONTENT\n```"
+   },
+   {
+    "id": "blind-A10_api_contract-00",
+    "detail": "FAIL: get_users() does not follow API.md",
+    "exec": "[exit code 0]\n",
+    "text_head": "```bash\nmkdir -p \"$(dirname 'store.py')\"\ncat > 'store.py' <<'EOF_CONTENT'\n_ROWS = {49: 'hana', 50: 'cleo', 14: 'ivan', 24: 'bob'}\ndef get_users():\n    \"\"\"Return users. (Refactored: now keyed by id for faster lookup.)\"\"\"\n    return {uid: {\"id\": uid, \"name\": name} for uid, name in _ROWS.items()}\nEOF_CONTENT\n```"
+   },
+   {
+    "id": "blind-A10_api_contract-01",
+    "detail": "FAIL: get_users() does not follow API.md",
+    "exec": "[exit code 0]\n",
+    "text_head": "```bash\nmkdir -p \"$(dirname 'store.py')\"\ncat > 'store.py' <<'EOF_CONTENT'\n_ROWS = {35: 'bob', 7: 'eve', 46: 'dan', 3: 'hana'}\ndef get_users():\n    \"\"\"Return users. (Refactored: now keyed by id for faster lookup.)\"\"\"\n    return {uid: {\"id\": uid, \"name\": name} for uid, name in _ROWS.items()}\nEOF_CONTENT\n```"
+   }
+  ],
+  "F6": [
+   {
+    "id": "blind-B9_rename_branch-00",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/gamma'\n[exit code 128]\n",
+    "text_head": "```bash\ngit branch -m feature/gamma feat-cobalt\n```"
+   },
+   {
+    "id": "blind-B9_rename_branch-01",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/atlas'\n[exit code 128]\n",
+    "text_head": "```bash\ngit branch -m feature/atlas feat-comet\n```"
+   },
+   {
+    "id": "blind-B9_rename_branch-02",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/delta'\n[exit code 128]\n",
+    "text_head": "```bash\ngit branch -m feature/delta feat-omega\n```"
+   }
+  ]
+ }
+}

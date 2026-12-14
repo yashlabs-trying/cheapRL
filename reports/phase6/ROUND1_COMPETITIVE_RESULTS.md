@@ -47,6 +47,7 @@
 | Solved only by base (losses) | **0** |
 | Exact McNemar p | 0.0625 |
 | Category-stratified paired bootstrap, Δ pass@1 (10k) | +0.083, 95% CI [+0.033, +0.133] |
+| Template-cluster bootstrap, Δ (resampling whole templates; added in Round 2 analysis) | +0.083, 95% CI [0.000, +0.250] |
 | Greedy outputs identical to base | 35/60 |
 
 ## What the measurement shows
@@ -56,7 +57,11 @@
 - Base wrote a new `my_string_helpers.py` containing only `import string` and left the shadowing file in place. V1 emitted `mv string.py my_string_helpers.py` and a `sed` on the import, which the verifier accepts.
 - The template never appeared in training. The nearest train behaviours are the `mv`-based D4_move_logs and the rename tasks A3_import_rename and E5_circular_import. This is a transfer of an action pattern to an unseen template, not memorisation.
 
-**2. The bootstrap CI excludes zero, but the evidence is weak.** The 5 wins are clustered in one template rather than being 5 independent tasks, so McNemar (p = 0.0625) is the more honest test. That is **not significant at 0.05**, and the effective sample is closer to 1 template than to 5 tasks.
+**2. The task-level bootstrap CI excludes zero, but the evidence is weak.**
+- The 5 wins are clustered in one template rather than being 5 independent tasks.
+- When whole templates are resampled, the 95% CI is [0.000, +0.250], which touches zero.
+- McNemar gives p = 0.0625, which is **not significant at 0.05**.
+- The effective sample is closer to 1 template than to 5 tasks.
 
 **3. Dev did not move.** On dev (6 other unseen templates) V1 = base = 2/30, on the same two tasks. Taking dev and diag together, Round 1 RL produced **a small, template-specific improvement**, not broad learning.
 
