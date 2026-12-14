@@ -28,7 +28,7 @@
 | Overall verified success (/60) | 2 (3.3%) | 2 (3.3%) | 10 (16.7%) | BLOCKED |
 | Advanced task success (L3, /30) | 0 | 0 | 0 | BLOCKED |
 | Pass@1 (greedy) | 0.033 | 0.033 | 0.167 | BLOCKED |
-| Pass@4 (T = 1.0, unbiased, n = 4) | *(pending)* | UNTESTED (not sampled) | *(pending)* | BLOCKED |
+| Pass@4 (T = 1.0, unbiased, n = 4) | 0.033 | UNTESTED (not sampled) | **0.300** | BLOCKED |
 | Recovery success | UNTESTED (Track A is one-shot; Track B not run) | UNTESTED | UNTESTED | BLOCKED |
 | Invalid tool calls (no executable action) | 1.7% | 1.7% | 0.0% | BLOCKED |
 | Tokens per success | 6,502 | 7,434 | 467 | BLOCKED |
@@ -49,7 +49,7 @@
 | A / B / C / D / E / F (/10 each) | 4 / 0 / **10** / 0 / 0 / 3 | 4 / 0 / 5 / 0 / 0 / 2 | 2 / 0 / 0 / 0 / 0 / 0 |
 | Overall (/60) | **17 (28.3%)** | 11 (18.3%) | 2 (3.3%) |
 | L3 (/30) | **5** | 0 | 0 |
-| Pass@4 | *(pending)* | UNTESTED | UNTESTED |
+| Pass@4 | 0.233 | UNTESTED | UNTESTED |
 | Invalid tool calls | 0.0% | 0.0% | 3.3% |
 | Tokens per success | 249 | 413 | 6,974 |
 | Time per success | 43 s | 73 s | 814 s |
@@ -58,6 +58,7 @@
 
 ## How to read this
 
+0. **Pass@4 vs base:** V2 0.300 (16 wins, 0 losses), SFT 0.233 (12 wins, 0 losses). Both survive Holm correction. V2 and SFT do not differ significantly at pass@4 (p = 0.29). Base's pass@4 equals its greedy result (same 2 tasks).
 1. **The best measured system is the SFT-only control, not V2.** V2 is reported as the pre-registered Round 2 model. It was **not** swapped for the better control after blind results were seen.
 2. **V2 vs base:** +8 tasks, 0 losses, exact McNemar p = 0.0078. This does not survive Holm correction over 15 comparisons (0.070), and the template-cluster interval is [0.00, +0.32]. The whole gain comes from the SFT stage.
 3. **Against the spec's success targets:**

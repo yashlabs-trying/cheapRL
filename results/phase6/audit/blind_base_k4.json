@@ -1,0 +1,206 @@
+{
+ "tag": "blind_base_k4",
+ "samples": 240,
+ "failed": 236,
+ "primary": {
+  "F5": 71,
+  "F4": 50,
+  "F1": 48,
+  "F6": 32,
+  "F13": 18,
+  "F9": 14,
+  "F8": 3
+ },
+ "by_category": {
+  "A": {
+   "F5": 10,
+   "F1": 7,
+   "F4": 7,
+   "F6": 7,
+   "F13": 4,
+   "F8": 1
+  },
+  "B": {
+   "F1": 13,
+   "F4": 11,
+   "F6": 6,
+   "F5": 6,
+   "F9": 4
+  },
+  "C": {
+   "F5": 15,
+   "F4": 8,
+   "F1": 6,
+   "F6": 4,
+   "F9": 4,
+   "F13": 3
+  },
+  "D": {
+   "F5": 18,
+   "F4": 6,
+   "F1": 6,
+   "F6": 5,
+   "F9": 4,
+   "F13": 1
+  },
+  "E": {
+   "F5": 13,
+   "F4": 9,
+   "F1": 7,
+   "F6": 6,
+   "F13": 4,
+   "F8": 1
+  },
+  "F": {
+   "F5": 9,
+   "F1": 9,
+   "F4": 9,
+   "F13": 6,
+   "F6": 4,
+   "F9": 2,
+   "F8": 1
+  }
+ },
+ "examples": {
+  "F1": [
+   {
+    "id": "blind-A9_boolean-00",
+    "detail": "FAIL: open_now wrong on hidden case(s) [0, 1, 2]",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the bug in `utils.py` without changing the test file, you need to adjust the `open_now` function to handle wrap-around. Since datetime is generally expected to be of a different timezone than the script is executed, you should use `datetime.now()` instead of converting `hour` and `end` to `local time`.\n\nHere's the corrected version of `utils.py`:\n\n`utils.py`\n```python\nimport datetime\n\ndef o"
+   },
+   {
+    "id": "blind-A9_boolean-00",
+    "detail": "FAIL: open_now wrong on hidden case(s) [2, 4]",
+    "exec": "[exit code 0]\n",
+    "text_head": "AAA\n\nCOPY fileutils.py from /work/ws/20230831.git fileutils.py\nCOPY test_utils.py from /work/ws/20230831.git test_utils.py\nCOPY python3 command.py from /work/ws/20230831.git python3\nCOPY requirements.txt from /work/ws/20230831.git requirements.txt\nCOPY .gitignore from /work/ws/20230831.git .gitignore\nCOPY .bashrc from /work/ws/20230831.git .bashrc\nCOPY run.py from /work/ws/20230831.git run.py\nCOPY"
+   },
+   {
+    "id": "blind-A9_boolean-01",
+    "detail": "FAIL: double_all wrong on hidden case(s) [0, 1]",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the issue with the `weekend_day` function in `kit.py`, we need to modify the condition inside the `assert` statement to specifically check for 'sat' and 'sun'. Here's the corrected version of the code:\n\n```python\ndef weekend_day(day):\n    return day in ('sat', 'sun')\n```\n\nAfter making this change, the `python3 test_kit.py` will pass without raising the assertion error."
+   }
+  ],
+  "F13": [
+   {
+    "id": "blind-A9_boolean-00",
+    "detail": "FAIL: open_now wrong on hidden case(s) [2, 4]",
+    "exec": "slug(text):\n    return '-'.join(text.lower().split())\n../agent.sh: line 4: syntax error near unexpected token `('\n../agent.sh: line 4: `        hour = int(input(\"Enter hour (0-23): \"))'\n[exit code 2]\n",
+    "text_head": "```python\nFILE path/to/file\nutils.py\n\n<the complete new content of that file>\n```\n\n\n```bash\ncat utils.py\nif __name__ == '__main__':\n    while True:\n        hour = int(input(\"Enter hour (0-23): \"))\n        start = int(input(\"Enter start time (HH:MM): \"))\n        end = int(input(\"Enter end time (HH:MM): \"))\n\n        if open_now(hour, start, end):\n            print(\"Hour is valid.\")\n        else:\n   "
+   },
+   {
+    "id": "blind-A9_boolean-04",
+    "detail": "FAIL: no json result: :",
+    "exec": "[exit code 0]\n",
+    "text_head": "To fix the bug in `textops.py`, we need to ensure that the function `may_checkout` correctly checks whether the user is logged in, has at least one cart item, and is not banned. We can address these issues by adding input validation and possibly checking the user's privileges iteratively.\n\nHere's a step-by-step solution:\n\n1. Modify the `may_checkout` function to handle the requirements more effect"
+   },
+   {
+    "id": "blind-A10_api_contract-00",
+    "detail": "FAIL: get_users() does not follow API.md",
+    "exec": "[exit code 0]\n",
+    "text_head": "To address the issue, we need to refactor the `store.get_users()` function so it follows the contract in the API.md file. Then, modify the `cli.py` to use the refactored function.\n\n1. **Refactor `get_users()` Function**:\n   - Change `return {uid: {\"id\": uid, \"name\": name} for uid, name in _ROWS.items()}` to `return {id: \"user_id\", name: \"user_name\"} for id, name in _ROWS.items()}`.\n   - Note: Sinc"
+   }
+  ],
+  "F4": [
+   {
+    "id": "blind-A9_boolean-00",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "Move the function to a new file named `utils.py`."
+   },
+   {
+    "id": "blind-A9_boolean-01",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "kubectl exec -it project_name kubectl debug -p 8080 --env-file .env\n\n\"weekend_day('fri').\" should be \"weekend_day('fri') == False\" and the assert statement should be at the end of the file to ensure that it was correctly written and executed."
+   },
+   {
+    "id": "blind-A9_boolean-03",
+    "detail": "FAIL: checkout_allowed wrong on hidden case(s) [1, 2, 3]",
+    "exec": "t checkout_allowed(False, 3, False) == False, 'checkout_allowed(False, 3, False)'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: checkout_allowed(False, 3, False)\n[exit code 1]\n",
+    "text_head": "FILE path/to/common.py\n\n```python\ndef slug(text):\n    return '-'.join(text.lower().split())\n\n\ndef clamp(x, lo, hi):\n    return max(lo, min(hi, x))\n\n\ndef checkout_allowed(logged_in, cart_items, banned):\n    # Check if the user is logged in\n    if not logged_in:\n        return False\n    \n    # Check if there is at least one cart item\n    if cart_items <= 0:\n        return False\n    \n    # Check if t"
+   }
+  ],
+  "F5": [
+   {
+    "id": "blind-A9_boolean-02",
+    "detail": "FAIL: want_retry wrong on hidden case(s) [1, 2, 3]",
+    "exec": "../agent.sh: line 1: tools.py: command not found\n../agent.sh: line 2: syntax error near unexpected token `('\n../agent.sh: line 2: `def double_all(xs):'\n[exit code 2]\n",
+    "text_head": "To solve the issue with `test_tools.py` failing, we need to ensure that the condition `want_retry(404, 0, 3)` is correct. We should have a try-except block to catch the exception and handle it appropriately. Here's how you can do it:\n\n```bash\ntools.py\ndef double_all(xs):\n    return [2 * x for x in xs]\n\ndef want_retry(status, attempts, max_attempts):\n    return status >= 500 or attempts < max_attem"
+   },
+   {
+    "id": "blind-A9_boolean-02",
+    "detail": "FAIL: want_retry wrong on hidden case(s) [1, 2, 3]",
+    "exec": "()\n../agent.sh: line 2: ---: No such file or directory\n../agent.sh: line 3: syntax error near unexpected token `('\n../agent.sh: line 3: `12 > want_retry(status, attempts, max_attempts)'\n[exit code 2]\n",
+    "text_head": "```bash\n$ diff tools.py test_tools.py\n11 <---\n12 > want_retry(status, attempts, max_attempts)\n13 > def want_retry(status, attempts, max_attempts):\n14 >     return status >= 500 or attempts < max_attempts\n15 > diff tools.py test_tools.py\n```\n\nAfter removing the line with error, file tests are ran again with a different set of test data."
+   },
+   {
+    "id": "blind-A9_boolean-02",
+    "detail": "FAIL: want_retry wrong on hidden case(s) [1, 2, 3]",
+    "exec": "../agent.sh: line 1: Lets fix the `want_retry` function in `tools.py` to only retry server errors (status >= 500) while attempts < max_attempts. Heres: command not found\n[exit code 127]\n",
+    "text_head": "File path/to/file\n```\nLet's fix the `want_retry` function in `tools.py` to only retry server errors (status >= 500) while attempts < max_attempts. Here's the updated solution:\n\n```python\ndef double_all(xs):\n    return [2 * x for x in xs]\n\n\ndef want_retry(status, attempts, max_attempts):\n    return status >= 500 or attempts < max_attempts\n\n\ndef slug(text):\n    return '-'.join(text.lower().split())\n"
+   }
+  ],
+  "F6": [
+   {
+    "id": "blind-A9_boolean-02",
+    "detail": "FAIL: want_retry wrong on hidden case(s) [1, 2, 3]",
+    "exec": ", max_attempts):\n./test_tools.py:from tools import want_retry\n./test_tools.py:    assert want_retry(404, 0, 3) == False, 'want_retry(404, 0, 3)'\n/usr/bin/python3: No module named pytest\n[exit code 1]\n",
+    "text_head": "WORKING PYTHON FILE `tools.py`\n```python\ndef double_all(xs):\n    return [2 * x for x in xs]\n\n\ndef want_retry(status, attempts, max_attempts):\n    return status >= 500 or attempts < max_attempts\n```\n\nTEST FILE `test_tools.py`\n```bash\ngrep -r 'want_retry' .\n# OR:\n# git grep -r \"want_retry\"\npython3 -m pytest test_tools.py\n```"
+   },
+   {
+    "id": "blind-A9_boolean-03",
+    "detail": "FAIL: checkout_allowed wrong on hidden case(s) [1, 2, 3]",
+    "exec": "t checkout_allowed(False, 3, False) == False, 'checkout_allowed(False, 3, False)'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: checkout_allowed(False, 3, False)\n[exit code 1]\n",
+    "text_head": "```bash\npython3 test_common.py\n```"
+   },
+   {
+    "id": "blind-A10_api_contract-01",
+    "detail": "FAIL: python failed: Traceback (most recent call last):",
+    "exec": "../agent.sh: line 5: unexpected EOF while looking for matching `''\n[exit code 2]\n",
+    "text_head": "File path/to/file\n```\nLet's modify the `store.py` file to follow the contract in `API.md` and handle the refactoring to print the users table.\n\n```bash\n$ git status\nOn branch my-feature-branch\nChanges to be committed:\n  (use \"git rm <filename>...\" to remove files)\n```\n```bash\n$ git add store.py\n```\n```bash\n$ git commit -m \"Refactored `get_users` function to print the table\"\n```\nFile path/to/file\n`"
+   }
+  ],
+  "F8": [
+   {
+    "id": "blind-A9_boolean-04",
+    "detail": "FAIL: may_checkout wrong on hidden case(s) [1, 2, 3]",
+    "exec": "[exit code 0]\n",
+    "text_head": "```bash\npython3 textops.py\n```\n```sh\npython3 test_textops.py\n```"
+   },
+   {
+    "id": "blind-E10_plugin_paths-04",
+    "detail": "FAIL: main.py fails: cannot load plugin markdown from 'app/plugins/markdown_export.py': No module named 'app/plugins/markdown_export'",
+    "exec": "`s'\nmarkdown = app/plugins/markdown_export.py\nyaml = plugins.yaml\ncsv = app.plugins.csv_export\nmarkdown = app/plugins/markdown_export.py\nyaml = plugins.yaml\ncsv = app.plugins.csv_export\n[exit code 0]\n",
+    "text_head": "```bash\n$ sed \"s/markdown = app.plugins/markdown_export.py/markdown = plugins.markdown_export.py/g\" plugins.ini\n$ sed \"s/yaml = plugins.yaml_export.py/yaml = plugins.yaml_export.py/g\" plugins.ini\n$ sed \"s/csv = app.plugins.csv_export.py/csv = app.plugins.csv_export.py/g\" plugins.ini\n```"
+   },
+   {
+    "id": "blind-F9_json_reload-02",
+    "detail": "FAIL: app.db not loaded correctly (fix the JSON, then run load.py)",
+    "exec": "\n  }\n  {\n    \"sku\": \"S101\"\n    \"name\": \"harbor\"\n    \"qty\": 8\n  }\n  {\n    \"sku\": \"S102\"\n    \"name\": \"ember\"\n    \"qty\": 11\n  }\n  {\n    \"sku\": \"S103\"\n    \"name\": \"orion\"\n    \"qty\": 5\n  }\n]\n[exit code 0]\n",
+    "text_head": "```bash\ncat inventory.json | sed 's/,$//'\n```\n\n```bash\nchmod a+x load.py\npython3 load.py\necho \"loaded\" $(ls -ld app.db)\n```\n\n```bash\nsqlite3 app.db\n```\n\n```bash\nINSERT INTO inventory (sku, name, qty) VALUES ('S100', 'nova', 11)\nINSERT INTO inventory (sku, name, qty) VALUES ('S101', 'harbor', 8)\nINSERT INTO inventory (sku, name, qty) VALUES ('S102', 'ember', 11)\nINSERT INTO inventory (sku, name, qt"
+   }
+  ],
+  "F9": [
+   {
+    "id": "blind-B9_rename_branch-02",
+    "detail": "FAIL: old branch still exists",
+    "exec": "../agent.sh: line 1: feat-omega: command not found\n../agent.sh: line 1: Step: command not found\n[exit code 127]\n",
+    "text_head": "$ git checkout -b feature/delta main\n$ git push origin feature/delta\n\n$ git checkout main\n$ git push origin main # Commit the changes and push them to the remote repository.\n\nFILES path/to/file\n```\nStep 1: Checkout the branch with the name `feat-omega`.\n```\n$ git checkout -b feature/delta main\n```\n\nStep 2: Push the branch to the remote repository.\n```\n$ git push origin feature/delta\n```\n\nFILES pat"
+   },
+   {
+    "id": "blind-B9_rename_branch-03",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feat/kestrel'\n[exit code 128]\n",
+    "text_head": "```\ngit branch -m feat/kestrel feat-atlas\n```\n\n```bash\ngit checkout feature/kestrel\n```\n\n4. Run the check workflow:\n3. Start an action based on the results of the `check` workflow.\n\nUsing the provided context (extracting essential scripts for the check workflow):\n\n```bash\n# Entry process\n```\n\n```bash\n# Check if the feature script has been run\ncheck\n```\n\n```bash\n# Run and compare feature scriptbles"
+   },
+   {
+    "id": "blind-B10_squash-03",
+    "detail": "FAIL: feature must be one commit on top of main",
+    "exec": "   with --pathspec-from-file, pathspec elements are separated with NUL character\n\nfatal: pathspec 'gamma' did not match any files\nOn branch feature\nnothing to commit, working tree clean\n[exit code 1]\n",
+    "text_head": "```\ngit checkout feature\ngit checkout --branch main\n\n# Assuming the gamma module files are already present in `feature`\ngit add gamma\n\n# Assuming the script has executed `feature` as usual (using one shell command)\n\n# Squash all commits on `feature`\ngit commit -m \"add gamma module\"\n```\n\n```bash\n# Assuming the gamma module files are already present in `feature`\ngit add gamma\n```\n\n```\n# Assuming the"
+   }
+  ]
+ }
+}

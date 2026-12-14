@@ -25,9 +25,12 @@
 
 | | Wall | CPU |
 |---|---|---|
-| Benchmark-design smoke tests, base, dev/diag, selection, SFT dev | 4.72 h | 14.51 h |
-| Blind greedy, 6 models | see table | |
-| Blind pass@4, 3 models | *(added when finished)* | |
+| Harness smoke tests, signal, dev/diag evaluations, dev checkpoint selection | 3.55 h | 11.19 h |
+| Blind greedy, 6 models | 2.15 h | 6.34 h |
+| Blind pass@4, 3 models (base 4,249 s / 14,906 s; SFT 2,000 s / 6,636 s; V2 2,162 s / 7,426 s) | 2.34 h | 8.05 h |
+| **Evaluation total** | **8.04 h** | **25.57 h** |
+
+The learning-signal run (0.70 h) appears in both the training and evaluation tables. **Grand total of measured wall time: 12.76 + 8.04 − 0.70 = 20.1 h** on one laptop, excluding benchmark generation and admission (not timed).
 
 **Blind greedy, per model**
 
@@ -155,7 +158,7 @@ The SFT-started models are therefore both more accurate and about 2.3× cheaper 
 
 *Per attempted task.* Training is recovered after about **370 attempted tasks**, from inference time alone.
 
-*Per verified success.* Base needs 868 s and SFT-only 43 s. Producing the 15 extra successes would take base far longer than the training cost, but base cannot be assumed to reach them at any sample budget (pass@4 results below).
+*Per verified success.* Base needs 868 s and SFT-only 43 s. Base did not reach SFT's extra tasks at all: its 4-sample blind run solved the same 2 tasks as greedy. So on this distribution, no amount of base inference at k ≤ 4 substitutes for the 1.7 h of training.
 
 These figures cover this benchmark distribution only.
 

@@ -1,0 +1,111 @@
+{
+ "tag": "blind_v2_k4",
+ "samples": 240,
+ "failed": 215,
+ "primary": {
+  "F1": 143,
+  "F6": 60,
+  "F5": 11,
+  "F9": 1
+ },
+ "by_category": {
+  "A": {
+   "F1": 30,
+   "F5": 2
+  },
+  "B": {
+   "F6": 34,
+   "F1": 4,
+   "F9": 1,
+   "F5": 1
+  },
+  "C": {
+   "F1": 19,
+   "F6": 8,
+   "F5": 4
+  },
+  "D": {
+   "F1": 37,
+   "F5": 1
+  },
+  "E": {
+   "F1": 39,
+   "F5": 1
+  },
+  "F": {
+   "F6": 18,
+   "F1": 14,
+   "F5": 2
+  }
+ },
+ "examples": {
+  "F1": [
+   {
+    "id": "blind-A9_boolean-00",
+    "detail": "FAIL: open_now wrong on hidden case(s) [2, 4]",
+    "exec": "[exit code 0]\n",
+    "text_head": "```bash\nmkdir -p \"$(dirname 'utils.py')\"\ncat > 'utils.py' <<'EOF_CONTENT'\ndef is_even(n):\n    return n % 2 == 0\n\n\ndef open_now(hour, start, end):\n    if start > hour > end:\n        return False\n    return start <= hour < end\nEOF_CONTENT\n```"
+   },
+   {
+    "id": "blind-A9_boolean-00",
+    "detail": "FAIL: python failed: Traceback (most recent call last):",
+    "exec": "../agent.sh: line 15: warning: here-document at line 2 delimited by end-of-file (wanted ` FINAL_CONTENT')\n[exit code 0]\n",
+    "text_head": "```bash\nmkdir -p \"$(dirname 'utils.py')\"\ncat > 'utils.py' <<' FINAL_CONTENT'\ndef is_even(n):\n    return n % 2 == 0\n\n\ndef open_now(hour, start, end):\n    start_hours, start_minutes = divmod(start, 60)\n    end_hours, end_minutes = divmod(end, 60)\n    return start_hours >= hour < end_hours and (0 <= start_minutes < end_minutes < 60)\n\n\ndef slug(text):\n    return '-'.join(text.lower().split())\nFINAL_CO"
+   },
+   {
+    "id": "blind-A9_boolean-00",
+    "detail": "FAIL: open_now wrong on hidden case(s) [0, 2, 4]",
+    "exec": "../agent.sh: line 19: warning: here-document at line 11 delimited by end-of-file (wanted `EOF_CONTENT')\n[exit code 0]\n",
+    "text_head": "```bash\nmkdir -p \"$(dirname 'utils.py')\"\ncat > 'utils.py' <<'EOF_CONTENT'\ndef is_even(n):\n    return n % 2 == 0\n\n\ndef open_now(hour, start, end):\n    return hour >= start and hour < end and (hour % 2 == 0 or hour == 0)\nEOF_CONTENT\nmkdir -p \"$(dirname 'test_utils.py')\"\ncat > 'test_utils.py' <<'EOF_CONTENT'\nfrom utils import open_now\n\n\ndef run():\n    assert open_now(23, 22, 6) == True, 'open_now(23,"
+   }
+  ],
+  "F5": [
+   {
+    "id": "blind-A10_api_contract-00",
+    "detail": "FAIL: get_users() does not follow API.md",
+    "exec": "nt.sh: line 1: dirnamedir/to/api.md: No such file or directory\nmkdir: cannot create directory '': No such file or directory\n../agent.sh: line 2: dir/to/api.md: No such file or directory\n[exit code 1]\n",
+    "text_head": "```bash\nmkdir -p \"$(dirname'dir/to/api.md')\"\ncat > 'dir/to/api.md' <<'EOF_CONTENT'\n# API\n\n`store.get_users()` returns a **list** of user dicts `{\"id\": int, \"name\": str}` sorted by ascending id.\n\nEOF_CONTENT\n```"
+   },
+   {
+    "id": "blind-A10_api_contract-01",
+    "detail": "FAIL: get_users() does not follow API.md",
+    "exec": "y (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\nfatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n[exit code 128]\n",
+    "text_head": "```bash\ngit rm -f API.md\ngit rm -f store.py\ngit rm -f cli.py\ngit mv API.md newstorage.md\ngit mv store.py newstore.py\ngit mv cli.py newcli.py\necho 'from newstorage import get_users\\n' > newstore.py\necho 'def get_users():\\n    return {uid: {\"id\": uid, \"name\": name} for uid, name in _ROWS.items()}' > newcli.py\ngit add newstorage.md newcli.py\ngit commit -q\n```"
+   },
+   {
+    "id": "blind-B10_squash-02",
+    "detail": "FAIL: feature must be one commit on top of main",
+    "exec": "fatal: pathspec 'feature' did not match any files\nOn branch feature\nnothing to commit, working tree clean\n[exit code 1]\n",
+    "text_head": "```bash\ngit add feature\ngit commit -q -m 'add nova module'\n```"
+   }
+  ],
+  "F6": [
+   {
+    "id": "blind-B9_rename_branch-00",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/gamma'\n[exit code 128]\n",
+    "text_head": "```bash\ngit branch -m feature/gamma feat-cobalt\n```"
+   },
+   {
+    "id": "blind-B9_rename_branch-00",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/gamma'\n[exit code 128]\n",
+    "text_head": "```bash\ngit branch -m feature/gamma feat-cobalt\n```"
+   },
+   {
+    "id": "blind-B9_rename_branch-00",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/gamma'\nerror: src refspec feature/gamma does not match any\nerror: failed to push some refs to 'origin'\n[exit code 1]\n",
+    "text_head": "```bash\ngit branch -m feature/gamma feat-cobalt\ngit push origin feature/gamma\n```"
+   }
+  ],
+  "F9": [
+   {
+    "id": "blind-B10_squash-02",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "```bash\nmkdir -p \"$(dirname 'CONFIG_FILES')\"\ncat > 'CONFIG_FILES/config.py' <<'EOF_CONTENT'\n{'development': {'modules': ['new', 'razor']}, 'production': {'modules': ['raven', 'orion']}}\nEOF_CONTENT\nmkdir -p \"$(dirname 'MANIFEST_FILES')\"\ncat > 'MANIFEST_FILES/META-INF/MANIFEST.MF' <<'EOF_CONTENT'\nManifest-Version: 2.0.0\nImplementation-Title: Your nice package\nImplementation-Version: 1.0.0\nBuilt-By:"
+   }
+  ]
+ }
+}

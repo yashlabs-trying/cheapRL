@@ -1,0 +1,114 @@
+[
+ {
+  "a": "blind_base_k4",
+  "b": "blind_sft_k4",
+  "n": 60,
+  "pass_a": 2,
+  "pass_b": 14,
+  "rate_a": 0.03333333333333333,
+  "rate_b": 0.23333333333333334,
+  "wilson_a": [
+   0.009189126490150246,
+   0.11363987528925378
+  ],
+  "wilson_b": [
+   0.1443943161843107,
+   0.3543651134039202
+  ],
+  "only_a": 0,
+  "only_b": 12,
+  "mcnemar_p": 0.00048828125,
+  "diff_b_minus_a": 0.2,
+  "bootstrap95": [
+   0.11666666666666667,
+   0.2833333333333333
+  ],
+  "template_cluster_bootstrap95": [
+   0.05,
+   0.36666666666666664
+  ],
+  "wins_by_template": [
+   "A9_boolean",
+   "C10_rename_column",
+   "C9_dedupe",
+   "D9_toml_types",
+   "F9_json_reload"
+  ],
+  "losses_by_template": []
+ },
+ {
+  "a": "blind_base_k4",
+  "b": "blind_v2_k4",
+  "n": 60,
+  "pass_a": 2,
+  "pass_b": 18,
+  "rate_a": 0.03333333333333333,
+  "rate_b": 0.3,
+  "wilson_a": [
+   0.009189126490150246,
+   0.11363987528925378
+  ],
+  "wilson_b": [
+   0.19898010252726892,
+   0.42508946966390415
+  ],
+  "only_a": 0,
+  "only_b": 16,
+  "mcnemar_p": 3.0517578125e-05,
+  "diff_b_minus_a": 0.26666666666666666,
+  "bootstrap95": [
+   0.18333333333333332,
+   0.36666666666666664
+  ],
+  "template_cluster_bootstrap95": [
+   0.08333333333333333,
+   0.48333333333333334
+  ],
+  "wins_by_template": [
+   "A9_boolean",
+   "C10_rename_column",
+   "C9_dedupe",
+   "D9_toml_types",
+   "F9_json_reload"
+  ],
+  "losses_by_template": []
+ },
+ {
+  "a": "blind_sft_k4",
+  "b": "blind_v2_k4",
+  "n": 60,
+  "pass_a": 14,
+  "pass_b": 18,
+  "rate_a": 0.23333333333333334,
+  "rate_b": 0.3,
+  "wilson_a": [
+   0.1443943161843107,
+   0.3543651134039202
+  ],
+  "wilson_b": [
+   0.19898010252726892,
+   0.42508946966390415
+  ],
+  "only_a": 2,
+  "only_b": 6,
+  "mcnemar_p": 0.2890625,
+  "diff_b_minus_a": 0.06666666666666667,
+  "bootstrap95": [
+   -0.016666666666666666,
+   0.16666666666666666
+  ],
+  "template_cluster_bootstrap95": [
+   0.0,
+   0.15
+  ],
+  "wins_by_template": [
+   "A9_boolean",
+   "C9_dedupe",
+   "D9_toml_types",
+   "F9_json_reload"
+  ],
+  "losses_by_template": [
+   "C9_dedupe"
+  ]
+ }
+]

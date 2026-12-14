@@ -1,0 +1,112 @@
+{
+ "tag": "blind_sft_k4",
+ "samples": 240,
+ "failed": 213,
+ "primary": {
+  "F1": 128,
+  "F6": 76,
+  "F5": 8,
+  "F13": 1
+ },
+ "by_category": {
+  "A": {
+   "F1": 27,
+   "F6": 5,
+   "F5": 2
+  },
+  "B": {
+   "F6": 33,
+   "F1": 4,
+   "F5": 3
+  },
+  "C": {
+   "F6": 15,
+   "F1": 10,
+   "F5": 1
+  },
+  "D": {
+   "F1": 34,
+   "F6": 5
+  },
+  "E": {
+   "F1": 38,
+   "F6": 2
+  },
+  "F": {
+   "F6": 16,
+   "F1": 15,
+   "F5": 2,
+   "F13": 1
+  }
+ },
+ "examples": {
+  "F1": [
+   {
+    "id": "blind-A9_boolean-00",
+    "detail": "FAIL: open_now wrong on hidden case(s) [2, 4]",
+    "exec": "[exit code 0]\n",
+    "text_head": "```bash\nmkdir -p \"$(dirname 'utils.py')\"\ncat > 'utils.py' <<'EOF_CONTENT'\ndef is_even(n):\n    return n % 2 == 0\n\n\ndef open_now(hour, start, end):\n    if start > hour > end:\n        return False\n    return start <= hour < end\nEOF_CONTENT\n```"
+   },
+   {
+    "id": "blind-A9_boolean-00",
+    "detail": "FAIL: python failed: Traceback (most recent call last):",
+    "exec": "../agent.sh: line 17: warning: here-document at line 2 delimited by end-of-file (wanted ` FINAL_CONTENT')\n[exit code 0]\n",
+    "text_head": "```bash\nmkdir -p \"$(dirname 'utils.py')\"\ncat > 'utils.py' <<' FINAL_CONTENT'\ndef is_even(n):\n    return n % 2 == 0\n\n\ndef open_now(hour, start, end):\n    start_hours, start_minutes = divmod(start, 60)\n    end_hours, end_minutes = divmod(end, 60)\n    next_start_hours = start_hours + 1\n    next_end_hours = end_hours + 1\n    next_start_minutes = (start_minutes + 59) % 60\n    next_end_minutes = (end_mi"
+   },
+   {
+    "id": "blind-A9_boolean-00",
+    "detail": "FAIL: open_now wrong on hidden case(s) [0, 2, 4]",
+    "exec": "[exit code 0]\n",
+    "text_head": "```bash\nmkdir -p \"$(dirname 'utils.py')\"\ncat > 'utils.py' <<'EOF_CONTENT'\ndef is_even(n):\n    return n % 2 == 0\n\n\ndef open_now(hour, start, end):\n    return hour >= start and hour < end and (hour % 2 == 0 or hour == 0)\nEOF_CONTENT\n```"
+   }
+  ],
+  "F6": [
+   {
+    "id": "blind-A9_boolean-01",
+    "detail": "FAIL: weekend_day wrong on hidden case(s) [3, 4]",
+    "exec": "sh: line 1: syntax error near unexpected token `)'\n../agent.sh: line 1: `sed -i 's/^from kit import weekend_day$/from kit import weekend_day if not weekend_day(\\'fri\\'):$/' test_kit.py'\n[exit code 2]\n",
+    "text_head": "```bash\nsed -i 's/^from kit import weekend_day$/from kit import weekend_day if not weekend_day(\\'fri\\'):$/' test_kit.py\n```"
+   },
+   {
+    "id": "blind-A9_boolean-04",
+    "detail": "FAIL: may_checkout wrong on hidden case(s) [1, 2, 3]",
+    "exec": "sed: -e expression #1, char 133: unterminated `s' command\n[exit code 1]\n",
+    "text_head": "```bash\nsed -i 's/genericsommon\\s+from\\s+textops\\s+import\\s+lawnsea\\s+\\s+make_complete_completion\\s+\\s+\\n\\ns\\tfrom textops import \\n\\t\\tmay_checkout/' textops.py\n```"
+   },
+   {
+    "id": "blind-A9_boolean-04",
+    "detail": "FAIL: may_checkout wrong on hidden case(s) [1, 2, 3]",
+    "exec": "sed: -e expression #1, char 23: unknown option to `s'\n[exit code 1]\n",
+    "text_head": "```bash\nsed -i 's/may_checkout/logic/may_checkout/logic/g' textops.py\n```"
+   }
+  ],
+  "F5": [
+   {
+    "id": "blind-A10_api_contract-00",
+    "detail": "FAIL: get_users() does not follow API.md",
+    "exec": "nt.sh: line 1: dirnamedir/to/api.md: No such file or directory\nmkdir: cannot create directory '': No such file or directory\n../agent.sh: line 2: dir/to/api.md: No such file or directory\n[exit code 1]\n",
+    "text_head": "```bash\nmkdir -p \"$(dirname'dir/to/api.md')\"\ncat > 'dir/to/api.md' <<'EOF_CONTENT'\n# API\n\n`store.get_users()` returns a **list** of user dicts `{\"id\": int, \"name\": str}` sorted by ascending id.\n\nEOF_CONTENT\n```"
+   },
+   {
+    "id": "blind-A10_api_contract-01",
+    "detail": "FAIL: python failed: Traceback (most recent call last):",
+    "exec": "ndary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\ncat: newstorage.md: No such file or directory\ncat: newstore.py: No such file or directory\ncat: newstorecli.py: No such file or directory\n[exit code 1]\n",
+    "text_head": "```bash\ngit rm -f API.md\ngit rm -f store.py\ngit rm -f cli.py\ngit mv API.md newstorage.md\ngit mv store.py newstore.py\ngit mv cli.py newstorecli.py\ncat newstorage.md > API.md\ncat newstore.py > store.py\ncat newstorecli.py > cli.py\n```"
+   },
+   {
+    "id": "blind-B9_rename_branch-03",
+    "detail": "FAIL: old branch still exists",
+    "exec": "fatal: no branch named 'feature/kestrel'\nerror: pathspec 'Rename branch feat-atlas to feature/kestrel' did not match any file(s) known to git\n[exit code 1]\n",
+    "text_head": "```bash\ngit branch -m feature/kestrel feat-atlas\ngit commit -qm1 \"Rename branch feat-atlas to feature/kestrel\"\n```"
+   }
+  ],
+  "F13": [
+   {
+    "id": "blind-F9_json_reload-03",
+    "detail": "invalid: no bash code block",
+    "exec": "",
+    "text_head": "```bash\nmkdir -p \"$(dirname 'inventory.json')\"\ncat > 'inventory.json' <<'EOF_CONTENT'\n[\n  {\n    \"sku\": \"S100\",\n    \"name\": \"comet\",\n    \"qty\": 27\n  },\n  {\n    \"sku\": \"S101\",\n    \"name\": \"gamma\",\n    \"qty\": 34\n  },\n  {\n    \"sku\": \"S102\",\n    \"name\": \"raven\",\n    \"qty\": 5\n  },\n  {\n    \"sku\": \"S103\",\n    \"name\": \"vega\",\n    \"qty\": 8\n  },\n  {\n    \"sku\": \"S104\",\n    \"name\": \"omega\",\n    \"qty\": 38\n  },\n"
+   }
+  ]
+ }
+}

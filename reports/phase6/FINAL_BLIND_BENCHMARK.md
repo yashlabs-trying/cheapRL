@@ -15,7 +15,7 @@
 - Greedy decoding (k = 1, T = 0), max_new 384.
 - The same frozen harness, system prompt and verifier for every model.
 - Track A one-shot.
-- pass@4 at T = 1.0 for base, SFT-only and V2. *(Results are added in the pass@k section below when available.)*
+- pass@4 at T = 1.0 for base, SFT-only and V2 (pass@k section below).
 
 **Blind templates (all unseen in train, dev and diag)**
 
@@ -110,9 +110,37 @@ Track A is one-shot, so retries are 0 and recovery is not applicable.
 
 **7. Cost.** The SFT-started models are about 2.3× cheaper per evaluation in CPU time (2.1–2.4k s vs 5.2–5.5k s) because they emit about 75 tokens instead of 220–250.
 
-## pass@k
+## pass@k (blind, n = 4 samples per task, T = 1.0, max_new 384; unbiased estimator)
 
-*(Filled in from `blind_*_k4` when those runs finish.)*
+| Model | Sampled pass@1 | pass@2 | **pass@4** | Tasks solved by ≥ 1 of 4 | Greedy pass@1 (for comparison) | Invalid | Truncated | Mean gen tokens |
+|---|---|---|---|---|---|---|---|---|
+| Base | 0.017 | 0.028 | **0.033** | 2 (A9_boolean-01/03, the same two as greedy) | 0.033 | 19.2% | 13.3% | 181 |
+| SFT-only | 0.113 | 0.178 | **0.233** | 14 | 0.283 | 0.4% | 0.4% | 74 |
+| V2 | 0.104 | 0.186 | **0.300** | 18 | 0.167 | 0.4% | 0.4% | 87 |
+| V1 | UNTESTED (not sampled) | | | | 0.033 | | | |
+
+**Paired "any of 4 succeeded" comparisons** (`stats.py --anyk`, `results/phase6/stats/blind_pass4_pairwise.json`; Holm over these 3):
+
+| A → B | A | B | Wins | Losses | McNemar p | Holm | Template bootstrap 95% |
+|---|---|---|---|---|---|---|---|
+| base → V2 | 2 | 18 | 16 | 0 | 3.1e-5 | **9.2e-5 ✔** | [+0.083, +0.483] |
+| base → SFT | 2 | 14 | 12 | 0 | 4.9e-4 | **9.8e-4 ✔** | [+0.050, +0.367] |
+| SFT → V2 | 14 | 18 | 6 | 2 | 0.29 | 0.29 | [0.000, +0.150] |
+
+**What pass@4 shows**
+
+1. **Base's coverage did not grow with sampling.**
+   - 4 samples at T = 1 solved exactly the 2 tasks greedy solved.
+   - 19% of samples had no executable action, and 13% were truncated.
+2. **Both trained models exceed base's measured coverage.**
+   - At k = 4 they solve 12 (SFT) and 16 (V2) tasks that base never solved in 5 attempts (1 greedy + 4 sampled).
+   - So the gains are **not only a sharpening of pass@1**: at this k, the trained models reach tasks outside base's observed coverage.
+   - This does not test Yue et al.'s large-k claim (k ≫ 4). It shows only that base's coverage at small k was the binding limit.
+3. **RL after SFT: greedy got worse, sampling did not.**
+   - V2's pass@4 (0.300) is slightly above SFT's (0.233): 6 wins, 2 losses, p = 0.29, not significant.
+   - V2 still solves C10_rename_column when sampling (5/20 samples), although its greedy answer fails 5/5.
+   - The observable picture: RL moved V2's *mode* onto a destructive action form on C10, while the correct form stayed in its sampling distribution. RL did not remove the capability; it changed which action is most likely.
+4. **SFT-only is best when decoded greedily.** Its greedy pass@1 (0.283) is above its own pass@4 at T = 1 (0.233), so for this model temperature-1 sampling costs more than 4 tries recover.
 
 ## DeepSeek
 

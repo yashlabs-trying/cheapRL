@@ -103,7 +103,18 @@ The SFT-only control (17) beats every RL condition.
 - Git, config, dependency and most L3 templates stay at 0.
 - This is **near transfer**, not general engineering competence.
 
-**11. Did pass@k improve or only pass@1?** — *(Answered from the blind pass@4 runs when they finish; see FINAL_BLIND_BENCHMARK pass@k.)*
+**11. Did pass@k improve or only pass@1?** — **GO (at k = 4).**
+- Blind pass@4 at T = 1.0:
+
+| Model | pass@4 |
+|---|---|
+| Base | 0.033 (the same 2 tasks as greedy; sampling added nothing) |
+| SFT-only | 0.233 (12 wins / 0 losses, Holm 9.8e-4) |
+| V2 | 0.300 (16 wins / 0 losses, Holm 9.2e-5) |
+
+- Both template intervals exclude 0. The trained models solve tasks base never solved in 5 attempts, so this is not just pass@1 sharpening.
+- RL's effect differs by decoding mode: V2 vs SFT is −7 tasks greedy but +4 at pass@4 (p = 0.29, n.s.).
+- k = 4 says nothing about large-k coverage.
 
 **12. Which engineering categories favour specialized Qwen?**
 - **Against base Qwen:**
@@ -125,7 +136,7 @@ The SFT-only control (17) beats every RL condition.
 | SFT-only model, the best, from base | 1.7 h |
 | V2 | 4.3 h |
 | V1 | 4.2 h |
-| Evaluation | about 10 h, plus pass@4 |
+| Evaluation (all splits, including blind pass@4) | 8.0 h wall, 25.6 CPU-h |
 
 - Peak RSS was ≤ 3.1 GB on a 15.7 GB laptop, with no GPU.
 

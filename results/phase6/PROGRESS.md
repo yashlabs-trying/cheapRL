@@ -45,3 +45,9 @@ Branch `phase6/specialized-intelligence` (from `5865432`). Primary model Qwen2.5
 - TRL matched (3 steps, same first 12 tasks): 3,683 s train wall vs cheapRL V1 steps 1-3: 784 s.
 - Blind sha256 re-verified = 1a6fc26e...; no prior eval/train artefact references a blind task.
 - Blind plan: greedy on base, V1, SFT, V2, V2-ordinary, V1-continued; pass@4 (T=1.0) on base, SFT, V2.
+
+## Blind (unsealed once, 2026-12-14, after commit 64aafc4)
+- Greedy pass@1: base 2, V1 2, V1-continued 2, SFT 17, V2 10, V2-ordinary 11 (of 60).
+- pass@4 (T=1): base 0.033, SFT 0.233, V2 0.300.
+- The base pass@4 run was interrupted at 4/60 (exit 4, no traceback) and resumed; rows are append-only per task.
+- No training, selection or harness change after any blind result.

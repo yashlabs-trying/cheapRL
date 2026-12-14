@@ -80,7 +80,25 @@ The gain spans 4 of 12 templates in 3 categories. Even so, it is **single-seed**
 
 ## pass@k (blind, n = 4, T = 1.0)
 
-*(Added when `blind_base_k4`, `blind_sft_k4` and `blind_v2_k4` finish.)*
+| Model | pass@1 (sampled) | pass@2 | pass@4 | Tasks with ≥ 1 success |
+|---|---|---|---|---|
+| Base | 0.017 | 0.028 | 0.033 | 2 |
+| SFT-only | 0.113 | 0.178 | 0.233 | 14 |
+| V2 | 0.104 | 0.186 | 0.300 | 18 |
+
+Paired McNemar tests on "any of 4 succeeded", Holm over the 3 comparisons:
+
+| Comparison | Wins / losses | McNemar p | Holm | Template bootstrap 95% |
+|---|---|---|---|---|
+| base → V2 | 16 / 0 | 3.1e-5 | **9.2e-5** | [+0.083, +0.483] |
+| base → SFT | 12 / 0 | 4.9e-4 | **9.8e-4** | [+0.050, +0.367] |
+| SFT → V2 | 6 / 2 | 0.29 | 0.29 | [0.000, +0.150] |
+
+**Reading.**
+- **pass@k improved, not only pass@1.** Both trained models' pass@4 gains over base are robust: they survive Holm, and their template intervals exclude 0.
+- **SFT vs V2 at pass@4 is not distinguishable.**
+- **RL changed greedy and sampled behaviour differently.** V2 is worse greedy (Holm 0.094) and slightly, non-significantly, better at pass@4.
+- k = 4 is small, so nothing here speaks to large-k coverage.
 
 ## What is not claimed
 

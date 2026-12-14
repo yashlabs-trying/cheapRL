@@ -1,0 +1,14 @@
+{
+ "split": "blind",
+ "tag": "blind_sft_k4",
+ "model": "coder05",
+ "adapter": "results/phase6/train/sft/adapter_final.pt",
+ "backend": "local",
+ "k": 4,
+ "temperature": 1.0,
+ "max_new": 384,
+ "limit": 0,
+ "ids": "",
+ "batch": 8,
+ "seed": 0
+}
